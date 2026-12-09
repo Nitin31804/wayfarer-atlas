@@ -4,14 +4,12 @@ import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
-import XLSX from 'xlsx';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
 const DATA_DIR = path.join(ROOT_DIR, 'data');
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
 const DB_PATH = path.join(DATA_DIR, 'wayfarer.db');
-const EXCEL_PATH = path.join(DATA_DIR, 'users.xlsx');
 
 // Load .env if present (zero extra dependencies)
 const ENV_PATH = path.join(ROOT_DIR, '.env');
@@ -81,58 +79,6 @@ db.exec(`
     updated_at INTEGER NOT NULL
   );
 `);
-
-// One-time migration from legacy users.xlsx if present
-function migrateFromExcelIfNeeded() {
-  if (!fs.existsSync(EXCEL_PATH)) return;
-  const countRow = db.prepare('SELECT COUNT(*) AS c FROM users').get();
-  if (countRow && countRow.c > 0) return;
-
-  try {
-    const wb = XLSX.readFile(EXCEL_PATH);
-    const usersSheet = wb.Sheets['Users'];
-    if (usersSheet) {
-      const rows = XLSX.utils.sheet_to_json(usersSheet, { defval: '' });
-      const insertUser = db.prepare(
-        'INSERT OR IGNORE INTO users (id, name, gmail, native_country, password_hash, created_at) VALUES (?, ?, ?, ?, ?, ?)'
-      );
-      for (const r of rows) {
-        if (r.gmail && r.passwordHash) {
-          insertUser.run(
-            String(r.id || crypto.randomUUID()),
-            String(r.name || 'Traveler'),
-            String(r.gmail).toLowerCase(),
-            String(r.nativeCountry || 'Global'),
-            String(r.passwordHash),
-            String(r.createdAt || new Date().toISOString())
-          );
-        }
-      }
-    }
-    const tripsSheet = wb.Sheets['SavedTrips'];
-    if (tripsSheet) {
-      const tRows = XLSX.utils.sheet_to_json(tripsSheet, { defval: '' });
-      const insertTrip = db.prepare(
-        'INSERT OR IGNORE INTO saved_trips (id, gmail, title, country_name, payload_json, created_at) VALUES (?, ?, ?, ?, ?, ?)'
-      );
-      for (const t of tRows) {
-        if (t.gmail && t.title) {
-          insertTrip.run(
-            String(t.id || crypto.randomUUID()),
-            String(t.gmail).toLowerCase(),
-            String(t.title),
-            String(t.countryName || ''),
-            String(t.payloadJson || '{}'),
-            String(t.createdAt || new Date().toISOString())
-          );
-        }
-      }
-    }
-  } catch {
-    // ignore migration errors
-  }
-}
-migrateFromExcelIfNeeded();
 
 // Ensure a ready-to-use demo traveler account exists
 const demoExists = db.prepare('SELECT id FROM users WHERE gmail = ?').get('demo@gmail.com');
@@ -218,6 +164,7 @@ function requireAuth(req, res, next) {
 }
 
 const app = express();
+app.set('trust proxy', 1);
 app.disable('x-powered-by');
 app.use(express.json({ limit: '100kb' }));
 app.use((_req, res, next) => {
@@ -547,18 +494,25 @@ app.post('/api/trips/share/:id/vote', (req, res) => {
   res.json({ stopId, up: updated?.up_votes || 0, down: updated?.down_votes || 0 });
 });
 
-// On-demand Excel export for admins/users
+// On-demand safe CSV export for users (formula-injection protected)
+function escapeCsvCell(val) {
+  let str = String(val ?? '');
+  if (/^[=+\-@\t\r]/.test(str)) str = `'${str}`;
+  return `"${str.replace(/"/g, '""')}"`;
+}
+
 app.get('/api/export/excel', requireAuth, (req, res) => {
   const trips = db
     .prepare('SELECT id, gmail, title, country_name, created_at FROM saved_trips WHERE gmail = ?')
     .all(req.user.gmail);
-  const wb = XLSX.utils.book_new();
-  const ws = XLSX.utils.json_to_sheet(trips);
-  XLSX.utils.book_append_sheet(wb, ws, 'SavedTrips');
-  const buf = XLSX.write(wb, { type: 'buffer', bookType: 'xlsx' });
-  res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
-  res.setHeader('Content-Disposition', 'attachment; filename="wayfarer-trips.xlsx"');
-  res.send(buf);
+  const header = ['id', 'gmail', 'title', 'country_name', 'created_at'].join(',');
+  const rows = trips.map((t) =>
+    [t.id, t.gmail, t.title, t.country_name, t.created_at].map(escapeCsvCell).join(',')
+  );
+  const csv = [header, ...rows].join('\r\n');
+  res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+  res.setHeader('Content-Disposition', 'attachment; filename="wayfarer-trips.csv"');
+  res.send(csv);
 });
 
 // Lock down proxy, AI, and live endpoints when BETA_ACCESS_CODE is active
