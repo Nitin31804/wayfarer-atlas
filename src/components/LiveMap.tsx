@@ -44,11 +44,11 @@ function escapeHtml(text: string): string {
 
 const TILE_URLS: Record<MapLayerType, { url: string; attribution: string }> = {
   standard: {
-    url: 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
-    attribution: '&copy; OpenStreetMap &copy; CARTO',
+    url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
+    attribution: 'Tiles &copy; Esri',
   },
   transit: {
-    url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
+    url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
     attribution: 'Tiles &copy; Esri',
   },
   satellite: {
@@ -253,12 +253,12 @@ export function LiveMap({
             html: `<div style="
               padding:4px 9px;
               border-radius:999px;
-              background:rgba(30, 41, 59, 0.92);
-              color:#1f2421;
+              background:#1f2421;
+              color:#ffffff;
               font-weight:700;
               font-size:11px;
               white-space:nowrap;
-              border:1.5px solid rgba(56, 189, 248, 0.7);
+              border:1.5px solid #d95d39;
               box-shadow:0 4px 12px rgba(0,0,0,0.32);
             ">${escapeHtml(st.stateName)}</div>`,
             iconSize: [110, 24],

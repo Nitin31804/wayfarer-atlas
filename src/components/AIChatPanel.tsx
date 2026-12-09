@@ -114,8 +114,8 @@ export function AIChatPanel({
           AI Trip Concierge
         </h2>
         <div
-          className="quick-chips"
-          style={{ marginTop: 0, flexWrap: 'nowrap', overflowX: 'auto', paddingBottom: 4 }}
+          className="quick-chips ai-chips-row"
+          style={{ marginTop: 0 }}
         >
           {onQuickAdjust && (
             <>

@@ -994,9 +994,9 @@ body,
     display: none;
   }
 
-  /* Keep Leaflet zoom controls in visible upper-right map corner on mobile */
+  /* Keep Leaflet zoom controls below stacked mobile HUD pills */
   .leaflet-bottom.leaflet-right {
-    top: 56px;
+    top: 108px;
     bottom: auto !important;
     right: 10px;
   }
@@ -1030,4 +1030,20 @@ body,
     grid-template-columns: 1fr 1fr !important;
     gap: 10px !important;
   }
+}
+
+.ai-chips-row {
+  flex-wrap: nowrap !important;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+}
+
+.ai-chips-row::-webkit-scrollbar {
+  display: none;
+}
+
+.ai-chips-row .chip {
+  flex-shrink: 0;
+  white-space: nowrap;
 }
