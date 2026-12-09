@@ -113,7 +113,10 @@ export function AIChatPanel({
         <h2 className="serif" style={{ margin: '0 0 6px', fontSize: '1.1rem' }}>
           AI Trip Concierge
         </h2>
-        <div className="quick-chips" style={{ marginTop: 0 }}>
+        <div
+          className="quick-chips"
+          style={{ marginTop: 0, flexWrap: 'nowrap', overflowX: 'auto', paddingBottom: 4 }}
+        >
           {onQuickAdjust && (
             <>
               <button type="button" className="chip" onClick={() => handleDynamicAdjust('3hours', 'I only have 3 hours left')}>
@@ -170,10 +173,10 @@ export function AIChatPanel({
                 borderRadius: 14,
                 fontSize: '0.82rem',
                 lineHeight: 1.45,
-                background: msg.role === 'user' ? 'linear-gradient(135deg, #0284c7 0%, #0d9488 100%)' : 'rgba(22, 31, 50, 0.9)',
-                color: 'var(--text)',
-                border: msg.role === 'user' ? 'none' : '1px solid rgba(148,163,184,0.2)',
-                boxShadow: '0 4px 12px rgba(0,0,0,0.2)',
+                background: msg.role === 'user' ? 'linear-gradient(135deg, #d95d39 0%, #c2410c 100%)' : '#ffffff',
+                color: msg.role === 'user' ? '#ffffff' : '#1f2421',
+                border: msg.role === 'user' ? 'none' : '1px solid var(--border-glass)',
+                boxShadow: '0 4px 12px rgba(31, 36, 33, 0.08)',
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 4, fontSize: '0.7rem', opacity: 0.85, fontWeight: 700 }}>

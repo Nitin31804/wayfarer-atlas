@@ -330,10 +330,10 @@ export function CitiesSelector({
                       {stateCities.length} {stateCities.length === 1 ? 'City' : 'Cities'}
                     </span>
                     <div>
-                      <div style={{ fontWeight: 700, fontSize: '0.96rem', color: 'var(--text)' }}>
+                      <div style={{ fontWeight: 700, fontSize: '0.96rem', color: '#ffffff' }}>
                         {stateName}
                       </div>
-                      <div style={{ fontSize: '0.72rem', color: '#3f4843', marginTop: 2 }}>
+                      <div style={{ fontSize: '0.72rem', color: '#e2e8f0', marginTop: 2 }}>
                         {stateCities.map((c) => c.name).join(' · ')}
                       </div>
                     </div>
@@ -516,14 +516,14 @@ export function CitiesSelector({
                     )}
                   </div>
                   <div>
-                    <span style={{ fontSize: '0.68rem', color: idx === 0 && matched.length > 0 ? '#1b4d38' : '#3f4843', fontWeight: 700 }}>
+                    <span style={{ fontSize: '0.68rem', color: idx === 0 && matched.length > 0 ? '#6ee7b7' : '#e2e8f0', fontWeight: 700 }}>
                       {idx === 0 && matched.length > 0
                         ? `✨ BEST MATCH (${matched.length}/${interests.length})`
                         : matched.length > 0
                           ? `#${idx + 1} SUGGESTED (${matched.length} match)`
                           : `#${idx + 1} CITY`}
                     </span>
-                    <div className="serif" style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text)' }}>
+                    <div className="serif" style={{ fontSize: '1.1rem', fontWeight: 700, color: '#ffffff' }}>
                       {city.name}
                     </div>
                   </div>

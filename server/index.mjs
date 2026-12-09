@@ -1443,8 +1443,18 @@ app.get('/api/live/transit', async (req, res) => {
 
 // Serve production static bundle when running in production mode
 if (fs.existsSync(DIST_DIR)) {
-  app.use(express.static(DIST_DIR, { maxAge: '1d' }));
+  app.use(
+    express.static(DIST_DIR, {
+      maxAge: '1d',
+      setHeaders: (res, filePath) => {
+        if (filePath.endsWith('index.html') || filePath.endsWith('sw.js') || filePath.endsWith('manifest.webmanifest')) {
+          res.setHeader('Cache-Control', 'no-store, max-age=0');
+        }
+      },
+    })
+  );
   app.get(/^(?!\/api).*/, (_req, res) => {
+    res.setHeader('Cache-Control', 'no-store, max-age=0');
     res.sendFile(path.join(DIST_DIR, 'index.html'));
   });
 }

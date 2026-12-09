@@ -111,6 +111,7 @@ export function App() {
 
   // Refresh FX rates from free Frankfurter / ECB open API
   useEffect(() => {
+    if (!currentUser) return;
     void fetch('/api/proxy/fx')
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
@@ -123,7 +124,7 @@ export function App() {
         }
       })
       .catch(() => {});
-  }, []);
+  }, [currentUser]);
 
   // Verify HttpOnly session cookie on mount so localStorage never drifts from backend auth
   useEffect(() => {

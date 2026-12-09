@@ -253,19 +253,19 @@ export function PlacesList({
         <div
           style={{
             marginBottom: 10,
-            padding: '8px 11px',
+            padding: '9px 12px',
             borderRadius: 10,
-            background: 'rgba(56, 189, 248, 0.1)',
-            border: '1px solid rgba(56, 189, 248, 0.28)',
-            fontSize: '0.75rem',
-            color: '#bae6fd',
+            background: 'rgba(217, 93, 57, 0.1)',
+            border: '1px solid rgba(217, 93, 57, 0.25)',
+            fontSize: '0.76rem',
+            color: '#7c2d12',
           }}
         >
           Tap the checkbox on the places you want to visit (or click <strong>Select All</strong>) to build your route.
         </div>
       )}
 
-      <div className="photo-grid">
+      <div className="photo-grid" style={{ paddingBottom: 68 }}>
         {places.map((place, index) => {
           const isSelected = selectedPlaceIds.includes(place.id);
           const isHighlighted = highlightedPlaceId === place.id;
@@ -294,11 +294,11 @@ export function PlacesList({
                       onClick={() => onTogglePlace(place.id)}
                       style={{
                         border: 'none',
-                        background: 'rgba(15, 23, 42, 0.72)',
+                        background: 'rgba(255, 255, 255, 0.94)',
                         borderRadius: 8,
                         cursor: 'pointer',
                         padding: 4,
-                        color: isSelected ? '#d95d39' : '#4b5550',
+                        color: isSelected ? '#d95d39' : '#1f2421',
                       }}
                     >
                       {isSelected ? <CheckSquare size={17} /> : <Square size={17} />}

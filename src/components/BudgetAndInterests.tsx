@@ -449,9 +449,9 @@ export function BudgetAndInterests({
                   style={{
                     padding: '11px 12px',
                     borderRadius: 14,
-                    background: 'rgba(20, 30, 48, 0.72)',
-                    border: '1px solid rgba(148, 163, 184, 0.16)',
-                    boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.05)',
+                    background: 'var(--surface-subtle)',
+                    border: '1px solid var(--border-glass)',
+                    boxShadow: '0 2px 8px rgba(31, 36, 33, 0.04)',
                     display: 'flex',
                     flexDirection: 'column',
                     gap: 6,
