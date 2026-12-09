@@ -1,0 +1,10 @@
+{
+  "name": "Wayfarer Atlas",
+  "short_name": "Wayfarer",
+  "description": "Global Travel, 1-Day Picnic & Transit Planner",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090d16",
+  "theme_color": "#090d16",
+  "orientation": "portrait"
+}
