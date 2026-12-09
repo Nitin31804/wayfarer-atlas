@@ -341,7 +341,7 @@ export function RouteBuilder({
               className="chip"
               style={{ display: 'inline-flex', alignItems: 'center', gap: 5, cursor: placeStops.length === 0 ? 'not-allowed' : 'pointer' }}
             >
-              <Share2 size={13} color="#38bdf8" /> Share with Friends
+              <Share2 size={13} color="#d95d39" /> Share with Friends
             </button>
             <button
               type="button"
@@ -395,7 +395,7 @@ export function RouteBuilder({
                         justifyContent: 'space-between',
                         gap: 8,
                         fontSize: '0.76rem',
-                        color: '#e2e8f0',
+                        color: 'var(--text)',
                       }}
                     >
                       <button
@@ -408,7 +408,7 @@ export function RouteBuilder({
                         style={{
                           background: 'transparent',
                           border: 'none',
-                          color: '#e2e8f0',
+                          color: 'var(--text)',
                           textAlign: 'left',
                           cursor: 'pointer',
                           padding: '4px 2px',
@@ -471,7 +471,7 @@ export function RouteBuilder({
           <div style={{ fontSize: '0.72rem', color: '#7dd3fc', fontWeight: 700, marginBottom: 3 }}>
             1-DAY PICNIC START ({friendsCount} {friendsCount === 1 ? 'PERSON' : 'FRIENDS'})
           </div>
-          <div style={{ fontSize: '0.77rem', color: '#e2e8f0' }}>
+          <div style={{ fontSize: '0.77rem', color: 'var(--text)' }}>
             From <strong>{activeCity.picnicStart?.originName || originPlace || 'Home'}</strong>
             {activeCity.picnicStart?.nearestMetro && (
               <>
@@ -530,7 +530,7 @@ export function RouteBuilder({
           <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.74rem', color: '#c4b5fd', fontWeight: 700, marginBottom: 5 }}>
             <Globe size={13} /> INTERNATIONAL TRAVEL ESSENTIALS ({country.flag} {country.name.toUpperCase()})
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 6, fontSize: '0.73rem', color: '#e2e8f0' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 6, fontSize: '0.73rem', color: 'var(--text)' }}>
             {countryInfo.currencies && countryInfo.currencies.length > 0 && (
               <div><span style={{ color: '#94a3b8' }}>Currency:</span> <strong>{countryInfo.currencies.join(', ')}</strong></div>
             )}
@@ -564,14 +564,14 @@ export function RouteBuilder({
                 justifyContent: 'space-between',
                 fontSize: '0.75rem',
                 padding: '4px 0',
-                color: '#e2e8f0',
+                color: 'var(--text)',
               }}
             >
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-                {ic.isFlight ? <Plane size={13} color="#38bdf8" /> : <TrainFront size={13} color="#38bdf8" />}
+                {ic.isFlight ? <Plane size={13} color="#d95d39" /> : <TrainFront size={13} color="#d95d39" />}
                 {ic.fromCity.name} → {ic.toCity.name}
               </span>
-              <span className="mono" style={{ color: '#38bdf8', fontWeight: 700 }}>
+              <span className="mono" style={{ color: '#d95d39', fontWeight: 700 }}>
                 {fmtDuration(ic.mins)} · ~{fmtMoney(ic.costUsd)} ({ic.distKm} km)
               </span>
             </div>
@@ -643,13 +643,13 @@ export function RouteBuilder({
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8, textAlign: 'center' }}>
               <div>
                 <div style={{ fontSize: '0.68rem', color: '#94a3b8', fontWeight: 700 }}>TRANSIT TIME</div>
-                <div className="mono" style={{ fontWeight: 700, fontSize: '0.96rem', color: 'white' }}>
+                <div className="mono" style={{ fontWeight: 700, fontSize: '0.96rem', color: 'var(--text)' }}>
                   {fmtDuration(route.totalTransitMinutes)}
                 </div>
               </div>
               <div>
                 <div style={{ fontSize: '0.68rem', color: '#94a3b8', fontWeight: 700 }}>TRANSIT COST</div>
-                <div className="mono" style={{ fontWeight: 700, fontSize: '0.96rem', color: 'white' }}>
+                <div className="mono" style={{ fontWeight: 700, fontSize: '0.96rem', color: 'var(--text)' }}>
                   {fmtMoney(route.totalTransitCostUsd)}
                 </div>
               </div>
@@ -770,13 +770,13 @@ export function RouteBuilder({
                                 : placeIndex + 1}
                       </div>
                       <div style={{ flex: 1, minWidth: 0 }}>
-                        <div style={{ fontWeight: 700, fontSize: '0.88rem', color: 'white', display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                        <div style={{ fontWeight: 700, fontSize: '0.88rem', color: 'var(--text)', display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
                           <span>{stop.name}</span>
                           <span
                             className="mono"
                             style={{
                               fontSize: '0.68rem',
-                              color: '#38bdf8',
+                              color: '#d95d39',
                               background: 'rgba(56, 189, 248, 0.12)',
                               padding: '1px 6px',
                               borderRadius: 999,
@@ -853,11 +853,11 @@ export function RouteBuilder({
                           {leg.mode === 'walk' && <Footprints size={11} />}
                           {leg.mode === 'auto' ? (southAsia ? 'Auto / E-Rickshaw' : 'Cab / Rideshare') : leg.mode}
                         </span>
-                        <span className="mono" style={{ fontWeight: 700, color: '#e2e8f0' }}>
+                        <span className="mono" style={{ fontWeight: 700, color: 'var(--text)' }}>
                           {leg.durationMinutes} min · {leg.costUsd === 0 ? 'Free' : fmtMoney(leg.costUsd)} ({leg.distanceKm.toFixed(1)} km)
                         </span>
                       </div>
-                      <div style={{ marginTop: 4, fontWeight: 600, color: 'white' }}>{leg.lineName}</div>
+                      <div style={{ marginTop: 4, fontWeight: 600, color: 'var(--text)' }}>{leg.lineName}</div>
                       {leg.alternative && (
                         <div style={{ marginTop: 3, fontSize: '0.72rem', color: '#94a3b8' }}>
                           Alt ({leg.alternative.mode.toUpperCase()}): {leg.alternative.lineName} ·{' '}

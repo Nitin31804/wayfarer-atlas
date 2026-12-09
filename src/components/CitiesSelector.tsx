@@ -258,7 +258,7 @@ export function CitiesSelector({
     return (
       <div>
         <div style={{ marginBottom: 10 }}>
-          <h2 className="serif" style={{ margin: 0, fontSize: '1.25rem', color: 'white' }}>
+          <h2 className="serif" style={{ margin: 0, fontSize: '1.25rem', color: 'var(--text)' }}>
             All {stateGroups.length} States in {country.flag} {country.name}
           </h2>
           <p style={{ fontSize: '0.78rem', color: '#94a3b8', margin: '3px 0 0' }}>
@@ -284,8 +284,8 @@ export function CitiesSelector({
                 padding: '9px 12px 9px 32px',
                 borderRadius: 11,
                 border: '1px solid rgba(148, 163, 184, 0.25)',
-                background: '#0f172a',
-                color: 'white',
+                background: 'var(--input-bg)',
+                color: 'var(--text)',
                 fontSize: '0.84rem',
               }}
             />
@@ -322,7 +322,7 @@ export function CitiesSelector({
                         fontWeight: 700,
                         padding: '3px 8px',
                         borderRadius: 999,
-                        background: 'rgba(15, 23, 42, 0.78)',
+                        background: 'var(--surface-subtle)',
                         color: '#7dd3fc',
                       }}
                     >
@@ -330,7 +330,7 @@ export function CitiesSelector({
                       {stateCities.length} {stateCities.length === 1 ? 'City' : 'Cities'}
                     </span>
                     <div>
-                      <div style={{ fontWeight: 700, fontSize: '0.96rem', color: 'white' }}>
+                      <div style={{ fontWeight: 700, fontSize: '0.96rem', color: 'var(--text)' }}>
                         {stateName}
                       </div>
                       <div style={{ fontSize: '0.72rem', color: '#cbd5e1', marginTop: 2 }}>
@@ -392,7 +392,7 @@ export function CitiesSelector({
       )}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, flexWrap: 'wrap', gap: 10 }}>
         <div>
-          <h2 className="serif" style={{ margin: 0, fontSize: '1.25rem', color: 'white' }}>
+          <h2 className="serif" style={{ margin: 0, fontSize: '1.25rem', color: 'var(--text)' }}>
             {tripMode === 'states' && selectedState
               ? `Best Cities in ${selectedState}, ${country.flag} ${country.name}`
               : `All Best Places in ${country.flag} ${country.name}`}
@@ -454,8 +454,8 @@ export function CitiesSelector({
               padding: '9px 12px 9px 32px',
               borderRadius: 11,
               border: '1px solid rgba(148, 163, 184, 0.25)',
-              background: '#0f172a',
-              color: 'white',
+              background: 'var(--input-bg)',
+              color: 'var(--text)',
               fontSize: '0.84rem',
             }}
           />
@@ -503,14 +503,14 @@ export function CitiesSelector({
                         fontWeight: 700,
                         padding: '3px 8px',
                         borderRadius: 999,
-                        background: 'rgba(15, 23, 42, 0.78)',
+                        background: 'var(--surface-subtle)',
                         color: '#fbbf24',
                       }}
                     >
                       ★ {topHotelRating.toFixed(1)} Stays
                     </span>
                     {isSelected ? (
-                      <CheckCircle2 size={22} color="#38bdf8" fill="#0f172a" />
+                      <CheckCircle2 size={22} color="#d95d39" fill="#ffffff" />
                     ) : (
                       <Circle size={22} color="rgba(255,255,255,0.8)" />
                     )}
@@ -523,7 +523,7 @@ export function CitiesSelector({
                           ? `#${idx + 1} SUGGESTED (${matched.length} match)`
                           : `#${idx + 1} CITY`}
                     </span>
-                    <div className="serif" style={{ fontSize: '1.1rem', fontWeight: 700, color: 'white' }}>
+                    <div className="serif" style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text)' }}>
                       {city.name}
                     </div>
                   </div>

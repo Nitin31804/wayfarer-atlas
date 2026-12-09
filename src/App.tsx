@@ -506,7 +506,7 @@ export function App() {
       {/* Desktop Top Glass Bar matching Option 2 (Refined Dark Glass) */}
       <div className="desktop-top-nav">
         <div className="brand-title" style={{ margin: 0 }}>
-          <Compass size={20} color="#38bdf8" />
+          <Compass size={20} color="#d95d39" />
           <span>Wayfarer Atlas</span>
         </div>
 
@@ -559,7 +559,7 @@ export function App() {
               onClick={handleUseLiveLocation}
               disabled={locatingUser}
               style={{
-                background: 'rgba(19, 28, 46, 0.8)',
+                background: 'var(--surface-subtle)',
                 border: '1px solid rgba(56, 189, 248, 0.3)',
                 color: '#cbd5e1',
                 borderRadius: 999,
@@ -632,7 +632,7 @@ export function App() {
           <div className="android-handle-bar" />
           <span
             style={{
-              color: '#38bdf8',
+              color: '#d95d39',
               display: 'inline-flex',
               alignItems: 'center',
               gap: 4,
@@ -651,7 +651,7 @@ export function App() {
         <header className="sidebar-header">
           <div className="brand-row">
             <h1 className="brand-title" style={{ margin: 0, fontSize: '1.15rem' }}>
-              <Compass size={20} color="#38bdf8" />
+              <Compass size={20} color="#d95d39" />
               <span>Wayfarer Atlas</span>
             </h1>
             <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
@@ -705,14 +705,14 @@ export function App() {
                 gap: 8,
                 padding: '7px 11px',
                 borderRadius: 11,
-                background: 'rgba(15, 23, 42, 0.72)',
+                background: 'var(--surface-subtle)',
                 border: '1px solid rgba(56, 189, 248, 0.28)',
                 fontSize: '0.75rem',
                 color: '#cbd5e1',
               }}
             >
               <span>
-                📍 <strong style={{ color: 'white' }}>{originPlace || activeCountry?.name || 'Live Location'}</strong>
+                📍 <strong style={{ color: 'var(--text)' }}>{originPlace || activeCountry?.name || 'Live Location'}</strong>
                 {activeCountry ? ` · ${activeCountry.flag} ${activeCountry.name}` : ''}
               </span>
               <button

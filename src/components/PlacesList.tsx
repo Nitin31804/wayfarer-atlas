@@ -173,13 +173,13 @@ export function PlacesList({
                     <div style={{ fontSize: '0.72rem', color: '#94a3b8', marginBottom: 8 }}>
                       {hotel.area}
                       {distFromFirst !== null && (
-                        <span style={{ color: '#38bdf8', fontWeight: 600 }}>
+                        <span style={{ color: '#d95d39', fontWeight: 600 }}>
                           {' '}· {distFromFirst.toFixed(1)} km to #1
                         </span>
                       )}
                     </div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
-                      <span className="mono" style={{ fontWeight: 700, fontSize: '0.8rem', color: 'white' }}>
+                      <span className="mono" style={{ fontWeight: 700, fontSize: '0.8rem', color: 'var(--text)' }}>
                         ~{fmtCost(hotel.pricePerNightUsd)}/nt
                       </span>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
@@ -231,7 +231,7 @@ export function PlacesList({
 
       {/* Top 10 Places Photo Grid */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
-        <h2 className="serif" style={{ margin: 0, fontSize: '1.15rem', color: 'white' }}>
+        <h2 className="serif" style={{ margin: 0, fontSize: '1.15rem', color: 'var(--text)' }}>
           Top {places.length} Places in {activeCity.name}
         </h2>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -298,7 +298,7 @@ export function PlacesList({
                         borderRadius: 8,
                         cursor: 'pointer',
                         padding: 4,
-                        color: isSelected ? '#38bdf8' : '#94a3b8',
+                        color: isSelected ? '#d95d39' : '#94a3b8',
                       }}
                     >
                       {isSelected ? <CheckSquare size={17} /> : <Square size={17} />}
@@ -443,7 +443,7 @@ export function PlacesList({
                             style={{ width: 42, height: 42, borderRadius: 8, objectFit: 'cover', flexShrink: 0 }}
                           />
                           <div style={{ minWidth: 0, flex: 1 }}>
-                            <div style={{ fontWeight: 700, fontSize: '0.78rem', color: 'white' }}>
+                            <div style={{ fontWeight: 700, fontSize: '0.78rem', color: 'var(--text)' }}>
                               {rest.name}{' '}
                               <span style={{ color: '#fbbf24', fontSize: '0.72rem' }}>★ {rest.rating}</span>
                             </div>

@@ -571,7 +571,7 @@ export function LiveMap({
   }, [route, showRouteLines, mode]);
 
   return (
-    <div className={`map-stage ${layerType === 'standard' ? 'dark-tiles' : ''}`}>
+    <div className="map-stage">
       <div className="map-hud-top">
         {country && (
           <div className="hud-pill">

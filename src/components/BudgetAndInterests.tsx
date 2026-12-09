@@ -93,7 +93,7 @@ export function BudgetAndInterests({
       sub: tripMode === 'picnic' ? 'Metro · Auto' : 'Transit · Flights',
       pct: travelPct,
       amt: travelAmt,
-      color: '#38bdf8',
+      color: '#d95d39',
       bg: 'rgba(56, 189, 248, 0.12)',
       border: 'rgba(56, 189, 248, 0.32)',
       Icon: TrainFront,
@@ -186,8 +186,8 @@ export function BudgetAndInterests({
                       padding: '7px 9px',
                       borderRadius: 9,
                       border: '1px solid rgba(148,163,184,0.25)',
-                      background: '#0f172a',
-                      color: 'white',
+                      background: 'var(--input-bg)',
+                      color: 'var(--text)',
                       fontSize: '0.8rem',
                     }}
                   />
@@ -230,8 +230,8 @@ export function BudgetAndInterests({
                     padding: '7px 8px',
                     borderRadius: 9,
                     border: '1px solid rgba(148,163,184,0.25)',
-                    background: '#0f172a',
-                    color: 'white',
+                    background: 'var(--input-bg)',
+                    color: 'var(--text)',
                     fontSize: '0.82rem',
                   }}
                 >
@@ -259,8 +259,8 @@ export function BudgetAndInterests({
                       padding: '6px 8px',
                       borderRadius: 9,
                       border: '1px solid rgba(148,163,184,0.25)',
-                      background: '#0f172a',
-                      color: 'white',
+                      background: 'var(--input-bg)',
+                      color: 'var(--text)',
                       fontSize: '0.82rem',
                     }}
                   />
@@ -282,8 +282,8 @@ export function BudgetAndInterests({
                       padding: '6px 8px',
                       borderRadius: 9,
                       border: '1px solid rgba(148,163,184,0.25)',
-                      background: '#0f172a',
-                      color: 'white',
+                      background: 'var(--input-bg)',
+                      color: 'var(--text)',
                       fontSize: '0.84rem',
                       fontWeight: 700,
                     }}
@@ -309,8 +309,8 @@ export function BudgetAndInterests({
                 borderRadius: 10,
                 border: '1px solid rgba(148,163,184,0.25)',
                 fontWeight: 600,
-                background: '#0f172a',
-                color: 'white',
+                background: 'var(--input-bg)',
+                color: 'var(--text)',
               }}
             >
               {Object.keys(CURRENCY_RATES).map((code) => (
@@ -339,8 +339,8 @@ export function BudgetAndInterests({
                 padding: '8px 10px',
                 borderRadius: 10,
                 border: '1px solid rgba(148,163,184,0.25)',
-                background: '#0f172a',
-                color: 'white',
+                background: 'var(--input-bg)',
+                color: 'var(--text)',
                 fontWeight: 600,
                 fontSize: '0.95rem',
               }}
@@ -349,7 +349,7 @@ export function BudgetAndInterests({
             <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
               {tripMode === 'picnic' ? (
                 <>
-                  <Users size={13} color="#38bdf8" />
+                  <Users size={13} color="#d95d39" />
                   <input
                     aria-label="Number of friends"
                     type="number"
@@ -363,8 +363,8 @@ export function BudgetAndInterests({
                       padding: '8px 6px',
                       borderRadius: 10,
                       border: '1px solid rgba(148,163,184,0.25)',
-                      background: '#0f172a',
-                      color: 'white',
+                      background: 'var(--input-bg)',
+                      color: 'var(--text)',
                       fontWeight: 600,
                       textAlign: 'center',
                     }}
@@ -386,8 +386,8 @@ export function BudgetAndInterests({
                       padding: '8px 6px',
                       borderRadius: 10,
                       border: '1px solid rgba(148,163,184,0.25)',
-                      background: '#0f172a',
-                      color: 'white',
+                      background: 'var(--input-bg)',
+                      color: 'var(--text)',
                       fontWeight: 600,
                       textAlign: 'center',
                     }}
@@ -406,7 +406,7 @@ export function BudgetAndInterests({
             step={Math.max(50, Math.round(25 * rate.perUsd))}
             value={totalBudget}
             onChange={(e) => onBudgetChange(Number(e.target.value))}
-            style={{ width: '100%', accentColor: '#38bdf8' }}
+            style={{ width: '100%', accentColor: '#d95d39' }}
           />
 
           <div className="quick-chips">
@@ -462,7 +462,7 @@ export function BudgetAndInterests({
                     {s.label}
                   </div>
                   <div style={{ display: 'flex', alignItems: 'baseline', gap: 5 }}>
-                    <span className="mono" style={{ fontSize: '1.02rem', fontWeight: 800, color: 'white' }}>
+                    <span className="mono" style={{ fontSize: '1.02rem', fontWeight: 800, color: 'var(--text)' }}>
                       {rate.symbol}{s.amt.toLocaleString()}
                     </span>
                     <span className="mono" style={{ fontSize: '0.72rem', color: '#94a3b8', fontWeight: 600 }}>
@@ -497,7 +497,7 @@ export function BudgetAndInterests({
               marginTop: 10,
               padding: '8px 10px',
               borderRadius: 10,
-              background: 'rgba(15, 23, 42, 0.7)',
+              background: 'var(--surface-subtle)',
               border: '1px solid rgba(148, 163, 184, 0.15)',
               fontSize: '0.78rem',
               display: 'flex',
@@ -512,7 +512,7 @@ export function BudgetAndInterests({
               </strong>
             </span>
             {country && localAmount !== null && country.localCurrency !== currency && (
-              <span className="mono" style={{ color: '#38bdf8', fontWeight: 700 }}>
+              <span className="mono" style={{ color: '#d95d39', fontWeight: 700 }}>
                 ≈ {localAmount.toLocaleString()} {country.localCurrency}
               </span>
             )}

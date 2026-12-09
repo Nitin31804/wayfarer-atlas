@@ -482,13 +482,13 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
         {/* Right Main Pass: Login / Sign Up Form */}
         <div
           className="auth-form-panel"
-          style={{ padding: '42px 44px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}
+          style={{ padding: '42px 44px', display: 'flex', flexDirection: 'column', justifyContent: 'center', background: '#fdfbf7', color: '#1f2421' }}
         >
           <div style={{ marginBottom: 22 }}>
-            <h1 className="serif" style={{ margin: '0 0 6px', fontSize: '1.75rem', color: 'white' }}>
+            <h1 className="serif" style={{ margin: '0 0 6px', fontSize: '1.75rem', color: '#1f2421' }}>
               {mode === 'login' ? 'Check-In to Your Atlas' : 'Issue Your Traveler Pass'}
             </h1>
-            <p style={{ margin: 0, fontSize: '0.86rem', color: '#94a3b8' }}>
+            <p style={{ margin: 0, fontSize: '0.86rem', color: '#5c6460' }}>
               {mode === 'login'
                 ? 'Enter your email and password to board.'
                 : 'Create your traveler account, then log in to start planning.'}
@@ -502,8 +502,8 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
               gap: 6,
               padding: 4,
               borderRadius: 999,
-              background: 'rgba(15, 23, 42, 0.9)',
-              border: '1px solid rgba(148, 163, 184, 0.16)',
+              background: '#f4efe6',
+              border: '1px solid rgba(31, 36, 33, 0.12)',
               marginBottom: 16,
             }}
           >
@@ -552,7 +552,7 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
               <div>
                 <label
                   htmlFor="auth-name"
-                  style={{ display: 'block', fontSize: '0.73rem', fontWeight: 600, color: '#cbd5e1', marginBottom: 4 }}
+                  style={{ display: 'block', fontSize: '0.73rem', fontWeight: 600, color: '#1f2421', marginBottom: 4 }}
                 >
                   Full Name *
                 </label>
@@ -575,7 +575,7 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
             <div>
               <label
                 htmlFor="auth-gmail"
-                style={{ display: 'block', fontSize: '0.73rem', fontWeight: 600, color: '#cbd5e1', marginBottom: 4 }}
+                style={{ display: 'block', fontSize: '0.73rem', fontWeight: 600, color: '#1f2421', marginBottom: 4 }}
               >
                 Email Address *
               </label>
@@ -598,7 +598,7 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
               <div>
                 <label
                   htmlFor="auth-country"
-                  style={{ display: 'block', fontSize: '0.73rem', fontWeight: 600, color: '#cbd5e1', marginBottom: 4 }}
+                  style={{ display: 'block', fontSize: '0.73rem', fontWeight: 600, color: '#1f2421', marginBottom: 4 }}
                 >
                   Native Country *
                 </label>
@@ -627,7 +627,7 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
             <div>
               <label
                 htmlFor="auth-password"
-                style={{ display: 'block', fontSize: '0.73rem', fontWeight: 600, color: '#cbd5e1', marginBottom: 4 }}
+                style={{ display: 'block', fontSize: '0.73rem', fontWeight: 600, color: '#1f2421', marginBottom: 4 }}
               >
                 Password *
               </label>
@@ -648,7 +648,7 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
                   type="button"
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
                   onClick={() => setShowPassword((s) => !s)}
-                  style={{ border: 'none', background: 'transparent', color: '#94a3b8', cursor: 'pointer', padding: 0 }}
+                  style={{ border: 'none', background: 'transparent', color: '#5c6460', cursor: 'pointer', padding: 0 }}
                 >
                   {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
                 </button>
@@ -659,7 +659,7 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
               <div>
                 <label
                   htmlFor="auth-access-code"
-                  style={{ display: 'block', fontSize: '0.75rem', fontWeight: 600, color: '#cbd5e1', marginBottom: 6 }}
+                  style={{ display: 'block', fontSize: '0.75rem', fontWeight: 600, color: '#1f2421', marginBottom: 6 }}
                 >
                   Private Access Code
                 </label>
@@ -670,8 +670,8 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
                     gap: 8,
                     padding: '9px 12px',
                     borderRadius: 12,
-                    border: '1px solid rgba(255,255,255,0.12)',
-                    background: 'rgba(15, 23, 42, 0.72)',
+                    border: '1px solid rgba(31, 36, 33, 0.16)',
+                    background: '#ffffff',
                   }}
                 >
                   <input
@@ -687,7 +687,7 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
                       border: 'none',
                       outline: 'none',
                       background: 'transparent',
-                      color: '#f8fafc',
+                      color: '#1f2421',
                       fontSize: '0.86rem',
                     }}
                   />

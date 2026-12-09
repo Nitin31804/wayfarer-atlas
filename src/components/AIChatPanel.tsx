@@ -171,7 +171,7 @@ export function AIChatPanel({
                 fontSize: '0.82rem',
                 lineHeight: 1.45,
                 background: msg.role === 'user' ? 'linear-gradient(135deg, #0284c7 0%, #0d9488 100%)' : 'rgba(22, 31, 50, 0.9)',
-                color: 'white',
+                color: 'var(--text)',
                 border: msg.role === 'user' ? 'none' : '1px solid rgba(148,163,184,0.2)',
                 boxShadow: '0 4px 12px rgba(0,0,0,0.2)',
               }}
@@ -188,10 +188,10 @@ export function AIChatPanel({
                     marginTop: 8,
                     padding: '9px 10px',
                     borderRadius: 10,
-                    background: 'rgba(15, 23, 42, 0.75)',
+                    background: 'var(--surface-subtle)',
                     border: '1px solid rgba(56, 189, 248, 0.25)',
                     fontSize: '0.76rem',
-                    color: '#e2e8f0',
+                    color: 'var(--text)',
                   }}
                 >
                   <div style={{ fontWeight: 700, color: '#38bdf8', marginBottom: 6 }}>
