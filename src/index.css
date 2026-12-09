@@ -801,26 +801,26 @@ body,
     width: 100vw;
   }
 
-  /* Floating Google-Maps-style top search header on Android */
+  /* Floating Google-Maps-style bottom sheet on mobile */
   .sidebar {
     position: fixed;
     left: 0;
     right: 0;
     bottom: calc(68px + env(safe-area-inset-bottom, 0px));
-    height: 54dvh;
-    background: rgba(11, 17, 32, 0.96);
+    height: 64dvh;
+    background: rgba(11, 17, 32, 0.98);
     backdrop-filter: blur(22px);
     -webkit-backdrop-filter: blur(22px);
     border-right: none;
     border-top: 1px solid rgba(148, 163, 184, 0.22);
-    border-radius: 26px 26px 0 0;
+    border-radius: 24px 24px 0 0;
     box-shadow: 0 -14px 40px rgba(0, 0, 0, 0.62);
     z-index: 1100;
-    transition: height 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: height 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.2s ease;
   }
 
   .sidebar.sheet-peek {
-    height: 56px;
+    height: 54px;
   }
 
   .sidebar.sheet-peek .sidebar-header,
@@ -829,13 +829,31 @@ body,
   }
 
   .sidebar.sheet-full {
-    height: calc(100dvh - 74px - env(safe-area-inset-bottom, 0px));
+    height: calc(100dvh - 68px - env(safe-area-inset-bottom, 0px));
+    border-radius: 0;
+    border-top: none;
   }
 
   .sidebar-scroll {
     -webkit-overflow-scrolling: touch;
     overscroll-behavior-y: contain;
-    padding: 12px 14px 22px;
+    padding: 16px 16px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .card {
+    padding: 16px;
+    border-radius: 18px;
+  }
+
+  .sidebar-header {
+    padding: 8px 16px 10px;
+  }
+
+  .brand-row {
+    margin-bottom: 8px;
   }
 
   .android-sheet-handle {
@@ -1002,5 +1020,14 @@ body,
 
   .auth-pass-panel {
     display: none !important;
+  }
+
+  .auth-form-panel {
+    padding: 24px 18px !important;
+  }
+
+  .stat-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 10px !important;
   }
 }

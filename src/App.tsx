@@ -56,7 +56,9 @@ export function App() {
 
   const [activeCountry, setActiveCountry] = useState<CountryData | null>(defaultCountry);
   const [activeTab, setActiveTab] = useState<ActiveTab>('setup');
-  const [sheetState, setSheetState] = useState<'peek' | 'half' | 'full'>('half');
+  const [sheetState, setSheetState] = useState<'peek' | 'half' | 'full'>(() =>
+    typeof window !== 'undefined' && window.innerWidth <= 900 ? 'full' : 'half'
+  );
   const [currency, setCurrency] = useState<CurrencyCode>(
     (defaultCountry.localCurrency in CURRENCY_RATES
       ? defaultCountry.localCurrency
@@ -624,12 +626,25 @@ export function App() {
             }
           }}
         >
-          <span style={{ fontSize: '0.7rem', color: '#94a3b8', fontWeight: 600 }}>
-            {sheetState === 'peek' ? 'Map View' : sheetState === 'full' ? 'Full Planner' : 'Split View'}
+          <span style={{ fontSize: '0.72rem', color: '#94a3b8', fontWeight: 600 }}>
+            {sheetState === 'peek' ? 'Map View' : sheetState === 'full' ? 'Planner' : 'Split View'}
           </span>
           <div className="android-handle-bar" />
-          <span style={{ color: '#38bdf8', display: 'inline-flex', alignItems: 'center' }}>
-            {sheetState === 'full' ? <ChevronDown size={16} /> : <ChevronUp size={16} />}
+          <span
+            style={{
+              color: '#38bdf8',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 4,
+              fontSize: '0.72rem',
+              fontWeight: 600,
+              background: 'rgba(56, 189, 248, 0.12)',
+              padding: '4px 10px',
+              borderRadius: 999,
+            }}
+          >
+            {sheetState === 'peek' ? 'Planner' : sheetState === 'full' ? 'Map' : 'Expand'}
+            {sheetState === 'full' ? <ChevronDown size={14} /> : <ChevronUp size={14} />}
           </span>
         </div>
 

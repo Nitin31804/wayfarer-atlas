@@ -480,7 +480,10 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
         </div>
 
         {/* Right Main Pass: Login / Sign Up Form */}
-        <div style={{ padding: '42px 44px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+        <div
+          className="auth-form-panel"
+          style={{ padding: '42px 44px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}
+        >
           <div style={{ marginBottom: 22 }}>
             <h1 className="serif" style={{ margin: '0 0 6px', fontSize: '1.75rem', color: 'white' }}>
               {mode === 'login' ? 'Check-In to Your Atlas' : 'Issue Your Traveler Pass'}
