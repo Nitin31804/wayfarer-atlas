@@ -126,7 +126,7 @@ export function BudgetAndInterests({
       sub: tripMode === 'picnic' ? 'Markets · Fun' : 'Souvenirs · Malls',
       pct: shoppingPct,
       amt: shoppingAmt,
-      color: '#34d399',
+      color: '#1b5e3f',
       bg: 'rgba(52, 211, 153, 0.12)',
       border: 'rgba(52, 211, 153, 0.32)',
       Icon: ShoppingBag,
@@ -170,7 +170,7 @@ export function BudgetAndInterests({
             <>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 10, marginTop: 10 }}>
               <div>
-                <label htmlFor="picnic-origin" style={{ display: 'block', fontSize: '0.68rem', color: '#94a3b8', fontWeight: 700, marginBottom: 4 }}>
+                <label htmlFor="picnic-origin" style={{ display: 'block', fontSize: '0.68rem', color: '#4b5550', fontWeight: 700, marginBottom: 4 }}>
                   STARTING FROM (YOUR LOCATION)
                 </label>
                 <div style={{ display: 'flex', gap: 5 }}>
@@ -200,7 +200,7 @@ export function BudgetAndInterests({
                     style={{
                       border: '1px solid rgba(56,189,248,0.4)',
                       background: 'rgba(56,189,248,0.14)',
-                      color: '#7dd3fc',
+                      color: '#b84422',
                       borderRadius: 9,
                       padding: '0 9px',
                       cursor: 'pointer',
@@ -218,7 +218,7 @@ export function BudgetAndInterests({
                 </div>
               </div>
               <div>
-                <label htmlFor="picnic-city" style={{ display: 'block', fontSize: '0.68rem', color: '#94a3b8', fontWeight: 700, marginBottom: 4 }}>
+                <label htmlFor="picnic-city" style={{ display: 'block', fontSize: '0.68rem', color: '#4b5550', fontWeight: 700, marginBottom: 4 }}>
                   PICNIC CITY
                 </label>
                 <select
@@ -245,7 +245,7 @@ export function BudgetAndInterests({
             </div>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginTop: 8 }}>
                 <div>
-                  <label htmlFor="picnic-start-time" style={{ display: 'block', fontSize: '0.68rem', color: '#94a3b8', fontWeight: 700, marginBottom: 4 }}>
+                  <label htmlFor="picnic-start-time" style={{ display: 'block', fontSize: '0.68rem', color: '#4b5550', fontWeight: 700, marginBottom: 4 }}>
                     <Clock size={11} style={{ verticalAlign: 'middle', marginRight: 3 }} />
                     START TIME
                   </label>
@@ -266,7 +266,7 @@ export function BudgetAndInterests({
                   />
                 </div>
                 <div>
-                  <label htmlFor="picnic-hours" style={{ display: 'block', fontSize: '0.68rem', color: '#94a3b8', fontWeight: 700, marginBottom: 4 }}>
+                  <label htmlFor="picnic-hours" style={{ display: 'block', fontSize: '0.68rem', color: '#4b5550', fontWeight: 700, marginBottom: 4 }}>
                     AVAILABLE TIME (HRS)
                   </label>
                   <input
@@ -369,7 +369,7 @@ export function BudgetAndInterests({
                       textAlign: 'center',
                     }}
                   />
-                  <span style={{ fontSize: '0.73rem', color: '#94a3b8', fontWeight: 600 }}>friends</span>
+                  <span style={{ fontSize: '0.73rem', color: '#4b5550', fontWeight: 600 }}>friends</span>
                 </>
               ) : (
                 <>
@@ -392,7 +392,7 @@ export function BudgetAndInterests({
                       textAlign: 'center',
                     }}
                   />
-                  <span style={{ fontSize: '0.78rem', color: '#94a3b8', fontWeight: 600 }}>days</span>
+                  <span style={{ fontSize: '0.78rem', color: '#4b5550', fontWeight: 600 }}>days</span>
                 </>
               )}
             </div>
@@ -458,14 +458,14 @@ export function BudgetAndInterests({
                   }}
                 >
                   <IconComp size={18} color={s.color} strokeWidth={1.75} />
-                  <div style={{ fontSize: '0.73rem', color: '#94a3b8', fontWeight: 600 }}>
+                  <div style={{ fontSize: '0.73rem', color: '#4b5550', fontWeight: 600 }}>
                     {s.label}
                   </div>
                   <div style={{ display: 'flex', alignItems: 'baseline', gap: 5 }}>
                     <span className="mono" style={{ fontSize: '1.02rem', fontWeight: 800, color: 'var(--text)' }}>
                       {rate.symbol}{s.amt.toLocaleString()}
                     </span>
-                    <span className="mono" style={{ fontSize: '0.72rem', color: '#94a3b8', fontWeight: 600 }}>
+                    <span className="mono" style={{ fontSize: '0.72rem', color: '#4b5550', fontWeight: 600 }}>
                       / {s.pct}%
                     </span>
                   </div>
@@ -519,7 +519,7 @@ export function BudgetAndInterests({
           </div>
 
           <div style={{ marginTop: 12, paddingTop: 10, borderTop: '1px dashed rgba(148,163,184,0.2)' }}>
-            <div style={{ fontSize: '0.73rem', color: '#94a3b8', fontWeight: 700, marginBottom: 6, display: 'flex', alignItems: 'center', gap: 5 }}>
+            <div style={{ fontSize: '0.73rem', color: '#4b5550', fontWeight: 700, marginBottom: 6, display: 'flex', alignItems: 'center', gap: 5 }}>
               <UserCheck size={13} /> VISITOR TYPE (ENTRY TICKET RATES)
             </div>
             <div className="quick-chips" style={{ marginTop: 0 }}>
@@ -539,7 +539,7 @@ export function BudgetAndInterests({
               </button>
             </div>
             {country?.hasDualPricing && (
-              <p style={{ fontSize: '0.72rem', color: '#34d399', margin: '6px 0 0', fontWeight: 500 }}>
+              <p style={{ fontSize: '0.72rem', color: '#1b5e3f', margin: '6px 0 0', fontWeight: 500 }}>
                 Dual pricing active in {country.name}: showing{' '}
                 <strong>{visitorType === 'native' ? 'Native / Citizen' : 'International Tourist'}</strong> monument & park rates.
               </p>
@@ -566,7 +566,7 @@ export function BudgetAndInterests({
               ))}
             </div>
 
-            <div style={{ fontSize: '0.68rem', color: '#94a3b8', fontWeight: 700, marginTop: 10, marginBottom: 5 }}>
+            <div style={{ fontSize: '0.68rem', color: '#4b5550', fontWeight: 700, marginTop: 10, marginBottom: 5 }}>
               TRAVEL VIBE (SOLO / PEACEFUL)
             </div>
             <div className="quick-chips" style={{ marginTop: 0 }}>

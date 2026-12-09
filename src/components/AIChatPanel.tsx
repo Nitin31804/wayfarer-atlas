@@ -204,7 +204,7 @@ export function AIChatPanel({
                   ))}
                   <div
                     className="mono"
-                    style={{ marginTop: 6, fontWeight: 700, color: '#fbbf24', fontSize: '0.74rem' }}
+                    style={{ marginTop: 6, fontWeight: 700, color: '#92400e', fontSize: '0.74rem' }}
                   >
                     Est. total (stays + entries + food + transit): ~
                     {CURRENCY_RATES[msg.plan.currency].symbol}

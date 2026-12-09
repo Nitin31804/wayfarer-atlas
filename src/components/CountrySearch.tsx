@@ -152,7 +152,7 @@ export function CountrySearch({ activeCountry, onSelectCountry }: CountrySearchP
       )}
 
       {errorMsg && (
-        <p role="alert" style={{ color: '#fca5a5', fontSize: '0.76rem', margin: '6px 0 0' }}>{errorMsg}</p>
+        <p role="alert" style={{ color: '#b91c1c', fontSize: '0.76rem', margin: '6px 0 0' }}>{errorMsg}</p>
       )}
     </div>
   );

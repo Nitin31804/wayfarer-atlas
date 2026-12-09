@@ -97,7 +97,7 @@ export function SharedTripView({ tripId, onExit }: { tripId: string; onExit: () 
         </button>
 
         {loading && <div className="section-card">Loading shared trip...</div>}
-        {error && <div className="section-card" style={{ color: '#fca5a5' }}>{error}</div>}
+        {error && <div className="section-card" style={{ color: '#b91c1c' }}>{error}</div>}
 
         {trip && (
           <div className="section-card" style={{ padding: 20 }}>
@@ -106,7 +106,7 @@ export function SharedTripView({ tripId, onExit }: { tripId: string; onExit: () 
             </div>
             <h1 style={{ margin: '6px 0 10px', fontSize: '1.35rem' }}>{trip.title}</h1>
 
-            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginBottom: 16, fontSize: '0.82rem', color: '#cbd5e1' }}>
+            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginBottom: 16, fontSize: '0.82rem', color: '#3f4843' }}>
               <span className="chip">
                 <Users size={13} style={{ marginRight: 4 }} />
                 {friends} {friends === 1 ? 'person' : 'friends'}
@@ -119,7 +119,7 @@ export function SharedTripView({ tripId, onExit }: { tripId: string; onExit: () 
               {trip.payload?.days && <span className="chip">{trip.payload.days} day(s)</span>}
             </div>
 
-            <div style={{ fontSize: '0.8rem', color: '#94a3b8', marginBottom: 10 }}>
+            <div style={{ fontSize: '0.8rem', color: '#4b5550', marginBottom: 10 }}>
               Vote on stops with your group:
             </div>
 
@@ -146,7 +146,7 @@ export function SharedTripView({ tripId, onExit }: { tripId: string; onExit: () 
                         <div style={{ fontWeight: 700, fontSize: '0.9rem' }}>
                           #{idx + 1} {stop.name}
                         </div>
-                        <div style={{ fontSize: '0.72rem', color: '#94a3b8', textTransform: 'capitalize' }}>
+                        <div style={{ fontSize: '0.72rem', color: '#4b5550', textTransform: 'capitalize' }}>
                           {stop.kind}
                         </div>
                       </div>

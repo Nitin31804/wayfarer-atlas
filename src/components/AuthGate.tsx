@@ -538,7 +538,7 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
                 borderRadius: 10,
                 background: 'rgba(16, 185, 129, 0.16)',
                 border: '1px solid rgba(16, 185, 129, 0.45)',
-                color: '#6ee7b7',
+                color: '#1b4d38',
                 fontSize: '0.78rem',
                 fontWeight: 600,
               }}
@@ -703,7 +703,7 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
                   borderRadius: 10,
                   background: 'rgba(239, 68, 68, 0.14)',
                   border: '1px solid rgba(239, 68, 68, 0.35)',
-                  color: '#fca5a5',
+                  color: '#b91c1c',
                   fontSize: '0.77rem',
                 }}
               >
@@ -729,7 +729,7 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
                   justifyContent: 'center',
                   padding: '10px 14px',
                   fontSize: '0.82rem',
-                  color: '#7dd3fc',
+                  color: '#b84422',
                   borderColor: 'rgba(56, 189, 248, 0.35)',
                   background: 'rgba(56, 189, 248, 0.08)',
                 }}

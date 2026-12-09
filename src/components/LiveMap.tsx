@@ -254,7 +254,7 @@ export function LiveMap({
               padding:4px 9px;
               border-radius:999px;
               background:rgba(30, 41, 59, 0.92);
-              color:#e2e8f0;
+              color:#1f2421;
               font-weight:700;
               font-size:11px;
               white-space:nowrap;
@@ -355,7 +355,7 @@ export function LiveMap({
       marker.bindPopup(
         `<div style="font-family:Plus Jakarta Sans,sans-serif;min-width:190px">
           <strong>#${idx + 1} ${escapeHtml(place.name)}</strong><br/>
-          <span style="color:#94a3b8;font-size:12px">${escapeHtml(place.city)} · ${
+          <span style="color:#4b5550;font-size:12px">${escapeHtml(place.city)} · ${
             effectiveCost === 0 ? 'Free' : `$${effectiveCost}`
           }</span>
           ${
@@ -493,10 +493,10 @@ export function LiveMap({
         leg.mode === 'metro'
           ? '#38bdf8'
           : leg.mode === 'bus'
-            ? '#34d399'
+            ? '#1b5e3f'
             : leg.mode === 'auto'
               ? '#f59e0b'
-              : '#cbd5e1';
+              : '#3f4843';
       const dashArray = leg.mode === 'walk' ? '6, 6' : undefined;
 
       if (leg.mode !== 'walk') {
@@ -583,7 +583,7 @@ export function LiveMap({
               </span>
             )}
             {liveTempC !== null && (
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, color: '#94a3b8' }}>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, color: '#4b5550' }}>
                 <CloudSun size={13} /> {liveTempC}°C
               </span>
             )}
@@ -622,7 +622,7 @@ export function LiveMap({
               <span className="legend-dot" style={{ background: '#38bdf8' }} /> Metro
             </div>
             <div className="legend-item">
-              <span className="legend-dot" style={{ background: '#34d399' }} /> Bus
+              <span className="legend-dot" style={{ background: '#1b5e3f' }} /> Bus
             </div>
           </>
         )}
