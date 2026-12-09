@@ -527,7 +527,7 @@ export function RouteBuilder({
             borderColor: 'rgba(139, 92, 246, 0.3)',
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.74rem', color: '#c4b5fd', fontWeight: 700, marginBottom: 5 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.74rem', color: '#4338ca', fontWeight: 700, marginBottom: 5 }}>
             <Globe size={13} /> INTERNATIONAL TRAVEL ESSENTIALS ({country.flag} {country.name.toUpperCase()})
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 6, fontSize: '0.73rem', color: 'var(--text)' }}>

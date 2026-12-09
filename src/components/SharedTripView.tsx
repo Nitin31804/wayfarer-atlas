@@ -79,8 +79,8 @@ export function SharedTripView({ tripId, onExit }: { tripId: string; onExit: () 
     <div
       style={{
         minHeight: '100vh',
-        background: 'radial-gradient(circle at top, #0f172a 0%, #020617 70%)',
-        color: '#f8fafc',
+        background: 'var(--bg-dark)',
+        color: 'var(--text)',
         padding: '24px 16px',
         display: 'flex',
         justifyContent: 'center',
@@ -101,7 +101,7 @@ export function SharedTripView({ tripId, onExit }: { tripId: string; onExit: () 
 
         {trip && (
           <div className="section-card" style={{ padding: 20 }}>
-            <div style={{ fontSize: '0.75rem', color: '#38bdf8', fontWeight: 700, textTransform: 'uppercase' }}>
+            <div style={{ fontSize: '0.75rem', color: '#b84422', fontWeight: 700, textTransform: 'uppercase' }}>
               Shared Hangout & Trip Plan · {trip.countryName}
             </div>
             <h1 style={{ margin: '6px 0 10px', fontSize: '1.35rem' }}>{trip.title}</h1>

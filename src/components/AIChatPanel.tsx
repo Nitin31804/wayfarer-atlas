@@ -194,7 +194,7 @@ export function AIChatPanel({
                     color: 'var(--text)',
                   }}
                 >
-                  <div style={{ fontWeight: 700, color: '#38bdf8', marginBottom: 6 }}>
+                  <div style={{ fontWeight: 700, color: '#b84422', marginBottom: 6 }}>
                     Cities: {msg.plan.selectedCities.map((c) => c.name).join(' → ')}
                   </div>
                   {msg.plan.summaryLines.map((line, i) => (

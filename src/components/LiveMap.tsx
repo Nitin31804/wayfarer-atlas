@@ -578,7 +578,7 @@ export function LiveMap({
             <span>{country.flag}</span>
             <span>{mode === 'city' && activeCity ? `${activeCity.name}, ${country.name}` : country.name}</span>
             {localTime && (
-              <span className="mono" style={{ display: 'inline-flex', alignItems: 'center', gap: 4, color: '#38bdf8' }}>
+              <span className="mono" style={{ display: 'inline-flex', alignItems: 'center', gap: 4, color: '#b84422' }}>
                 <Clock size={13} /> {localTime}
               </span>
             )}
@@ -598,7 +598,7 @@ export function LiveMap({
               className={`layer-btn ${layerType === layer ? 'active' : ''}`}
               onClick={() => setLayerType(layer)}
             >
-              {layer === 'standard' ? 'Dark' : layer === 'transit' ? 'Transit' : 'Satellite'}
+              {layer === 'standard' ? 'Map' : layer === 'transit' ? 'Transit' : 'Satellite'}
             </button>
           ))}
         </div>
