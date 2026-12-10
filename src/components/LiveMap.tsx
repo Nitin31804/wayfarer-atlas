@@ -136,7 +136,7 @@ export function LiveMap({
     }
     tileLayerRef.current = L.tileLayer(TILE_URLS[layerType].url, {
       attribution: TILE_URLS[layerType].attribution,
-      maxNativeZoom: 16,
+      maxNativeZoom: layerType === 'satellite' ? 18 : 16,
       maxZoom: 18,
     }).addTo(map);
     if (layerType === 'satellite') {
