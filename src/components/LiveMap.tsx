@@ -98,6 +98,7 @@ export function LiveMap({
 
     const tile = L.tileLayer(TILE_URLS.standard.url, {
       attribution: TILE_URLS.standard.attribution,
+      maxNativeZoom: 16,
       maxZoom: 18,
     }).addTo(map);
 
@@ -126,6 +127,7 @@ export function LiveMap({
     }
     tileLayerRef.current = L.tileLayer(TILE_URLS[layerType].url, {
       attribution: TILE_URLS[layerType].attribution,
+      maxNativeZoom: 16,
       maxZoom: 18,
     }).addTo(map);
   }, [layerType]);
