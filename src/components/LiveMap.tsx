@@ -103,9 +103,10 @@ export function LiveMap({
 
     const tile = L.tileLayer(TILE_URLS.standard.url, {
       attribution: TILE_URLS.standard.attribution,
-      maxNativeZoom: 16,
-      maxZoom: 18,
+      maxNativeZoom: 17,
+      maxZoom: 17,
     }).addTo(map);
+    map.setMaxZoom(17);
 
     mapRef.current = map;
     tileLayerRef.current = tile;
@@ -134,17 +135,19 @@ export function LiveMap({
       labelsLayerRef.current.remove();
       labelsLayerRef.current = null;
     }
+    const layerMaxZoom = layerType === 'satellite' ? 18 : 17;
+    map.setMaxZoom(layerMaxZoom);
     tileLayerRef.current = L.tileLayer(TILE_URLS[layerType].url, {
       attribution: TILE_URLS[layerType].attribution,
-      maxNativeZoom: layerType === 'satellite' ? 18 : 16,
-      maxZoom: 18,
+      maxNativeZoom: layerMaxZoom,
+      maxZoom: layerMaxZoom,
     }).addTo(map);
     if (layerType === 'satellite') {
       labelsLayerRef.current = L.tileLayer(
         'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',
         {
           attribution: 'Labels &copy; Esri',
-          maxNativeZoom: 16,
+          maxNativeZoom: 17,
           maxZoom: 18,
           pane: 'overlayPane',
         }
