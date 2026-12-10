@@ -62,9 +62,9 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
 
   useEffect(() => {
     if (introStage === 'ready') return;
-    const t1 = window.setTimeout(() => setIntroStage('opening'), 620);
-    const t2 = window.setTimeout(() => setIntroStage('zooming'), 1220);
-    const t3 = window.setTimeout(() => setIntroStage('ready'), 1820);
+    const t1 = window.setTimeout(() => setIntroStage('opening'), 1050);
+    const t2 = window.setTimeout(() => setIntroStage('zooming'), 2250);
+    const t3 = window.setTimeout(() => setIntroStage('ready'), 3300);
     return () => {
       window.clearTimeout(t1);
       window.clearTimeout(t2);
