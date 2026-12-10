@@ -74,6 +74,7 @@ export function BudgetAndInterests({
   onFindTopPlaces,
 }: BudgetAndInterestsProps) {
   const rate = CURRENCY_RATES[currency];
+  const [showMoreOptions, setShowMoreOptions] = useState(false);
   const [budgetDraft, setBudgetDraft] = useState(String(totalBudget));
   const [isEditingBudget, setIsEditingBudget] = useState(false);
 
@@ -253,16 +254,17 @@ export function BudgetAndInterests({
                 </select>
               </div>
             </div>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginTop: 8 }}>
-                <div>
-                  <label htmlFor="picnic-start-time" style={{ display: 'block', fontSize: '0.68rem', color: '#4b5550', fontWeight: 700, marginBottom: 4 }}>
-                    <Clock size={11} style={{ verticalAlign: 'middle', marginRight: 3 }} />
-                    START TIME
-                  </label>
-                  <input
-                    id="picnic-start-time"
-                    type="time"
-                    value={startTime}
+              {showMoreOptions && (
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginTop: 10 }}>
+                  <div>
+                    <label htmlFor="picnic-start-time" style={{ display: 'block', fontSize: '0.68rem', color: '#4b5550', fontWeight: 700, marginBottom: 4 }}>
+                      <Clock size={11} style={{ verticalAlign: 'middle', marginRight: 3 }} />
+                      START TIME
+                    </label>
+                    <input
+                      id="picnic-start-time"
+                      type="time"
+                      value={startTime}
                     onChange={(e) => onStartTimeChange(e.target.value)}
                     style={{
                       width: '100%',
@@ -298,8 +300,9 @@ export function BudgetAndInterests({
                       fontWeight: 700,
                     }}
                   />
+                  </div>
                 </div>
-              </div>
+              )}
             </>
           )}
         </div>
@@ -481,14 +484,16 @@ export function BudgetAndInterests({
               ))}
           </div>
 
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
-              gap: 10,
-              marginTop: 12,
-            }}
-          >
+          {showMoreOptions && (
+            <>
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+                  gap: 10,
+                  marginTop: 12,
+                }}
+              >
             {budgetSections.map((s) => {
               const IconComp = s.Icon;
               return (
@@ -586,19 +591,30 @@ export function BudgetAndInterests({
                 Native / Resident
               </button>
             </div>
-            {country?.hasDualPricing && (
-              <p style={{ fontSize: '0.72rem', color: '#1b5e3f', margin: '6px 0 0', fontWeight: 500 }}>
-                Dual pricing active in {country.name}: showing{' '}
-                <strong>{visitorType === 'native' ? 'Native / Citizen' : 'International Tourist'}</strong> monument & park rates.
-              </p>
-            )}
-          </div>
+              {country?.hasDualPricing && (
+                <p style={{ fontSize: '0.72rem', color: '#1b5e3f', margin: '6px 0 0', fontWeight: 500 }}>
+                  Dual pricing active in {country.name}: showing{' '}
+                  <strong>{visitorType === 'native' ? 'Native / Citizen' : 'International Tourist'}</strong> monument & park rates.
+                </p>
+              )}
+            </div>
+            </>
+          )}
+
+          <button
+            type="button"
+            className="chip"
+            onClick={() => setShowMoreOptions((v) => !v)}
+            style={{ marginTop: 12, width: '100%', justifyContent: 'center', fontSize: '0.76rem' }}
+          >
+            {showMoreOptions ? 'Hide extra options' : 'More options (Allocation, Timing & Visitor Type)'}
+          </button>
         </div>
 
         <div className="section-card" style={{ marginBottom: 0, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
           <div>
             <h2 className="section-title" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-              <Compass size={15} color="#1a73e8" /> Interests & Travel Vibe
+              <Compass size={15} color="#1a73e8" /> Interests
             </h2>
             <div className="quick-chips" style={{ marginTop: 0 }}>
               {INTEREST_OPTIONS.map((opt) => (
@@ -608,28 +624,30 @@ export function BudgetAndInterests({
                   className={`chip ${interests.includes(opt.id) ? 'selected' : ''}`}
                   onClick={() => onToggleInterest(opt.id)}
                 >
-                  <span>{opt.emoji}</span>
                   <span>{opt.label}</span>
                 </button>
               ))}
             </div>
 
-            <div style={{ fontSize: '0.68rem', color: '#4b5550', fontWeight: 700, marginTop: 10, marginBottom: 5 }}>
-              TRAVEL VIBE (SOLO / PEACEFUL)
-            </div>
-            <div className="quick-chips" style={{ marginTop: 0 }}>
-              {TRAVEL_VIBES.map((v) => (
-                <button
-                  key={v.id}
-                  type="button"
-                  className={`chip ${vibes.includes(v.id) ? 'selected' : ''}`}
-                  onClick={() => onToggleVibe(v.id)}
-                >
-                  <span>{v.emoji}</span>
-                  <span>{v.label}</span>
-                </button>
-              ))}
-            </div>
+            {showMoreOptions && (
+              <>
+                <div style={{ fontSize: '0.68rem', color: '#4b5550', fontWeight: 700, marginTop: 12, marginBottom: 5 }}>
+                  TRAVEL VIBE
+                </div>
+                <div className="quick-chips" style={{ marginTop: 0 }}>
+                  {TRAVEL_VIBES.map((v) => (
+                    <button
+                      key={v.id}
+                      type="button"
+                      className={`chip ${vibes.includes(v.id) ? 'selected' : ''}`}
+                      onClick={() => onToggleVibe(v.id)}
+                    >
+                      <span>{v.label}</span>
+                    </button>
+                  ))}
+                </div>
+              </>
+            )}
           </div>
 
           <button type="button" className="primary-btn" style={{ marginTop: 14 }} onClick={onFindTopPlaces} disabled={!country}>
