@@ -341,7 +341,7 @@ export function RouteBuilder({
               className="chip"
               style={{ display: 'inline-flex', alignItems: 'center', gap: 5, cursor: placeStops.length === 0 ? 'not-allowed' : 'pointer' }}
             >
-              <Share2 size={13} color="#d95d39" /> Share with Friends
+              <Share2 size={13} color="#1a73e8" /> Share with Friends
             </button>
             <button
               type="button"
@@ -468,7 +468,7 @@ export function RouteBuilder({
             borderColor: 'rgba(56, 189, 248, 0.3)',
           }}
         >
-          <div style={{ fontSize: '0.72rem', color: '#b84422', fontWeight: 700, marginBottom: 3 }}>
+          <div style={{ fontSize: '0.72rem', color: '#1967d2', fontWeight: 700, marginBottom: 3 }}>
             1-DAY PICNIC START ({friendsCount === 0 ? 'SOLO TRAVELER' : friendsCount === 1 ? '1 FRIEND' : `${friendsCount} FRIENDS`})
           </div>
           <div style={{ fontSize: '0.77rem', color: 'var(--text)' }}>
@@ -568,10 +568,10 @@ export function RouteBuilder({
               }}
             >
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-                {ic.isFlight ? <Plane size={13} color="#d95d39" /> : <TrainFront size={13} color="#d95d39" />}
+                {ic.isFlight ? <Plane size={13} color="#1a73e8" /> : <TrainFront size={13} color="#1a73e8" />}
                 {ic.fromCity.name} → {ic.toCity.name}
               </span>
-              <span className="mono" style={{ color: '#d95d39', fontWeight: 700 }}>
+              <span className="mono" style={{ color: '#1a73e8', fontWeight: 700 }}>
                 {fmtDuration(ic.mins)} · ~{fmtMoney(ic.costUsd)} ({ic.distKm} km)
               </span>
             </div>
@@ -776,7 +776,7 @@ export function RouteBuilder({
                             className="mono"
                             style={{
                               fontSize: '0.68rem',
-                              color: '#d95d39',
+                              color: '#1a73e8',
                               background: 'rgba(56, 189, 248, 0.12)',
                               padding: '1px 6px',
                               borderRadius: 999,
@@ -823,7 +823,7 @@ export function RouteBuilder({
                             borderRadius: 999,
                             background: 'rgba(14, 165, 233, 0.14)',
                             border: '1px solid rgba(56, 189, 248, 0.3)',
-                            color: '#b84422',
+                            color: '#1967d2',
                             fontSize: '0.67rem',
                             fontWeight: 700,
                             cursor: 'pointer',

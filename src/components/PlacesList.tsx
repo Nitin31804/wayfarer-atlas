@@ -173,7 +173,7 @@ export function PlacesList({
                     <div style={{ fontSize: '0.72rem', color: '#4b5550', marginBottom: 8 }}>
                       {hotel.area}
                       {distFromFirst !== null && (
-                        <span style={{ color: '#d95d39', fontWeight: 600 }}>
+                        <span style={{ color: '#1a73e8', fontWeight: 600 }}>
                           {' '}· {distFromFirst.toFixed(1)} km to #1
                         </span>
                       )}
@@ -255,8 +255,8 @@ export function PlacesList({
             marginBottom: 10,
             padding: '9px 12px',
             borderRadius: 10,
-            background: 'rgba(217, 93, 57, 0.1)',
-            border: '1px solid rgba(217, 93, 57, 0.25)',
+            background: 'rgba(26, 115, 232, 0.1)',
+            border: '1px solid rgba(26, 115, 232, 0.25)',
             fontSize: '0.76rem',
             color: '#7c2d12',
           }}
@@ -298,7 +298,7 @@ export function PlacesList({
                         borderRadius: 8,
                         cursor: 'pointer',
                         padding: 4,
-                        color: isSelected ? '#d95d39' : '#1f2421',
+                        color: isSelected ? '#1a73e8' : '#1f2421',
                       }}
                     >
                       {isSelected ? <CheckSquare size={17} /> : <Square size={17} />}
@@ -330,7 +330,7 @@ export function PlacesList({
                     <div
                       style={{
                         fontSize: '0.72rem',
-                        color: '#b84422',
+                        color: '#1967d2',
                         background: 'rgba(56, 189, 248, 0.1)',
                         border: '1px solid rgba(56, 189, 248, 0.22)',
                         borderRadius: 8,
@@ -356,7 +356,7 @@ export function PlacesList({
                           padding: '2px 8px',
                           borderRadius: 999,
                           background: 'rgba(56, 189, 248, 0.16)',
-                          color: '#b84422',
+                          color: '#1967d2',
                         }}
                       >
                         {vibe}
@@ -396,7 +396,7 @@ export function PlacesList({
                         borderRadius: 999,
                         background: 'rgba(14, 165, 233, 0.16)',
                         border: '1px solid rgba(56, 189, 248, 0.35)',
-                        color: '#b84422',
+                        color: '#1967d2',
                         fontSize: '0.67rem',
                         fontWeight: 700,
                         cursor: 'pointer',

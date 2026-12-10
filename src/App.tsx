@@ -519,7 +519,7 @@ export function App() {
       {/* Desktop Top Glass Bar matching Option 2 (Refined Dark Glass) */}
       <div className="desktop-top-nav">
         <div className="brand-title" style={{ margin: 0 }}>
-          <Compass size={20} color="#d95d39" />
+          <Compass size={20} color="#1a73e8" />
           <span>Wayfarer Atlas</span>
         </div>
 
@@ -645,7 +645,7 @@ export function App() {
           <div className="android-handle-bar" />
           <span
             style={{
-              color: '#d95d39',
+              color: '#1a73e8',
               display: 'inline-flex',
               alignItems: 'center',
               gap: 4,
@@ -664,7 +664,7 @@ export function App() {
         <header className="sidebar-header">
           <div className="brand-row">
             <h1 className="brand-title" style={{ margin: 0, fontSize: '1.15rem' }}>
-              <Compass size={20} color="#d95d39" />
+              <Compass size={20} color="#1a73e8" />
               <span>Wayfarer Atlas</span>
             </h1>
             <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
@@ -735,7 +735,7 @@ export function App() {
                 style={{
                   background: 'rgba(56, 189, 248, 0.16)',
                   border: '1px solid rgba(56, 189, 248, 0.4)',
-                  color: '#b84422',
+                  color: '#1967d2',
                   borderRadius: 999,
                   padding: '3px 9px',
                   fontSize: '0.68rem',

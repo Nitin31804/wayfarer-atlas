@@ -101,7 +101,7 @@ export function SharedTripView({ tripId, onExit }: { tripId: string; onExit: () 
 
         {trip && (
           <div className="section-card" style={{ padding: 20 }}>
-            <div style={{ fontSize: '0.75rem', color: '#b84422', fontWeight: 700, textTransform: 'uppercase' }}>
+            <div style={{ fontSize: '0.75rem', color: '#1967d2', fontWeight: 700, textTransform: 'uppercase' }}>
               Shared Hangout & Trip Plan · {trip.countryName}
             </div>
             <h1 style={{ margin: '6px 0 10px', fontSize: '1.35rem' }}>{trip.title}</h1>

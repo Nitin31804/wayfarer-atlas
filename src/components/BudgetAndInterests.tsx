@@ -103,7 +103,7 @@ export function BudgetAndInterests({
       sub: tripMode === 'picnic' ? 'Metro · Auto' : 'Transit · Flights',
       pct: travelPct,
       amt: travelAmt,
-      color: '#d95d39',
+      color: '#1a73e8',
       bg: 'rgba(56, 189, 248, 0.12)',
       border: 'rgba(56, 189, 248, 0.32)',
       Icon: TrainFront,
@@ -210,7 +210,7 @@ export function BudgetAndInterests({
                     style={{
                       border: '1px solid rgba(56,189,248,0.4)',
                       background: 'rgba(56,189,248,0.14)',
-                      color: '#b84422',
+                      color: '#1967d2',
                       borderRadius: 9,
                       padding: '0 9px',
                       cursor: 'pointer',
@@ -306,7 +306,7 @@ export function BudgetAndInterests({
 
         <div className="section-card" style={{ marginBottom: 0 }}>
           <h2 className="section-title" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-            <DollarSign size={15} color="#d95d39" /> {tripMode === 'picnic' ? 'Budget & Group Size' : 'Tour Budget & Allocation'}
+            <DollarSign size={15} color="#1a73e8" /> {tripMode === 'picnic' ? 'Budget & Group Size' : 'Tour Budget & Allocation'}
           </h2>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 10 }}>
@@ -392,7 +392,7 @@ export function BudgetAndInterests({
                     whiteSpace: 'nowrap',
                   }}
                 >
-                  <Users size={13} color="#d95d39" />
+                  <Users size={13} color="#1a73e8" />
                   {friendsCount === 0 ? 'Solo (0 friends)' : friendsCount === 1 ? '1 friend' : `${friendsCount} friends`}
                 </span>
               ) : (
@@ -430,16 +430,16 @@ export function BudgetAndInterests({
             step={Math.max(50, Math.round(25 * rate.perUsd))}
             value={totalBudget}
             onChange={(e) => onBudgetChange(Number(e.target.value))}
-            style={{ width: '100%', accentColor: '#d95d39' }}
+            style={{ width: '100%', accentColor: '#1a73e8' }}
           />
 
           {tripMode === 'picnic' && (
             <div style={{ marginTop: 10, marginBottom: 4 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
                 <label htmlFor="friends-slider" style={{ fontSize: '0.72rem', fontWeight: 700, color: '#4b5550', display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-                  <Users size={13} color="#d95d39" /> NO. OF FRIENDS (0 – 12)
+                  <Users size={13} color="#1a73e8" /> NO. OF FRIENDS (0 – 12)
                 </label>
-                <span className="mono" style={{ fontSize: '0.74rem', fontWeight: 700, color: '#b84422' }}>
+                <span className="mono" style={{ fontSize: '0.74rem', fontWeight: 700, color: '#1967d2' }}>
                   {friendsCount === 0 ? '0 (Solo)' : friendsCount}
                 </span>
               </div>
@@ -560,7 +560,7 @@ export function BudgetAndInterests({
               </strong>
             </span>
             {country && localAmount !== null && country.localCurrency !== currency && (
-              <span className="mono" style={{ color: '#d95d39', fontWeight: 700 }}>
+              <span className="mono" style={{ color: '#1a73e8', fontWeight: 700 }}>
                 ≈ {localAmount.toLocaleString()} {country.localCurrency}
               </span>
             )}
@@ -598,7 +598,7 @@ export function BudgetAndInterests({
         <div className="section-card" style={{ marginBottom: 0, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
           <div>
             <h2 className="section-title" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-              <Compass size={15} color="#d95d39" /> Interests & Travel Vibe
+              <Compass size={15} color="#1a73e8" /> Interests & Travel Vibe
             </h2>
             <div className="quick-chips" style={{ marginTop: 0 }}>
               {INTEREST_OPTIONS.map((opt) => (

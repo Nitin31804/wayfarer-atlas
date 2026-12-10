@@ -310,7 +310,7 @@ export function LiveMap({
               font-weight:700;
               font-size:11px;
               white-space:nowrap;
-              border:1.5px solid #d95d39;
+              border:1.5px solid #1a73e8;
               box-shadow:0 4px 12px rgba(0,0,0,0.32);
             ">${escapeHtml(st.stateName)}</div>`,
             iconSize: [110, 24],
@@ -631,7 +631,7 @@ export function LiveMap({
             <span>{country.flag}</span>
             <span>{mode === 'city' && activeCity ? `${activeCity.name}, ${country.name}` : country.name}</span>
             {localTime && (
-              <span className="mono" style={{ display: 'inline-flex', alignItems: 'center', gap: 4, color: '#b84422' }}>
+              <span className="mono" style={{ display: 'inline-flex', alignItems: 'center', gap: 4, color: '#1967d2' }}>
                 <Clock size={13} /> {localTime}
               </span>
             )}

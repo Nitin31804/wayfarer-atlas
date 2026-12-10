@@ -173,7 +173,7 @@ export function AIChatPanel({
                 borderRadius: 14,
                 fontSize: '0.82rem',
                 lineHeight: 1.45,
-                background: msg.role === 'user' ? 'linear-gradient(135deg, #d95d39 0%, #c2410c 100%)' : '#ffffff',
+                background: msg.role === 'user' ? 'linear-gradient(135deg, #1a73e8 0%, #1557b0 100%)' : '#ffffff',
                 color: msg.role === 'user' ? '#ffffff' : '#1f2421',
                 border: msg.role === 'user' ? 'none' : '1px solid var(--border-glass)',
                 boxShadow: '0 4px 12px rgba(31, 36, 33, 0.08)',
@@ -197,7 +197,7 @@ export function AIChatPanel({
                     color: 'var(--text)',
                   }}
                 >
-                  <div style={{ fontWeight: 700, color: '#b84422', marginBottom: 6 }}>
+                  <div style={{ fontWeight: 700, color: '#1967d2', marginBottom: 6 }}>
                     Cities: {msg.plan.selectedCities.map((c) => c.name).join(' → ')}
                   </div>
                   {msg.plan.summaryLines.map((line, i) => (

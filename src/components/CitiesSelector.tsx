@@ -323,7 +323,7 @@ export function CitiesSelector({
                         padding: '3px 8px',
                         borderRadius: 999,
                         background: 'var(--surface-subtle)',
-                        color: '#b84422',
+                        color: '#1967d2',
                       }}
                     >
                       <MapPinned size={10} style={{ marginRight: 4, verticalAlign: 'middle' }} />
@@ -510,7 +510,7 @@ export function CitiesSelector({
                       ★ {topHotelRating.toFixed(1)} Stays
                     </span>
                     {isSelected ? (
-                      <CheckCircle2 size={22} color="#d95d39" fill="#ffffff" />
+                      <CheckCircle2 size={22} color="#1a73e8" fill="#ffffff" />
                     ) : (
                       <Circle size={22} color="rgba(255,255,255,0.8)" />
                     )}
@@ -544,7 +544,7 @@ export function CitiesSelector({
                         padding: '2px 7px',
                         borderRadius: 999,
                         background: 'rgba(56, 189, 248, 0.16)',
-                        color: '#b84422',
+                        color: '#1967d2',
                         textTransform: 'capitalize',
                       }}
                     >
