@@ -291,30 +291,6 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
 
           {/* Real Paper Passport Page 01 / Page 02 */}
           <div className="passport-page-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-            {/* Subtle Ashoka Chakra Security Watermark */}
-            <svg
-              aria-hidden="true"
-              width="210"
-              height="210"
-              viewBox="0 0 100 100"
-              style={{
-                position: 'absolute',
-                top: '52%',
-                left: '50%',
-                transform: 'translate(-50%, -50%)',
-                opacity: 0.035,
-                pointerEvents: 'none',
-              }}
-            >
-              <circle cx="50" cy="50" r="42" stroke="#0d2444" strokeWidth="2.5" fill="none" />
-              <circle cx="50" cy="50" r="8" stroke="#0d2444" strokeWidth="2" fill="none" />
-              <path
-                d="M50 8V92M8 50H92M20.3 20.3L79.7 79.7M79.7 20.3L20.3 79.7M34 11.2L66 88.8M66 11.2L34 88.8M11.2 34L88.8 66M88.8 34L11.2 66"
-                stroke="#0d2444"
-                strokeWidth="1.2"
-              />
-            </svg>
-
             {pageTurn !== 'none' && (
               <div
                 aria-hidden="true"
@@ -323,22 +299,22 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
             )}
 
             {/* Top Official Passport Header */}
-            <div>
+            <div style={{ background: '#f3ede0' }}>
               <div
                 style={{
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
                   gap: 8,
-                  padding: '12px 18px 10px 24px',
-                  borderBottom: '1.5px solid rgba(13, 36, 68, 0.2)',
-                  fontSize: '0.68rem',
+                  padding: '12px 18px 10px 22px',
+                  borderBottom: '1.5px solid rgba(13, 36, 68, 0.22)',
+                  fontSize: '0.7rem',
                   fontWeight: 700,
                   color: '#0d2444',
                 }}
               >
                 <span className="passport-ocr" style={{ whiteSpace: 'nowrap' }}>
-                  REPUBLIC OF INDIA · भारत गणराज्य
+                  REPUBLIC OF INDIA
                 </span>
                 <button
                   type="button"
@@ -354,14 +330,14 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
                     }
                   }}
                   style={{
-                    border: '1px solid rgba(154, 52, 18, 0.35)',
-                    background: 'rgba(154, 52, 18, 0.06)',
+                    border: '1px solid rgba(154, 52, 18, 0.4)',
+                    background: '#ffffff',
                     borderRadius: 4,
-                    padding: '2px 7px',
+                    padding: '2px 8px',
                     color: '#9a3412',
                     cursor: 'pointer',
                     fontWeight: 700,
-                    fontSize: '0.66rem',
+                    fontSize: '0.68rem',
                     whiteSpace: 'nowrap',
                   }}
                 >
@@ -375,10 +351,10 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
                 style={{
                   display: 'flex',
                   justifyContent: 'space-between',
-                  padding: '6px 18px 6px 24px',
-                  borderBottom: '1px dashed rgba(13, 36, 68, 0.16)',
-                  fontSize: '0.62rem',
-                  color: '#334155',
+                  padding: '6px 18px 6px 22px',
+                  borderBottom: '1px solid rgba(13, 36, 68, 0.14)',
+                  fontSize: '0.64rem',
+                  color: '#1e293b',
                 }}
               >
                 <span>TYPE: P</span>
@@ -429,9 +405,9 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
                 </div>
               )}
 
-              <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 13 }}>
+              <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 15 }}>
                 {mode === 'signup' && (
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 12 }}>
+                  <>
                     <div>
                       <label htmlFor="auth-name" style={labelStyle}>
                         Full Name · नाम
@@ -467,7 +443,7 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
                         ))}
                       </datalist>
                     </div>
-                  </div>
+                  </>
                 )}
 
                 <div>
