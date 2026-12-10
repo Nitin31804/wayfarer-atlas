@@ -1081,6 +1081,15 @@ export function App() {
                 : activeCountry?.cities || rankedCities
           }
           focusOnSelection={Boolean(focusedStateCities && focusedStateCities.length > 0)}
+          liveLocation={
+            liveCoords || originCoords
+              ? {
+                  lat: (liveCoords || originCoords)!.lat,
+                  lng: (liveCoords || originCoords)!.lng,
+                  label: originPlace || 'Live Location',
+                }
+              : null
+          }
           selectedCityIds={selectedCityIds}
           activeCity={activeCity}
           places={activeCityPlaces}

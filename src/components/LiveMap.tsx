@@ -29,6 +29,7 @@ interface LiveMapProps {
   showRouteLines: boolean;
   highlightedPlaceId: string | null;
   focusOnSelection?: boolean;
+  liveLocation?: { lat: number; lng: number; label?: string } | null;
   onSelectCityMarker: (cityId: string) => void;
   onSelectPlaceMarker: (placeId: string) => void;
 }
@@ -73,6 +74,7 @@ export function LiveMap({
   showRouteLines,
   highlightedPlaceId,
   focusOnSelection = false,
+  liveLocation = null,
   onSelectCityMarker,
   onSelectPlaceMarker,
 }: LiveMapProps) {
@@ -222,6 +224,23 @@ export function LiveMap({
     const group = markersLayerRef.current;
     if (!group) return;
     group.clearLayers();
+
+    if (liveLocation) {
+      const gpsIcon = L.divIcon({
+        className: 'custom-live-location-pin',
+        html: `<div style="position:relative;width:24px;height:24px;display:flex;align-items:center;justify-content:center;">
+          <span style="position:absolute;inset:-6px;border-radius:999px;background:rgba(37,99,235,0.22);border:1.5px solid rgba(37,99,235,0.45);"></span>
+          <span style="width:14px;height:14px;border-radius:50%;background:#2563eb;border:2.5px solid #ffffff;box-shadow:0 2px 8px rgba(0,0,0,0.4);"></span>
+        </div>`,
+        iconSize: [24, 24],
+        iconAnchor: [12, 12],
+      });
+      L.marker([liveLocation.lat, liveLocation.lng], { icon: gpsIcon, zIndexOffset: 900 })
+        .bindPopup(
+          `<strong>Your Live Location</strong><br/>${escapeHtml(liveLocation.label || 'Current GPS Position')}`
+        )
+        .addTo(group);
+    }
 
     if (mode === 'country') {
       if (mapStage === 'country-label' && country) {
@@ -472,6 +491,7 @@ export function LiveMap({
     mapStage,
     stateMarkers,
     focusOnSelection,
+    liveLocation,
     showRouteLines,
     onSelectCityMarker,
     onSelectStateMarker,
