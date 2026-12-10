@@ -469,7 +469,7 @@ export function RouteBuilder({
           }}
         >
           <div style={{ fontSize: '0.72rem', color: '#b84422', fontWeight: 700, marginBottom: 3 }}>
-            1-DAY PICNIC START ({friendsCount} {friendsCount === 1 ? 'PERSON' : 'FRIENDS'})
+            1-DAY PICNIC START ({friendsCount === 0 ? 'SOLO TRAVELER' : friendsCount === 1 ? '1 FRIEND' : `${friendsCount} FRIENDS`})
           </div>
           <div style={{ fontSize: '0.77rem', color: 'var(--text)' }}>
             From <strong>{activeCity.picnicStart?.originName || originPlace || 'Home'}</strong>
@@ -487,7 +487,7 @@ export function RouteBuilder({
                 {' '}→ <strong>{activeCity.name}</strong>
               </>
             )}{' '}
-            (Auto fares split {friendsCount} ways)
+            {friendsCount > 1 ? `(Auto fares split ${friendsCount} ways)` : '(Solo fare)'}
           </div>
           {route.stops.length > 0 && (() => {
             const totalMins =

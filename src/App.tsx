@@ -239,7 +239,7 @@ export function App() {
       routeMode,
       undefined,
       visitorType,
-      tripMode === 'picnic' ? friendsCount : 1,
+      tripMode === 'picnic' ? Math.max(1, friendsCount) : 1,
       tripMode === 'picnic',
       activeCountry?.code
     );

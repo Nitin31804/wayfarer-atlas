@@ -376,29 +376,25 @@ export function BudgetAndInterests({
 
             <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
               {tripMode === 'picnic' ? (
-                <>
+                <span
+                  className="mono"
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 5,
+                    padding: '6px 10px',
+                    borderRadius: 10,
+                    background: 'var(--surface-subtle)',
+                    border: '1px solid var(--border-glass)',
+                    fontSize: '0.76rem',
+                    fontWeight: 700,
+                    color: 'var(--text)',
+                    whiteSpace: 'nowrap',
+                  }}
+                >
                   <Users size={13} color="#d95d39" />
-                  <input
-                    aria-label="Number of friends"
-                    type="number"
-                    min={1}
-                    max={12}
-                    value={friendsCount}
-                    onChange={(e) => onFriendsCountChange(Math.max(1, Math.min(12, Number(e.target.value) || 1)))}
-                    className="mono"
-                    style={{
-                      width: 58,
-                      padding: '8px 6px',
-                      borderRadius: 10,
-                      border: '1px solid rgba(148,163,184,0.25)',
-                      background: 'var(--input-bg)',
-                      color: 'var(--text)',
-                      fontWeight: 600,
-                      textAlign: 'center',
-                    }}
-                  />
-                  <span style={{ fontSize: '0.73rem', color: '#4b5550', fontWeight: 600 }}>friends</span>
-                </>
+                  {friendsCount === 0 ? 'Solo (0 friends)' : friendsCount === 1 ? '1 friend' : `${friendsCount} friends`}
+                </span>
               ) : (
                 <>
                   <input
@@ -436,6 +432,30 @@ export function BudgetAndInterests({
             onChange={(e) => onBudgetChange(Number(e.target.value))}
             style={{ width: '100%', accentColor: '#d95d39' }}
           />
+
+          {tripMode === 'picnic' && (
+            <div style={{ marginTop: 10, marginBottom: 4 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
+                <label htmlFor="friends-slider" style={{ fontSize: '0.72rem', fontWeight: 700, color: '#4b5550', display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                  <Users size={13} color="#d95d39" /> NO. OF FRIENDS (0 – 12)
+                </label>
+                <span className="mono" style={{ fontSize: '0.74rem', fontWeight: 700, color: '#b84422' }}>
+                  {friendsCount === 0 ? '0 (Solo)' : friendsCount}
+                </span>
+              </div>
+              <input
+                id="friends-slider"
+                aria-label="Number of friends"
+                type="range"
+                min={0}
+                max={12}
+                step={1}
+                value={friendsCount}
+                onChange={(e) => onFriendsCountChange(Number(e.target.value))}
+                style={{ width: '100%', accentColor: '#2d6a4f' }}
+              />
+            </div>
+          )}
 
           <div className="quick-chips">
             {PRESETS.map((p) => {
