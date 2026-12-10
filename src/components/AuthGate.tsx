@@ -19,13 +19,43 @@ const COUNTRY_SUGGESTIONS = [
   'Germany',
 ];
 
+const BACKDROP_SCENES = [
+  {
+    label: 'Kyoto, Japan',
+    url: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1800&q=80',
+  },
+  {
+    label: 'Amalfi Coast, Italy',
+    url: 'https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1800&q=80',
+  },
+  {
+    label: 'Paris, France',
+    url: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1800&q=80',
+  },
+  {
+    label: 'Agra, India',
+    url: 'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1800&q=80',
+  },
+  {
+    label: 'Tokyo, Japan',
+    url: 'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1800&q=80',
+  },
+];
+
 export function AuthGate({ onAuthenticated }: AuthGateProps) {
+  const [sceneIndex, setSceneIndex] = useState(0);
   const [introStage, setIntroStage] = useState<'dropping' | 'opening' | 'zooming' | 'ready'>(() =>
     typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
       ? 'ready'
       : 'dropping'
   );
-  const [mode, setMode] = useState<'login' | 'signup'>('signup');
+  const [mode, setMode] = useState<'login' | 'signup'>(() => {
+    try {
+      return localStorage.getItem('wayfarer_has_registered') === '1' ? 'login' : 'signup';
+    } catch {
+      return 'signup';
+    }
+  });
   const [name, setName] = useState('');
   const [gmail, setGmail] = useState('');
   const [nativeCountry, setNativeCountry] = useState('');
@@ -44,6 +74,13 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
     setMode(nextMode);
     window.setTimeout(() => setPageTurn('none'), 880);
   }
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setSceneIndex((i) => (i + 1) % BACKDROP_SCENES.length);
+    }, 6000);
+    return () => window.clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -97,12 +134,22 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
       }
 
       if (mode === 'signup') {
+        try {
+          localStorage.setItem('wayfarer_has_registered', '1');
+        } catch {
+          // ignore
+        }
         switchPassportPage('login');
         setPassword('');
         setSignupNotice(`REGISTERED: ${data.user?.name || gmail}. SIGN IN ON PAGE 02.`);
         return;
       }
 
+      try {
+        localStorage.setItem('wayfarer_has_registered', '1');
+      } catch {
+        // ignore
+      }
       onAuthenticated(data.user);
     } catch {
       setError('Could not reach the server. Please try again.');
@@ -157,13 +204,64 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
         padding: '18px 14px',
         overflowX: 'hidden',
         overflowY: 'auto',
-        background: '#ffffff',
+        background: '#0f172a',
       }}
     >
+      {/* Full-Bleed Crossfading Destination Photography Backdrop */}
+      {BACKDROP_SCENES.map((scene, idx) => (
+        <img
+          key={scene.url}
+          src={scene.url}
+          alt={scene.label}
+          style={{
+            position: 'absolute',
+            inset: 0,
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            opacity: idx === sceneIndex ? 1 : 0,
+            transform: idx === sceneIndex ? 'scale(1.04)' : 'scale(1)',
+            transition: 'opacity 1.5s ease, transform 6.5s ease-out',
+            pointerEvents: 'none',
+          }}
+        />
+      ))}
+
+      {/* Subtle Scrim for Clean Passport Contrast */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: 'absolute',
+          inset: 0,
+          background: 'radial-gradient(circle at center, rgba(15, 23, 42, 0.22) 0%, rgba(15, 23, 42, 0.56) 100%)',
+          pointerEvents: 'none',
+        }}
+      />
+
+      {/* Destination Location Pill */}
+      <div
+        style={{
+          position: 'absolute',
+          bottom: 16,
+          right: 18,
+          zIndex: 5,
+          padding: '5px 12px',
+          borderRadius: 999,
+          background: 'rgba(15, 23, 42, 0.58)',
+          backdropFilter: 'blur(8px)',
+          border: '1px solid rgba(255, 255, 255, 0.22)',
+          color: '#ffffff',
+          fontSize: '0.74rem',
+          fontWeight: 600,
+        }}
+      >
+        {BACKDROP_SCENES[sceneIndex].label}
+      </div>
+
       {/* Real Indian Passport Drop -> Open First Page -> Zoom-In Stage */}
       <div
         className="passport-stage"
-        style={{ maxWidth: 430 }}
+        style={{ maxWidth: 430, zIndex: 10 }}
         onClick={() => {
           if (introStage !== 'ready') setIntroStage('ready');
         }}
