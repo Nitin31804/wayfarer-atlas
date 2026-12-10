@@ -6,7 +6,6 @@ import {
   Globe,
   Lock,
   Mail,
-  Plane,
   User,
 } from 'lucide-react';
 import type { UserProfile } from '../types/travel';
@@ -28,31 +27,12 @@ const COUNTRY_SUGGESTIONS = [
   'Germany',
 ];
 
-const BACKDROP_SCENES = [
-  {
-    label: 'Kyoto, Japan',
-    url: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1800&q=80',
-  },
-  {
-    label: 'Amalfi Coast, Italy',
-    url: 'https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1800&q=80',
-  },
-  {
-    label: 'Paris, France',
-    url: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1800&q=80',
-  },
-  {
-    label: 'Agra, India',
-    url: 'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1800&q=80',
-  },
-  {
-    label: 'Tokyo, Japan',
-    url: 'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1800&q=80',
-  },
-];
-
 export function AuthGate({ onAuthenticated }: AuthGateProps) {
-  const [sceneIndex, setSceneIndex] = useState(0);
+  const [introStage, setIntroStage] = useState<'dropping' | 'opening' | 'zooming' | 'ready'>(() =>
+    typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+      ? 'ready'
+      : 'dropping'
+  );
   const [mode, setMode] = useState<'login' | 'signup'>('signup');
   const [name, setName] = useState('');
   const [gmail, setGmail] = useState('');
@@ -81,10 +61,15 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
   }, []);
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setSceneIndex((i) => (i + 1) % BACKDROP_SCENES.length);
-    }, 6000);
-    return () => clearInterval(timer);
+    if (introStage === 'ready') return;
+    const t1 = window.setTimeout(() => setIntroStage('opening'), 620);
+    const t2 = window.setTimeout(() => setIntroStage('zooming'), 1220);
+    const t3 = window.setTimeout(() => setIntroStage('ready'), 1820);
+    return () => {
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+      window.clearTimeout(t3);
+    };
   }, []);
 
   async function handleSubmit(e: React.FormEvent) {
@@ -148,343 +133,120 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
     }
   }
 
-  const originCode = (nativeCountry.trim() || 'WRLD').slice(0, 4).toUpperCase();
-
   return (
     <div
       className="auth-shell"
       style={{
         position: 'relative',
-        minHeight: '100vh',
+        minHeight: '100dvh',
         width: '100%',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        padding: 16,
+        padding: '20px 14px',
         overflowX: 'hidden',
         overflowY: 'auto',
-        background: '#070b14',
+        background: 'radial-gradient(circle at 50% 30%, #ffffff 0%, #faf7f2 68%, #efe7da 100%)',
       }}
     >
-      {/* Full-Bleed Crossfading Destination Photography Backdrop */}
-      {BACKDROP_SCENES.map((scene, idx) => (
-        <img
-          key={scene.url}
-          src={scene.url}
-          alt={scene.label}
-          style={{
-            position: 'absolute',
-            inset: 0,
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
-            opacity: idx === sceneIndex ? 0.96 : 0,
-            filter: 'saturate(1.15) brightness(1.04)',
-            transform: idx === sceneIndex ? 'scale(1.03)' : 'scale(1)',
-            transition: 'opacity 1.4s ease, transform 6s ease-out',
-            pointerEvents: 'none',
-          }}
-        />
-      ))}
-
-      {/* Soft Aesthetic Light-Preserving Gradient */}
+      {/* 3D Passport Drop -> Open First Page -> Zoom-In Stage */}
       <div
-        aria-hidden="true"
-        style={{
-          position: 'absolute',
-          inset: 0,
-          background:
-            'radial-gradient(circle at center, rgba(15, 23, 42, 0.14) 0%, rgba(15, 23, 42, 0.44) 100%)',
-          pointerEvents: 'none',
-        }}
-      />
-
-      {/* Destination Pill in Bottom-Right */}
-      <div
-        style={{
-          position: 'absolute',
-          bottom: 18,
-          right: 22,
-          zIndex: 5,
-          padding: '7px 14px',
-          borderRadius: 999,
-          background: 'rgba(255, 255, 255, 0.18)',
-          backdropFilter: 'blur(12px)',
-          border: '1px solid rgba(255, 255, 255, 0.35)',
-          color: '#ffffff',
-          fontSize: '0.78rem',
-          fontWeight: 600,
-          boxShadow: '0 4px 16px rgba(0, 0, 0, 0.2)',
+        className="passport-stage"
+        onClick={() => {
+          if (introStage !== 'ready') setIntroStage('ready');
         }}
       >
-        📍 {BACKDROP_SCENES[sceneIndex].label}
-      </div>
+        <div className={`passport-book stage-${introStage}`}>
+          {/* Closed -> Swinging Open 3D Passport Front Cover */}
+          <div
+            aria-hidden="true"
+            className={`passport-cover-flap ${
+              introStage === 'opening'
+                ? 'is-open'
+                : introStage === 'zooming' || introStage === 'ready'
+                  ? 'is-faded'
+                  : ''
+            }`}
+          >
+            <div
+              style={{
+                fontSize: '0.72rem',
+                letterSpacing: '0.24em',
+                fontWeight: 700,
+                textTransform: 'uppercase',
+                opacity: 0.9,
+              }}
+            >
+              7 Continents Edition
+            </div>
+            <div
+              style={{
+                width: 82,
+                height: 82,
+                borderRadius: '50%',
+                border: '2px solid rgba(246, 213, 142, 0.55)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                background: 'rgba(250, 247, 242, 0.06)',
+              }}
+            >
+              <Compass size={42} color="#f6d58e" strokeWidth={1.6} />
+            </div>
+            <div className="serif" style={{ fontSize: '1.65rem', fontWeight: 700, letterSpacing: '0.06em' }}>
+              WAYFARER
+            </div>
+            <div
+              className="mono"
+              style={{
+                fontSize: '0.76rem',
+                letterSpacing: '0.28em',
+                borderTop: '1px solid rgba(246, 213, 142, 0.35)',
+                borderBottom: '1px solid rgba(246, 213, 142, 0.35)',
+                padding: '6px 14px',
+              }}
+            >
+              PASSPORT
+            </div>
+          </div>
 
-      {/* Digital Boarding Pass / Passport Container */}
-      <div
-        style={{
-          position: 'relative',
-          zIndex: 10,
-          width: '100%',
-          maxWidth: 1060,
-          minHeight: 'auto',
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-          background: 'rgba(13, 20, 36, 0.78)',
-          backdropFilter: 'blur(24px) saturate(145%)',
-          WebkitBackdropFilter: 'blur(24px) saturate(145%)',
-          border: '1px solid rgba(255, 255, 255, 0.26)',
-          borderRadius: 28,
-          overflow: 'hidden',
-          boxShadow: '0 32px 80px rgba(0, 0, 0, 0.45)',
-        }}
-      >
-        {/* Left Stub: Digital Passport & Live Boarding Ticket */}
-        <div
-          className="auth-pass-panel"
-          style={{
-            position: 'relative',
-            padding: '42px 38px',
-            background:
-              'linear-gradient(155deg, #0f172a 0%, #111c36 55%, #0b2538 100%)',
-            borderRight: '2px dashed rgba(148, 163, 184, 0.25)',
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'space-between',
-            gap: 28,
-          }}
-        >
-          {/* Top Boarding Header */}
-          <div>
+          {/* First Inside Page of the Passport */}
+          <div className="passport-page-card">
             <div
               style={{
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-                marginBottom: 24,
+                padding: '12px 20px',
+                background: 'linear-gradient(90deg, rgba(27, 67, 50, 0.08) 0%, rgba(217, 93, 57, 0.08) 100%)',
+                borderBottom: '1px dashed rgba(31, 36, 33, 0.16)',
+                fontSize: '0.68rem',
+                fontWeight: 700,
+                color: '#4b5550',
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                <Compass size={26} color="#38bdf8" />
-                <span className="serif" style={{ fontSize: '1.45rem', fontWeight: 700, color: 'white' }}>
-                  Wayfarer Pass
-                </span>
-              </div>
-              <span
-                className="mono"
-                style={{
-                  fontSize: '0.72rem',
-                  fontWeight: 700,
-                  padding: '4px 11px',
-                  borderRadius: 999,
-                  background: 'rgba(245, 158, 11, 0.16)',
-                  color: '#fbbf24',
-                  border: '1px solid rgba(245, 158, 11, 0.35)',
-                }}
-              >
-                GLOBAL PASSPORT
+              <span className="mono" style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                <Compass size={14} color="#d95d39" /> PASSPORT · PAGE 01
+              </span>
+              <span className="mono" style={{ color: '#2d6a4f' }}>
+                WAYFARER ATLAS
               </span>
             </div>
 
-            {/* Flight / Journey Route Visual */}
             <div
+              className={`auth-form-panel passport-form-reveal ${
+                introStage === 'zooming' || introStage === 'ready' ? 'visible-page' : 'hidden-on-drop'
+              }`}
               style={{
-                padding: '22px 20px',
-                borderRadius: 18,
-                background: 'rgba(9, 13, 22, 0.65)',
-                border: '1px solid rgba(56, 189, 248, 0.22)',
-                marginBottom: 22,
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                <div>
-                  <div style={{ fontSize: '0.7rem', color: '#64748b', fontWeight: 700 }}>ORIGIN</div>
-                  <div className="mono" style={{ fontSize: '2rem', fontWeight: 700, color: 'white' }}>
-                    {originCode}
-                  </div>
-                </div>
-
-                <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '0 14px' }}>
-                  <span style={{ flex: 1, height: 1, borderBottom: '1.5px dashed #38bdf8' }} />
-                  <Plane size={22} color="#38bdf8" />
-                  <span style={{ flex: 1, height: 1, borderBottom: '1.5px dashed #38bdf8' }} />
-                </div>
-
-                <div style={{ textAlign: 'right' }}>
-                  <div style={{ fontSize: '0.7rem', color: '#64748b', fontWeight: 700 }}>DEST</div>
-                  <div className="mono" style={{ fontSize: '2rem', fontWeight: 700, color: '#38bdf8' }}>
-                    10+
-                  </div>
-                </div>
-              </div>
-
-              <div
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: '1fr 1fr',
-                  gap: 14,
-                  marginTop: 18,
-                  paddingTop: 14,
-                  borderTop: '1px dashed rgba(148, 163, 184, 0.18)',
-                  fontSize: '0.82rem',
-                }}
-              >
-                <div>
-                  <div style={{ color: '#64748b', fontSize: '0.64rem', fontWeight: 700 }}>PASSENGER</div>
-                  <div style={{ color: 'white', fontWeight: 600, marginTop: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                    {name.trim() || (gmail ? gmail.split('@')[0] : 'EXPLORER')}
-                  </div>
-                </div>
-                <div>
-                  <div style={{ color: '#64748b', fontSize: '0.64rem', fontWeight: 700 }}>TICKET RATES</div>
-                  <div style={{ color: '#34d399', fontWeight: 700, marginTop: 2 }}>
-                    {nativeCountry.trim() ? `${nativeCountry.trim()} Native` : 'Auto-Matched'}
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Journey Modes Strip */}
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(3, 1fr)',
-                gap: 8,
-                marginBottom: 18,
-              }}
-            >
-              {[
-                { emoji: '🧺', title: '1-Day Picnic', color: '#38bdf8', bg: 'rgba(56, 189, 248, 0.12)', border: 'rgba(56, 189, 248, 0.32)' },
-                { emoji: '🗺️', title: 'State Explorer', color: '#34d399', bg: 'rgba(16, 185, 129, 0.12)', border: 'rgba(16, 185, 129, 0.32)' },
-                { emoji: '🌍', title: 'Country Tour', color: '#a78bfa', bg: 'rgba(139, 92, 246, 0.12)', border: 'rgba(139, 92, 246, 0.32)' },
-              ].map((m) => (
-                <div
-                  key={m.title}
-                  style={{
-                    padding: '8px 6px',
-                    borderRadius: 11,
-                    background: m.bg,
-                    border: `1px solid ${m.border}`,
-                    textAlign: 'center',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    gap: 3,
-                  }}
-                >
-                  <span style={{ fontSize: '0.95rem', lineHeight: 1 }}>{m.emoji}</span>
-                  <span style={{ fontSize: '0.67rem', fontWeight: 700, color: m.color, whiteSpace: 'nowrap' }}>
-                    {m.title}
-                  </span>
-                </div>
-              ))}
-            </div>
-
-            {/* Boarding Pass Details Grid */}
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: '1fr 1fr',
-                gap: 10,
-                marginBottom: 18,
-              }}
-            >
-              {[
-                { k: 'BUDGET SPLIT', v: 'Travel · Food · Hotels · Shop' },
-                { k: 'LIVE PICNIC', v: 'GPS → Nearest Metro' },
-                { k: 'MAP FLOW', v: 'Country → State → Places' },
-                { k: 'PLACE PHOTOS', v: 'Real-Time Live Images' },
-              ].map((item) => (
-                <div
-                  key={item.k}
-                  style={{
-                    padding: '9px 11px',
-                    borderRadius: 11,
-                    background: 'rgba(15, 23, 42, 0.55)',
-                    border: '1px solid rgba(148, 163, 184, 0.14)',
-                  }}
-                >
-                  <div style={{ fontSize: '0.6rem', color: '#64748b', fontWeight: 700, letterSpacing: '0.05em' }}>
-                    {item.k}
-                  </div>
-                  <div className="mono" style={{ fontSize: '0.76rem', color: '#e2e8f0', fontWeight: 700, marginTop: 2 }}>
-                    {item.v}
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Mini Destination Previews */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8 }}>
-              {BACKDROP_SCENES.slice(0, 3).map((s) => (
-                <div
-                  key={s.label}
-                  style={{
-                    position: 'relative',
-                    height: 58,
-                    borderRadius: 10,
-                    overflow: 'hidden',
-                    border: '1px solid rgba(255,255,255,0.16)',
-                  }}
-                >
-                  <img
-                    src={s.url}
-                    alt={s.label}
-                    style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-                  />
-                  <div
-                    style={{
-                      position: 'absolute',
-                      inset: 0,
-                      background: 'linear-gradient(180deg, transparent 30%, rgba(9,13,22,0.85) 100%)',
-                      display: 'flex',
-                      alignItems: 'flex-end',
-                      padding: '4px 6px',
-                      fontSize: '0.62rem',
-                      fontWeight: 700,
-                      color: 'white',
-                    }}
-                  >
-                    {s.label.split(',')[0]}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Bottom Barcode Strip */}
-          <div>
-            <div
-              style={{
-                height: 28,
-                borderRadius: 6,
-                background:
-                  'repeating-linear-gradient(90deg, rgba(226,232,240,0.75) 0px, rgba(226,232,240,0.75) 2px, transparent 2px, transparent 5px, rgba(226,232,240,0.5) 5px, rgba(226,232,240,0.5) 8px, transparent 8px, transparent 10px)',
-                opacity: 0.55,
-                marginBottom: 8,
-              }}
-            />
-            <div
-              style={{
+                padding: '26px 26px 28px',
                 display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                fontSize: '0.68rem',
-                color: '#64748b',
+                flexDirection: 'column',
+                justifyContent: 'center',
+                background: 'transparent',
+                color: '#1f2421',
               }}
             >
-              <span className="mono">PASS NO. WA-2026-INTL</span>
-              <span style={{ color: '#34d399', fontWeight: 600 }}>Verified Pass</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Right Main Pass: Login / Sign Up Form */}
-        <div
-          className="auth-form-panel"
-          style={{ padding: '42px 44px', display: 'flex', flexDirection: 'column', justifyContent: 'center', background: '#fdfbf7', color: '#1f2421' }}
-        >
-          <div style={{ marginBottom: 22 }}>
+              <div style={{ marginBottom: 22 }}>
             <h1 className="serif" style={{ margin: '0 0 6px', fontSize: '1.75rem', color: '#1f2421' }}>
               {mode === 'login' ? 'Check-In to Your Atlas' : 'Issue Your Traveler Pass'}
             </h1>
@@ -738,6 +500,8 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
               </button>
             )}
           </form>
+            </div>
+          </div>
         </div>
       </div>
     </div>

@@ -1047,3 +1047,125 @@ body,
   flex-shrink: 0;
   white-space: nowrap;
 }
+
+/* 3D Passport Drop -> Open -> Zoom Intro Animation */
+@keyframes passportDropIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -68vh, 0) scale(0.68) rotate(-7deg);
+  }
+  70% {
+    opacity: 1;
+    transform: translate3d(0, 10px, 0) scale(0.79) rotate(1deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(0.78) rotate(0deg);
+  }
+}
+
+.passport-stage {
+  perspective: 1500px;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.passport-book {
+  position: relative;
+  width: 100%;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.passport-book.stage-dropping {
+  animation: passportDropIn 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.passport-book.stage-opening {
+  transform: scale(0.84);
+}
+
+.passport-book.stage-zooming,
+.passport-book.stage-ready {
+  transform: scale(1);
+}
+
+.passport-cover-flap {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  border-radius: 10px 24px 24px 10px;
+  background: linear-gradient(145deg, #1b4332 0%, #122d22 58%, #0d2219 100%);
+  border: 2px solid rgba(224, 159, 62, 0.55);
+  box-shadow: 0 28px 60px rgba(31, 36, 33, 0.32), inset 0 0 0 10px rgba(250, 247, 242, 0.04);
+  transform-origin: left center;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 28px;
+  color: #f6d58e;
+  transition: transform 0.72s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.45s ease;
+  pointer-events: none;
+}
+
+.passport-cover-flap.is-open {
+  transform: rotateY(-165deg);
+}
+
+.passport-cover-flap.is-faded {
+  transform: rotateY(-168deg);
+  opacity: 0;
+}
+
+.passport-page-card {
+  position: relative;
+  border-radius: 12px 24px 24px 12px;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(217, 93, 57, 0.025) 0px,
+      rgba(217, 93, 57, 0.025) 1px,
+      transparent 1px,
+      transparent 28px
+    ),
+    #fdfbf7;
+  border: 1.5px solid rgba(31, 36, 33, 0.14);
+  box-shadow:
+    inset 14px 0 24px -12px rgba(31, 36, 33, 0.12),
+    0 24px 60px rgba(31, 36, 33, 0.16);
+  overflow: hidden;
+}
+
+.passport-form-reveal {
+  transition: opacity 0.48s ease, transform 0.52s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.passport-form-reveal.hidden-on-drop {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+.passport-form-reveal.visible-page {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .passport-book.stage-dropping {
+    animation: none;
+    transform: scale(1);
+  }
+  .passport-cover-flap {
+    display: none;
+  }
+  .passport-form-reveal.hidden-on-drop {
+    opacity: 1;
+    transform: none;
+  }
+}
