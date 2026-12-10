@@ -1098,18 +1098,25 @@ body,
   inset: 0;
   z-index: 20;
   border-radius: 10px 24px 24px 10px;
-  background: linear-gradient(145deg, #1b4332 0%, #122d22 58%, #0d2219 100%);
-  border: 2px solid rgba(224, 159, 62, 0.55);
-  box-shadow: 0 28px 60px rgba(31, 36, 33, 0.32), inset 0 0 0 10px rgba(250, 247, 242, 0.04);
+  background:
+    radial-gradient(circle at 25% 20%, rgba(255, 255, 255, 0.06) 0%, transparent 55%),
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.015) 0px, rgba(255, 255, 255, 0.015) 2px, transparent 2px, transparent 4px),
+    linear-gradient(155deg, #0d2444 0%, #081830 58%, #040e1f 100%);
+  border: 2px solid rgba(230, 194, 110, 0.62);
+  box-shadow:
+    inset 12px 0 20px rgba(0, 0, 0, 0.35),
+    0 28px 60px rgba(15, 23, 42, 0.42),
+    inset 0 0 0 10px rgba(230, 194, 110, 0.08);
   transform-origin: left center;
   backface-visibility: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 16px;
-  padding: 28px;
-  color: #f6d58e;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 34px 26px 28px;
+  color: #e6c26e;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
   transition: transform 1.15s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.65s ease;
   pointer-events: none;
 }

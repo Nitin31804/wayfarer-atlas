@@ -157,7 +157,7 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
         }}
       >
         <div className={`passport-book stage-${introStage}`}>
-          {/* Closed -> Swinging Open 3D Passport Front Cover */}
+          {/* Closed -> Swinging Open 3D Indian Passport Navy Cover with Gold Foil Ashoka Stambha */}
           <div
             aria-hidden="true"
             className={`passport-cover-flap ${
@@ -168,45 +168,106 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
                   : ''
             }`}
           >
-            <div
-              style={{
-                fontSize: '0.72rem',
-                letterSpacing: '0.24em',
-                fontWeight: 700,
-                textTransform: 'uppercase',
-                opacity: 0.9,
-              }}
-            >
-              7 Continents Edition
+            <div style={{ textAlign: 'center' }}>
+              <div
+                className="mono"
+                style={{
+                  fontSize: '0.88rem',
+                  letterSpacing: '0.28em',
+                  fontWeight: 700,
+                }}
+              >
+                PASSPORT
+              </div>
+              <div style={{ fontSize: '0.72rem', letterSpacing: '0.14em', opacity: 0.88, marginTop: 4 }}>
+                WAYFARER ATLAS
+              </div>
             </div>
-            <div
-              style={{
-                width: 82,
-                height: 82,
-                borderRadius: '50%',
-                border: '2px solid rgba(246, 213, 142, 0.55)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                background: 'rgba(250, 247, 242, 0.06)',
-              }}
-            >
-              <Compass size={42} color="#f6d58e" strokeWidth={1.6} />
+
+            {/* Gold-Foil Ashoka Stambha (Lion Capital Emblem) */}
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
+              <svg
+                width="104"
+                height="128"
+                viewBox="0 0 104 128"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-label="Ashoka Stambha Emblem"
+              >
+                <defs>
+                  <linearGradient id="goldFoil" x1="0" y1="0" x2="104" y2="128" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stopColor="#fbe39d" />
+                    <stop offset="50%" stopColor="#e6c26e" />
+                    <stop offset="100%" stopColor="#c5973b" />
+                  </linearGradient>
+                </defs>
+                {/* Three visible standing lions (sculpted silhouette) */}
+                {/* Center Lion */}
+                <path
+                  d="M52 10C45 10 40 15 40 22C40 26 42 29 44 31L42 54H62L60 31C62 29 64 26 64 22C64 15 59 10 52 10Z"
+                  fill="url(#goldFoil)"
+                />
+                <circle cx="48" cy="19" r="1.4" fill="#081830" />
+                <circle cx="56" cy="19" r="1.4" fill="#081830" />
+                <path d="M47 25C49 27 55 27 57 25" stroke="#081830" strokeWidth="1.4" strokeLinecap="round" />
+                {/* Left Lion */}
+                <path
+                  d="M36 18C29 18 24 23 24 30C24 35 27 39 30 41L29 54H41V34C41 25 39 18 36 18Z"
+                  fill="url(#goldFoil)"
+                  opacity="0.94"
+                />
+                <circle cx="29" cy="27" r="1.2" fill="#081830" />
+                {/* Right Lion */}
+                <path
+                  d="M68 18C75 18 80 23 80 30C80 35 77 39 74 41L75 54H63V34C63 25 65 18 68 18Z"
+                  fill="url(#goldFoil)"
+                  opacity="0.94"
+                />
+                <circle cx="75" cy="27" r="1.2" fill="#081830" />
+                {/* Abacus Pedestal */}
+                <rect x="24" y="56" width="56" height="4" rx="2" fill="url(#goldFoil)" />
+                <rect x="22" y="62" width="60" height="22" rx="3" fill="url(#goldFoil)" />
+                {/* Ashoka Chakra in Center of Abacus */}
+                <circle cx="52" cy="73" r="8" stroke="#081830" strokeWidth="1.6" fill="none" />
+                <circle cx="52" cy="73" r="2" fill="#081830" />
+                <path
+                  d="M52 65V81M44 73H60M46.3 67.3L57.7 78.7M57.7 67.3L46.3 78.7"
+                  stroke="#081830"
+                  strokeWidth="1.1"
+                />
+                {/* Inverted Bell Lotus Base */}
+                <path
+                  d="M27 86H77L83 102C72 99 62 104 52 104C42 104 32 99 21 102L27 86Z"
+                  fill="url(#goldFoil)"
+                />
+                <path d="M35 86L33 100M44 86L43 102M52 86V104M60 86L61 102M69 86L71 100" stroke="#081830" strokeWidth="1.1" opacity="0.6" />
+              </svg>
+              <div style={{ fontSize: '0.78rem', fontWeight: 700, letterSpacing: '0.08em' }}>
+                सत्यमेव जयते
+              </div>
             </div>
-            <div className="serif" style={{ fontSize: '1.65rem', fontWeight: 700, letterSpacing: '0.06em' }}>
-              WAYFARER
-            </div>
-            <div
-              className="mono"
-              style={{
-                fontSize: '0.76rem',
-                letterSpacing: '0.28em',
-                borderTop: '1px solid rgba(246, 213, 142, 0.35)',
-                borderBottom: '1px solid rgba(246, 213, 142, 0.35)',
-                padding: '6px 14px',
-              }}
-            >
-              PASSPORT
+
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }}>
+              <div style={{ textAlign: 'center', fontSize: '0.74rem', letterSpacing: '0.2em', fontWeight: 700 }}>
+                REPUBLIC OF EXPLORERS
+              </div>
+              {/* Gold e-Passport Biometric Chip Symbol */}
+              <div
+                style={{
+                  width: 34,
+                  height: 22,
+                  borderRadius: 4,
+                  border: '1.6px solid #e6c26e',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  position: 'relative',
+                }}
+              >
+                <div style={{ width: 10, height: 10, borderRadius: '50%', border: '1.5px solid #e6c26e' }} />
+                <div style={{ position: 'absolute', left: 0, width: 10, height: 1.5, background: '#e6c26e' }} />
+                <div style={{ position: 'absolute', right: 0, width: 10, height: 1.5, background: '#e6c26e' }} />
+              </div>
             </div>
           </div>
 
@@ -218,18 +279,18 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
                 alignItems: 'center',
                 justifyContent: 'space-between',
                 padding: '12px 20px',
-                background: 'linear-gradient(90deg, rgba(27, 67, 50, 0.08) 0%, rgba(217, 93, 57, 0.08) 100%)',
+                background: 'linear-gradient(90deg, rgba(13, 36, 68, 0.08) 0%, rgba(217, 93, 57, 0.08) 100%)',
                 borderBottom: '1px dashed rgba(31, 36, 33, 0.16)',
                 fontSize: '0.68rem',
                 fontWeight: 700,
-                color: '#4b5550',
+                color: '#0d2444',
               }}
             >
               <span className="mono" style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                <Compass size={14} color="#d95d39" /> PASSPORT · PAGE 01
+                <Compass size={14} color="#0d2444" /> TYPE: P · CODE: IND
               </span>
-              <span className="mono" style={{ color: '#2d6a4f' }}>
-                WAYFARER ATLAS
+              <span className="mono" style={{ color: '#b84422' }}>
+                PASSPORT · PAGE 01
               </span>
             </div>
 
@@ -500,6 +561,26 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
               </button>
             )}
           </form>
+            </div>
+
+            {/* Machine-Readable Zone (MRZ) Passport Strip */}
+            <div
+              className="mono"
+              aria-hidden="true"
+              style={{
+                padding: '10px 18px',
+                background: 'rgba(13, 36, 68, 0.05)',
+                borderTop: '1px dashed rgba(31, 36, 33, 0.14)',
+                fontSize: '0.62rem',
+                letterSpacing: '0.08em',
+                color: '#4b5550',
+                lineHeight: 1.45,
+                overflow: 'hidden',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              <div>P&lt;INDWAYFARER&lt;&lt;ATLAS&lt;&lt;TRAVELER&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
+              <div>WA2026IND0000001&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
             </div>
           </div>
         </div>
