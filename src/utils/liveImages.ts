@@ -1,6 +1,28 @@
 const imageCache = new Map<string, string>();
 const pendingRequests = new Map<string, Promise<string | null>>();
 
+let activeFetches = 0;
+const fetchQueue: (() => void)[] = [];
+function withImageConcurrency<T>(task: () => Promise<T>): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const run = () => {
+      activeFetches++;
+      task()
+        .then(resolve, reject)
+        .finally(() => {
+          activeFetches--;
+          const next = fetchQueue.shift();
+          if (next) next();
+        });
+    };
+    if (activeFetches < 3) {
+      run();
+    } else {
+      fetchQueue.push(run);
+    }
+  });
+}
+
 function isValidPhotoUrl(url: string): boolean {
   return !/(\.svg|logo|icon|flag|coat_of_arms|stemma|crest|seal|emblem|map_of|blank_map|locator|tallest|chart|diagram|graph)/i.test(
     url
@@ -92,7 +114,7 @@ export async function resolveLiveImage(query: string): Promise<string | null> {
     return pendingRequests.get(cleaned)!;
   }
 
-  const promise = (async () => {
+  const promise = withImageConcurrency(async () => {
     const wiki = await fetchWikipediaImage(cleaned);
     if (wiki) {
       imageCache.set(cleaned, wiki);
@@ -120,7 +142,7 @@ export async function resolveLiveImage(query: string): Promise<string | null> {
       }
     }
     return null;
-  })().finally(() => {
+  }).finally(() => {
     pendingRequests.delete(cleaned);
   });
 
