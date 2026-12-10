@@ -199,8 +199,18 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
             }`}
           />
 
-          {/* First Inside Page of the Passport */}
-          <div className="passport-page-card" style={{ minHeight: 540 }}>
+          {/* First / Second Inside Page of the Passport */}
+          <div
+            key={mode}
+            className={`passport-page-card ${
+              introStage === 'ready'
+                ? mode === 'login'
+                  ? 'passport-page-flip-next'
+                  : 'passport-page-flip-prev'
+                : ''
+            }`}
+            style={{ minHeight: 540 }}
+          >
             <div
               style={{
                 display: 'flex',
@@ -218,7 +228,7 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
                 <Compass size={15} color="#d95d39" /> Wayfarer Atlas
               </span>
               <span className="mono" style={{ fontSize: '0.68rem', color: '#5c6460' }}>
-                PASSPORT · PAGE 01
+                {mode === 'login' ? 'PASSPORT · PAGE 02' : 'PASSPORT · PAGE 01'}
               </span>
             </div>
 

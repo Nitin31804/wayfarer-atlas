@@ -1193,6 +1193,40 @@ body,
   transform: scale(1);
 }
 
+@keyframes pageFlipForward {
+  0% {
+    opacity: 0.92;
+    transform: perspective(1400px) rotateY(22deg) scale(0.97);
+    transform-origin: left center;
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1400px) rotateY(0deg) scale(1);
+    transform-origin: left center;
+  }
+}
+
+@keyframes pageFlipBackward {
+  0% {
+    opacity: 0.92;
+    transform: perspective(1400px) rotateY(-22deg) scale(0.97);
+    transform-origin: left center;
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1400px) rotateY(0deg) scale(1);
+    transform-origin: left center;
+  }
+}
+
+.passport-page-flip-next {
+  animation: pageFlipForward 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.passport-page-flip-prev {
+  animation: pageFlipBackward 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .passport-book.stage-dropping {
     animation: none;
