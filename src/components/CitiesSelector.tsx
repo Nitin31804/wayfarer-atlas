@@ -518,10 +518,10 @@ export function CitiesSelector({
                   <div>
                     <span style={{ fontSize: '0.68rem', color: idx === 0 && matched.length > 0 ? '#6ee7b7' : '#e2e8f0', fontWeight: 700 }}>
                       {idx === 0 && matched.length > 0
-                        ? `✨ BEST MATCH (${matched.length}/${interests.length})`
+                        ? `Top Pick (${matched.length}/${interests.length})`
                         : matched.length > 0
-                          ? `#${idx + 1} SUGGESTED (${matched.length} match)`
-                          : `#${idx + 1} CITY`}
+                          ? `#${idx + 1} Recommended (${matched.length} match)`
+                          : `#${idx + 1} City`}
                     </span>
                     <div className="serif" style={{ fontSize: '1.1rem', fontWeight: 700, color: '#ffffff' }}>
                       {city.name}

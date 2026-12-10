@@ -120,13 +120,13 @@ export function AIChatPanel({
           {onQuickAdjust && (
             <>
               <button type="button" className="chip" onClick={() => handleDynamicAdjust('3hours', 'I only have 3 hours left')}>
-                ⏱️ 3 Hours Left
+                3 Hours Left
               </button>
               <button type="button" className="chip" onClick={() => handleDynamicAdjust('cut30', 'Cut budget by 30%')}>
-                💸 Cut Budget 30%
+                Cut Budget 30%
               </button>
               <button type="button" className="chip" onClick={() => handleDynamicAdjust('peaceful', 'Show more peaceful solo spots')}>
-                🧘 More Peaceful Spots
+                Peaceful Solo Spots
               </button>
             </>
           )}

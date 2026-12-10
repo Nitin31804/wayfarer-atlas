@@ -152,9 +152,9 @@ export function BudgetAndInterests({
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 6 }}>
             {(
               [
-                { id: 'picnic', label: '🧺 1-Day Picnic', sub: 'Local · Friends' },
-                { id: 'states', label: '🗺️ Explore State', sub: 'Specific State' },
-                { id: 'country', label: '🌍 15–20d Tour', sub: 'Whole Country' },
+                { id: 'picnic', label: '1-Day Outing', sub: 'Local · Friends' },
+                { id: 'states', label: 'Explore State', sub: 'Specific State' },
+                { id: 'country', label: 'Country Tour', sub: '15–20 Days' },
               ] as const
             ).map((opt) => (
               <button
@@ -576,14 +576,14 @@ export function BudgetAndInterests({
                 className={`chip ${visitorType === 'foreigner' ? 'selected' : ''}`}
                 onClick={() => onVisitorTypeChange('foreigner')}
               >
-                🌍 International Tourist
+                International Tourist
               </button>
               <button
                 type="button"
                 className={`chip ${visitorType === 'native' ? 'selected' : ''}`}
                 onClick={() => onVisitorTypeChange('native')}
               >
-                🪪 Native / Citizen
+                Native / Resident
               </button>
             </div>
             {country?.hasDualPricing && (

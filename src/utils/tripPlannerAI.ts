@@ -228,14 +228,17 @@ export async function generateFullTripFromPrompt(
     country = fallbackCountry || CURATED_COUNTRIES[0];
   }
 
-  // 2. Detect days
+  // 2. Detect days (including hours / same-day / tomorrow / picnic intents)
   let days = llmIntent?.days || fallbackDays;
   const daysMatch = lower.match(/(\d+)\s*(?:-|\s)?(?:day|days)/);
   const weekMatch = lower.match(/(\d+)\s*(?:-|\s)?(?:week|weeks)/);
+  const hoursMatch = lower.match(/(\d+)\s*(?:-|\s)?(?:hr|hrs|hour|hours)/);
   if (daysMatch) {
     days = Math.max(1, Math.min(30, parseInt(daysMatch[1], 10)));
   } else if (weekMatch) {
     days = Math.max(1, Math.min(30, parseInt(weekMatch[1], 10) * 7));
+  } else if (hoursMatch || /\b(today|tomorrow|picnic|half day|same day|local)\b/.test(lower)) {
+    days = 1;
   }
 
   // 3. Detect currency & budget
@@ -287,9 +290,12 @@ export async function generateFullTripFromPrompt(
         ? 'time'
         : 'balanced');
 
-  // 6. Pick 2–3 best cities matching interests
-  const cityCount = days >= 6 ? 3 : 2;
+  // 6. Pick 1 city for 1-day/hour trips, or 2–3 best cities for multi-day trips
+  const cityCount = days === 1 ? 1 : days >= 6 ? 3 : 2;
   const rankedCities = [...country.cities].sort((a, b) => {
+    const aMentioned = lower.includes(a.name.toLowerCase()) ? 10 : 0;
+    const bMentioned = lower.includes(b.name.toLowerCase()) ? 10 : 0;
+    if (aMentioned !== bMentioned) return bMentioned - aMentioned;
     const aScore = a.categories.filter((c) => interests.includes(c)).length;
     const bScore = b.categories.filter((c) => interests.includes(c)).length;
     return bScore - aScore;
@@ -297,7 +303,7 @@ export async function generateFullTripFromPrompt(
   const selectedCitiesRaw = rankedCities.slice(0, cityCount);
   const selectedCities = await Promise.all(selectedCitiesRaw.map((c) => enrichCityWithLiveOSM(c)));
 
-  // 7. Pick best-rated hotel per city within budget + top 10 places + 1 signature meal stop per city + build 2-opt route
+  // 7. Pick best-rated hotel per city within budget + places + 1 signature meal stop per city + build 2-opt route
   const hotelsByCity: Record<string, Hotel> = {};
   const addedRestaurants: Record<string, Restaurant[]> = {};
   const includedPlaceIds: string[] = [];
@@ -305,11 +311,12 @@ export async function generateFullTripFromPrompt(
   let totalEstimatedCostUsd = 0;
 
   selectedCities.forEach((city, idx) => {
-    const top10 = rankTopPlaces(city.places, interests, dailyBudgetUsd, visitorType);
+    const placeLimit = days === 1 ? Math.min(5, Math.max(3, hoursMatch ? parseInt(hoursMatch[1], 10) : 4)) : 10;
+    const top10 = rankTopPlaces(city.places, interests, dailyBudgetUsd, visitorType).slice(0, placeLimit);
     for (const p of top10) {
       if (!includedPlaceIds.includes(p.id)) includedPlaceIds.push(p.id);
     }
-    const mealPlace = top10[2] || top10[0];
+    const mealPlace = top10[Math.min(2, top10.length - 1)] || top10[0];
     if (mealPlace && mealPlace.restaurants[0]) {
       addedRestaurants[mealPlace.id] = [mealPlace.restaurants[0]];
     }
@@ -332,7 +339,7 @@ export async function generateFullTripFromPrompt(
       rankedHotels.find((h) => h.pricePerNightUsd <= hotelCapUsd) ||
       [...rankedHotels].sort((a, b) => a.pricePerNightUsd - b.pricePerNightUsd)[0];
 
-    if (bestHotel) {
+    if (bestHotel && days > 1) {
       hotelsByCity[city.id] = bestHotel;
       const nights = Math.max(1, Math.round(days / selectedCities.length));
       totalEstimatedCostUsd += bestHotel.pricePerNightUsd * nights;
@@ -347,7 +354,9 @@ export async function generateFullTripFromPrompt(
     const farePrice = formatCurrency(route.totalTransitCostUsd, currency, false);
 
     summaryLines.push(
-      `Stop ${idx + 1} — ${city.name}: Stay at ${bestHotel?.name || 'Central Hotel'} (${bestHotel?.rating || 4.7}★, ${stayPrice}/nt). ${top10.length}-place ${routeMode} loop (${route.totalDistanceKm} km, ${transitStr} transit, ${farePrice} fare) + meal at ${mealPlace?.restaurants[0]?.name || 'local spot'}.`
+      days === 1
+        ? `${city.name} Day Plan: ${top10.length}-stop ${routeMode} route (${route.totalDistanceKm} km, ${transitStr} transit, ${farePrice} fare) + meal at ${mealPlace?.restaurants[0]?.name || 'local cafe'}.`
+        : `Stop ${idx + 1} — ${city.name}: Stay at ${bestHotel?.name || 'Central Hotel'} (${bestHotel?.rating || 4.7}★, ${stayPrice}/nt). ${top10.length}-place ${routeMode} loop (${route.totalDistanceKm} km, ${transitStr} transit, ${farePrice} fare) + meal at ${mealPlace?.restaurants[0]?.name || 'local spot'}.`
     );
   });
 

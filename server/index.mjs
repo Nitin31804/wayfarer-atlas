@@ -1218,12 +1218,116 @@ app.get('/api/proxy/discover-city', async (req, res) => {
   }
 });
 
-// Optional Local Open-Source LLM (Ollama) Intent Extractor with graceful fallback
+// Cached Photo Resolver Proxy (prevents browser-side Wikimedia 429s via 7-day SQLite cache)
+app.get('/api/proxy/photo', async (req, res) => {
+  const raw = String(req.query?.q || '').trim().slice(0, 120);
+  if (!raw) return res.json({ url: null });
+  const cacheKey = `photo:${raw.toLowerCase()}`;
+  const cached = getCached(cacheKey);
+  if (cached !== null) {
+    res.setHeader('Cache-Control', 'public, max-age=604800');
+    return res.json(cached);
+  }
+
+  const isValid = (u) =>
+    Boolean(u) &&
+    !/(\.svg|logo|icon|flag|coat_of_arms|stemma|crest|seal|emblem|map_of|blank_map|locator|tallest|chart|diagram|graph)/i.test(u);
+
+  const tryWiki = async (query) => {
+    try {
+      const r = await fetch(
+        `https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(query)}&gsrlimit=3&prop=pageimages&piprop=thumbnail&pithumbsize=700&format=json`,
+        { headers: { 'User-Agent': 'WayfarerAtlas/1.0' }, signal: AbortSignal.timeout(4500) }
+      );
+      if (!r.ok) return null;
+      const d = await r.json();
+      const pages = Object.values(d?.query?.pages || {});
+      for (const p of pages) {
+        const src = p?.thumbnail?.source;
+        if (isValid(src)) return src;
+      }
+      return null;
+    } catch {
+      return null;
+    }
+  };
+
+  let url = await tryWiki(raw);
+  if (!url) {
+    const words = raw.split(/\s+/);
+    if (words.length > 2) {
+      url = await tryWiki(`${words[0]} ${words[words.length - 1]}`);
+    }
+  }
+  const payload = { url: url || null };
+  setCached(cacheKey, payload, url ? 7 * 24 * 60 * 60 * 1000 : 3600_000);
+  res.setHeader('Cache-Control', 'public, max-age=86400');
+  return res.json(payload);
+});
+
+// LLM Intent Extractor (Gemini / Groq / Local Ollama) with graceful fallback
 app.post('/api/ai/plan', async (req, res) => {
   if (!checkRateLimit(req, res)) return;
   const prompt = String(req.body?.prompt || '').trim().slice(0, 500);
   if (!prompt) return res.status(400).json({ error: 'prompt is required' });
 
+  const systemPrompt =
+    'Extract travel intent as strict JSON with optional keys: country (string), days (number), budget (number), currency (USD|EUR|GBP|INR|JPY), interests (array of culture|nature|food|adventure|beaches|art|nightlife|hidden), routeMode (balanced|budget|time), visitorType (native|foreigner). Return only valid JSON.';
+
+  // 1. Optional Google Gemini API (Free tier via https://aistudio.google.com)
+  const geminiKey = process.env.GEMINI_API_KEY;
+  if (geminiKey) {
+    try {
+      const r = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(geminiKey)}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ role: 'user', parts: [{ text: `${systemPrompt}\n\nRequest: ${prompt}` }] }],
+            generationConfig: { responseMimeType: 'application/json', temperature: 0.2 },
+          }),
+          signal: AbortSignal.timeout(6000),
+        }
+      );
+      if (r.ok) {
+        const data = await r.json();
+        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
+        return res.json({ llm: true, provider: 'gemini', intent: JSON.parse(text) });
+      }
+    } catch {
+      // fall through
+    }
+  }
+
+  // 2. Optional Groq API (Free tier via https://console.groq.com)
+  const groqKey = process.env.GROQ_API_KEY;
+  if (groqKey) {
+    try {
+      const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${groqKey}` },
+        body: JSON.stringify({
+          model: process.env.GROQ_MODEL || 'llama-3.3-70b-versatile',
+          response_format: { type: 'json_object' },
+          messages: [
+            { role: 'system', content: systemPrompt },
+            { role: 'user', content: prompt },
+          ],
+        }),
+        signal: AbortSignal.timeout(6000),
+      });
+      if (r.ok) {
+        const data = await r.json();
+        const text = data?.choices?.[0]?.message?.content || '{}';
+        return res.json({ llm: true, provider: 'groq', intent: JSON.parse(text) });
+      }
+    } catch {
+      // fall through
+    }
+  }
+
+  // 3. Optional Local Ollama LLM
   try {
     const r = await fetch('http://127.0.0.1:11434/api/chat', {
       method: 'POST',
@@ -1233,11 +1337,7 @@ app.post('/api/ai/plan', async (req, res) => {
         stream: false,
         format: 'json',
         messages: [
-          {
-            role: 'system',
-            content:
-              'Extract travel intent as JSON with optional keys: country (string), days (number), budget (number), currency (USD|EUR|GBP|INR|JPY), interests (array of culture|nature|food|adventure|beaches|art|nightlife|hidden), routeMode (balanced|budget|time), visitorType (native|foreigner).',
-          },
+          { role: 'system', content: systemPrompt },
           { role: 'user', content: prompt },
         ],
       }),
@@ -1246,7 +1346,7 @@ app.post('/api/ai/plan', async (req, res) => {
     if (!r.ok) return res.json({ llm: false });
     const data = await r.json();
     const parsed = JSON.parse(data?.message?.content || '{}');
-    return res.json({ llm: true, intent: parsed });
+    return res.json({ llm: true, provider: 'ollama', intent: parsed });
   } catch {
     return res.json({ llm: false });
   }

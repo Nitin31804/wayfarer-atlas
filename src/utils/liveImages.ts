@@ -115,6 +115,19 @@ export async function resolveLiveImage(query: string): Promise<string | null> {
   }
 
   const promise = withImageConcurrency(async () => {
+    try {
+      const proxyRes = await fetch(`/api/proxy/photo?q=${encodeURIComponent(cleaned)}`);
+      if (proxyRes.ok) {
+        const proxyData = await proxyRes.json();
+        if (proxyData?.url && isValidPhotoUrl(proxyData.url)) {
+          imageCache.set(cleaned, proxyData.url);
+          return proxyData.url as string;
+        }
+      }
+    } catch {
+      // fall back to direct lookup
+    }
+
     const wiki = await fetchWikipediaImage(cleaned);
     if (wiki) {
       imageCache.set(cleaned, wiki);
