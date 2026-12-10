@@ -1,13 +1,5 @@
 import { useEffect, useState } from 'react';
-import {
-  Compass,
-  Eye,
-  EyeOff,
-  Globe,
-  Lock,
-  Mail,
-  User,
-} from 'lucide-react';
+import { Eye, EyeOff } from 'lucide-react';
 import type { UserProfile } from '../types/travel';
 
 interface AuthGateProps {
@@ -107,7 +99,7 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
       if (mode === 'signup') {
         switchPassportPage('login');
         setPassword('');
-        setSignupNotice(`Account created for ${data.user?.name || gmail}. Please sign in.`);
+        setSignupNotice(`REGISTERED: ${data.user?.name || gmail}. SIGN IN ON PAGE 02.`);
         return;
       }
 
@@ -141,36 +133,14 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
     }
   }
 
-  const inputBoxStyle: React.CSSProperties = {
-    display: 'flex',
-    alignItems: 'center',
-    gap: 10,
-    padding: '9px 12px',
-    borderRadius: 6,
-    border: '1px solid rgba(13, 36, 68, 0.22)',
-    background: 'rgba(255, 255, 255, 0.85)',
-  };
-
-  const inputStyle: React.CSSProperties = {
-    flex: 1,
-    minWidth: 0,
-    border: 'none',
-    outline: 'none',
-    background: 'transparent',
-    color: '#0f172a',
-    fontSize: '0.92rem',
-    fontFamily: "'Share Tech Mono', 'JetBrains Mono', monospace",
-    letterSpacing: '0.03em',
-  };
-
   const labelStyle: React.CSSProperties = {
     display: 'block',
-    fontSize: '0.7rem',
+    fontSize: '0.66rem',
     fontWeight: 700,
-    letterSpacing: '0.08em',
+    letterSpacing: '0.07em',
     textTransform: 'uppercase',
-    color: '#1e293b',
-    marginBottom: 4,
+    color: '#2c3e55',
+    marginBottom: 1,
     fontFamily: "'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif",
   };
 
@@ -184,7 +154,7 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        padding: '20px 14px',
+        padding: '18px 14px',
         overflowX: 'hidden',
         overflowY: 'auto',
         background: '#ffffff',
@@ -193,7 +163,7 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
       {/* Real Indian Passport Drop -> Open First Page -> Zoom-In Stage */}
       <div
         className="passport-stage"
-        style={{ maxWidth: 440 }}
+        style={{ maxWidth: 430 }}
         onClick={() => {
           if (introStage !== 'ready') setIntroStage('ready');
         }}
@@ -211,19 +181,13 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
             }`}
           />
 
-          {/* First / Second Inside Page of the Passport */}
-          <div className="passport-page-card" style={{ minHeight: 540 }}>
-            {pageTurn !== 'none' && (
-              <div
-                aria-hidden="true"
-                className={`passport-paper-leaf ${pageTurn === 'next' ? 'turn-next' : 'turn-prev'}`}
-              />
-            )}
+          {/* Real Paper Passport Page 01 / Page 02 */}
+          <div className="passport-page-card" style={{ minHeight: 555, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
             {/* Subtle Ashoka Chakra Security Watermark */}
             <svg
               aria-hidden="true"
-              width="220"
-              height="220"
+              width="230"
+              height="230"
               viewBox="0 0 100 100"
               style={{
                 position: 'absolute',
@@ -243,27 +207,52 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
               />
             </svg>
 
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                padding: '11px 18px 11px 24px',
-                background: 'rgba(13, 36, 68, 0.06)',
-                borderBottom: '1px solid rgba(13, 36, 68, 0.16)',
-                fontSize: '0.68rem',
-                fontWeight: 700,
-                color: '#0d2444',
-              }}
-            >
-              <span className="passport-ocr" style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                <Compass size={14} color="#0d2444" /> भारत गणराज्य · REPUBLIC OF INDIA
-              </span>
-              <span className="passport-ocr" style={{ fontSize: '0.68rem', color: '#9a3412' }}>
-                {mode === 'login' ? 'पृष्ठ / PAGE 02' : 'पृष्ठ / PAGE 01'}
-              </span>
+            {pageTurn !== 'none' && (
+              <div
+                aria-hidden="true"
+                className={`passport-paper-leaf ${pageTurn === 'next' ? 'turn-next' : 'turn-prev'}`}
+              />
+            )}
+
+            {/* Top Official Passport Header */}
+            <div>
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  padding: '11px 18px 9px 26px',
+                  borderBottom: '1.5px solid rgba(13, 36, 68, 0.2)',
+                  fontSize: '0.67rem',
+                  fontWeight: 700,
+                  color: '#0d2444',
+                }}
+              >
+                <span className="passport-ocr">भारत गणराज्य · REPUBLIC OF INDIA</span>
+                <span className="passport-ocr" style={{ color: '#9a3412' }}>
+                  {mode === 'login' ? 'P-02' : 'P-01'}
+                </span>
+              </div>
+
+              {/* Micro metadata strip like real Indian Passport Bio Page */}
+              <div
+                className="passport-ocr"
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  padding: '5px 18px 5px 26px',
+                  borderBottom: '1px dashed rgba(13, 36, 68, 0.16)',
+                  fontSize: '0.62rem',
+                  color: '#334155',
+                }}
+              >
+                <span>TYPE/प्रकार: P</span>
+                <span>CODE/कोड: IND</span>
+                <span>PASSPORT NO: WA2026</span>
+              </div>
             </div>
 
+            {/* Printed Ink Form Fields */}
             <div
               className={`auth-form-panel passport-form-reveal ${
                 introStage === 'zooming' || introStage === 'ready' ? 'visible-page' : 'hidden-on-drop'
@@ -271,171 +260,147 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
               style={{
                 position: 'relative',
                 zIndex: 2,
-                padding: '20px 22px 20px 26px',
+                padding: '16px 20px 14px 26px',
+                flex: 1,
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'center',
-                color: '#0f172a',
+                color: '#0b192c',
               }}
             >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 4 }}>
-                <h1 className="passport-ocr" style={{ margin: 0, fontSize: '1.22rem', color: '#0d2444', fontWeight: 700 }}>
-                  {mode === 'login' ? 'TRAVELER CHECK-IN' : 'ISSUE PASSPORT PASS'}
-                </h1>
-                <span className="passport-ocr" style={{ fontSize: '0.66rem', color: '#475569' }}>
-                  NO. IND-2026
-                </span>
-              </div>
-              <p style={{ margin: '0 0 14px', fontSize: '0.78rem', color: '#475569' }}>
-                {mode === 'login'
-                  ? 'Verify credentials to open your Wayfarer Atlas.'
-                  : 'Complete holder details to register your Wayfarer account.'}
-              </p>
-
-              <div
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: '1fr 1fr',
-                  gap: 4,
-                  padding: 4,
-                  borderRadius: 12,
-                  background: '#f4efe6',
-                  marginBottom: 16,
-                }}
-              >
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
+                <div>
+                  <h1 className="passport-ocr" style={{ margin: 0, fontSize: '1.08rem', color: '#0d2444', fontWeight: 700 }}>
+                    {mode === 'login' ? 'HOLDER VERIFICATION' : 'HOLDER REGISTRATION'}
+                  </h1>
+                  <div className="passport-ocr" style={{ fontSize: '0.64rem', color: '#475569', marginTop: 2 }}>
+                    {mode === 'login' ? 'PAGE 02 · ENTRY ENDORSEMENT' : 'PAGE 01 · PERSONAL PARTICULARS'}
+                  </div>
+                </div>
                 <button
                   type="button"
-                  className={`tab-btn ${mode === 'signup' ? 'active' : ''}`}
-                  style={{ borderRadius: 9, padding: '8px 10px' }}
+                  className="passport-page-turn-link"
                   onClick={() => {
-                    switchPassportPage('signup');
                     setError(null);
-                    setSignupNotice(null);
+                    if (mode === 'signup') {
+                      switchPassportPage('login');
+                    } else {
+                      setSignupNotice(null);
+                      switchPassportPage('signup');
+                    }
                   }}
                 >
-                  Sign Up
-                </button>
-                <button
-                  type="button"
-                  className={`tab-btn ${mode === 'login' ? 'active' : ''}`}
-                  style={{ borderRadius: 9, padding: '8px 10px' }}
-                  onClick={() => {
-                    switchPassportPage('login');
-                    setError(null);
-                  }}
-                >
-                  Log In
+                  {mode === 'signup' ? 'Page 02 (Log In) →' : '← Page 01 (Sign Up)'}
                 </button>
               </div>
 
               {signupNotice && (
                 <div
                   role="status"
+                  className="passport-ocr"
                   style={{
-                    padding: '9px 12px',
-                    borderRadius: 10,
-                    background: '#ecfdf5',
-                    border: '1px solid #a7f3d0',
-                    color: '#065f46',
-                    fontSize: '0.8rem',
-                    fontWeight: 500,
-                    marginBottom: 12,
+                    padding: '7px 10px',
+                    border: '1.5px solid #166534',
+                    color: '#14532d',
+                    background: 'rgba(22, 101, 52, 0.06)',
+                    fontSize: '0.72rem',
+                    fontWeight: 700,
+                    marginBottom: 10,
                   }}
                 >
                   {signupNotice}
                 </div>
               )}
 
-              <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+              <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 11 }}>
                 {mode === 'signup' && (
-                  <>
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
                     <div>
                       <label htmlFor="auth-name" style={labelStyle}>
                         नाम / Full Name
                       </label>
-                      <div style={inputBoxStyle}>
-                        <User size={16} color="#5c6460" />
-                        <input
-                          id="auth-name"
-                          type="text"
-                          value={name}
-                          onChange={(e) => setName(e.target.value)}
-                          placeholder="e.g. Aarav Sharma"
-                          required
-                          style={inputStyle}
-                        />
-                      </div>
+                      <input
+                        id="auth-name"
+                        type="text"
+                        className="passport-ruled-input"
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        placeholder="AARAV SHARMA"
+                        required
+                      />
                     </div>
 
                     <div>
                       <label htmlFor="auth-country" style={labelStyle}>
                         राष्ट्रीयता / Country
                       </label>
-                      <div style={inputBoxStyle}>
-                        <Globe size={16} color="#5c6460" />
-                        <input
-                          id="auth-country"
-                          list="auth-country-options"
-                          type="text"
-                          value={nativeCountry}
-                          onChange={(e) => setNativeCountry(e.target.value)}
-                          placeholder="e.g. India"
-                          required
-                          style={inputStyle}
-                        />
-                        <datalist id="auth-country-options">
-                          {COUNTRY_SUGGESTIONS.map((c) => (
-                            <option key={c} value={c} />
-                          ))}
-                        </datalist>
-                      </div>
+                      <input
+                        id="auth-country"
+                        list="auth-country-options"
+                        type="text"
+                        className="passport-ruled-input"
+                        value={nativeCountry}
+                        onChange={(e) => setNativeCountry(e.target.value)}
+                        placeholder="INDIA"
+                        required
+                      />
+                      <datalist id="auth-country-options">
+                        {COUNTRY_SUGGESTIONS.map((c) => (
+                          <option key={c} value={c} />
+                        ))}
+                      </datalist>
                     </div>
-                  </>
+                  </div>
                 )}
 
                 <div>
                   <label htmlFor="auth-gmail" style={labelStyle}>
-                    ईमेल / Email
+                    ईमेल / Email Address
                   </label>
-                  <div style={inputBoxStyle}>
-                    <Mail size={16} color="#5c6460" />
-                    <input
-                      id="auth-gmail"
-                      type="email"
-                      value={gmail}
-                      onChange={(e) => setGmail(e.target.value)}
-                      placeholder="you@gmail.com"
-                      required
-                      autoComplete="email"
-                      style={inputStyle}
-                    />
-                  </div>
+                  <input
+                    id="auth-gmail"
+                    type="email"
+                    className="passport-ruled-input"
+                    value={gmail}
+                    onChange={(e) => setGmail(e.target.value)}
+                    placeholder="YOU@GMAIL.COM"
+                    required
+                    autoComplete="email"
+                  />
                 </div>
 
                 <div>
                   <label htmlFor="auth-password" style={labelStyle}>
                     पासवर्ड / Password
                   </label>
-                  <div style={inputBoxStyle}>
-                    <Lock size={16} color="#5c6460" />
+                  <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
                     <input
                       id="auth-password"
                       type={showPassword ? 'text' : 'password'}
+                      className="passport-ruled-input"
+                      style={{ paddingRight: 28 }}
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      placeholder="Minimum 6 characters"
+                      placeholder="MIN 6 CHARACTERS"
                       required
                       minLength={6}
                       autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
-                      style={inputStyle}
                     />
                     <button
                       type="button"
                       aria-label={showPassword ? 'Hide password' : 'Show password'}
                       onClick={() => setShowPassword((s) => !s)}
-                      style={{ border: 'none', background: 'transparent', color: '#5c6460', cursor: 'pointer', padding: 0 }}
+                      style={{
+                        position: 'absolute',
+                        right: 2,
+                        border: 'none',
+                        background: 'transparent',
+                        color: '#334155',
+                        cursor: 'pointer',
+                        padding: 2,
+                      }}
                     >
-                      {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                      {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
                     </button>
                   </div>
                 </div>
@@ -443,57 +408,55 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
                 {inviteRequired && (
                   <div>
                     <label htmlFor="auth-access-code" style={labelStyle}>
-                      प्रवेश कोड / Invite Code
+                      प्रवेश कोड / Invite Access Code
                     </label>
-                    <div style={inputBoxStyle}>
-                      <Lock size={16} color="#5c6460" />
-                      <input
-                        id="auth-access-code"
-                        type="password"
-                        value={accessCode}
-                        onChange={(e) => setAccessCode(e.target.value)}
-                        placeholder="Enter invite code"
-                        required
-                        autoComplete="off"
-                        style={inputStyle}
-                      />
-                    </div>
+                    <input
+                      id="auth-access-code"
+                      type="password"
+                      className="passport-ruled-input"
+                      value={accessCode}
+                      onChange={(e) => setAccessCode(e.target.value)}
+                      placeholder="ENTER INVITE CODE"
+                      required
+                      autoComplete="off"
+                    />
                   </div>
                 )}
 
                 {error && (
                   <div
                     role="alert"
+                    className="passport-ocr"
                     style={{
-                      padding: '9px 11px',
-                      borderRadius: 10,
-                      background: '#fef2f2',
-                      border: '1px solid #fecaca',
-                      color: '#b91c1c',
-                      fontSize: '0.8rem',
+                      padding: '7px 10px',
+                      border: '1.5px solid #b91c1c',
+                      background: 'rgba(185, 28, 28, 0.06)',
+                      color: '#991b1b',
+                      fontSize: '0.73rem',
+                      fontWeight: 700,
                     }}
                   >
                     {error}
                   </div>
                 )}
 
-                <button type="submit" className="primary-btn" disabled={loading} style={{ marginTop: 4 }}>
+                <button type="submit" className="passport-stamp-btn" disabled={loading} style={{ marginTop: 4 }}>
                   {loading
-                    ? 'Please wait...'
+                    ? 'PROCESSING...'
                     : mode === 'signup'
-                      ? 'Create account'
-                      : 'Sign in'}
+                      ? 'STAMP & REGISTER → PAGE 02'
+                      : 'VERIFY & ENTER ATLAS →'}
                 </button>
 
                 {!inviteRequired && (
                   <button
                     type="button"
-                    className="chip"
+                    className="passport-page-turn-link"
                     disabled={loading}
                     onClick={() => void handleDemoLogin()}
-                    style={{ justifyContent: 'center', padding: '10px 14px', fontSize: '0.82rem' }}
+                    style={{ textAlign: 'center', color: '#0d2444' }}
                   >
-                    Continue with demo account
+                    Demo Traveler Entry
                   </button>
                 )}
               </form>
@@ -504,18 +467,18 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
               className="passport-ocr"
               aria-hidden="true"
               style={{
-                padding: '10px 18px 11px 24px',
-                background: 'rgba(13, 36, 68, 0.05)',
-                borderTop: '1px solid rgba(13, 36, 68, 0.14)',
-                fontSize: '0.68rem',
-                color: '#334155',
+                padding: '9px 18px 10px 26px',
+                background: 'rgba(13, 36, 68, 0.04)',
+                borderTop: '1px solid rgba(13, 36, 68, 0.16)',
+                fontSize: '0.67rem',
+                color: '#1e293b',
                 lineHeight: 1.4,
                 overflow: 'hidden',
                 whiteSpace: 'nowrap',
               }}
             >
               <div>P&lt;IND{(name.trim() || 'TRAVELER').toUpperCase().replace(/\s+/g, '<').slice(0, 16)}&lt;&lt;WAYFARER&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
-              <div>IND2026ATLAS001&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
+              <div>WA2026IND0000001&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
             </div>
           </div>
         </div>
