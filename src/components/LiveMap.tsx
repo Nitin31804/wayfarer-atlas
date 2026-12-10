@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
-import { Clock, CloudSun } from 'lucide-react';
+import { Clock, CloudSun, LocateFixed } from 'lucide-react';
 import type {
   CityData,
   CountryData,
@@ -30,6 +30,7 @@ interface LiveMapProps {
   highlightedPlaceId: string | null;
   focusOnSelection?: boolean;
   liveLocation?: { lat: number; lng: number; label?: string } | null;
+  onLocateMe?: () => void;
   onSelectCityMarker: (cityId: string) => void;
   onSelectPlaceMarker: (placeId: string) => void;
 }
@@ -75,6 +76,7 @@ export function LiveMap({
   highlightedPlaceId,
   focusOnSelection = false,
   liveLocation = null,
+  onLocateMe,
   onSelectCityMarker,
   onSelectPlaceMarker,
 }: LiveMapProps) {
@@ -143,6 +145,13 @@ export function LiveMap({
       const bounds = L.latLngBounds(places.map((p) => [p.lat, p.lng] as [number, number]));
       if (selectedHotel) {
         bounds.extend([selectedHotel.lat, selectedHotel.lng]);
+      }
+      if (
+        liveLocation &&
+        Math.abs(liveLocation.lat - activeCity.lat) < 1.5 &&
+        Math.abs(liveLocation.lng - activeCity.lng) < 1.5
+      ) {
+        bounds.extend([liveLocation.lat, liveLocation.lng]);
       }
       map.flyToBounds(bounds, { padding: [55, 55], duration: 0.9, maxZoom: 14 });
     } else if (mode === 'country' && (focusOnSelection || selectedCityIds.length > 0) && cities.length > 0) {
@@ -228,12 +237,15 @@ export function LiveMap({
     if (liveLocation) {
       const gpsIcon = L.divIcon({
         className: 'custom-live-location-pin',
-        html: `<div style="position:relative;width:24px;height:24px;display:flex;align-items:center;justify-content:center;">
-          <span style="position:absolute;inset:-6px;border-radius:999px;background:rgba(37,99,235,0.22);border:1.5px solid rgba(37,99,235,0.45);"></span>
-          <span style="width:14px;height:14px;border-radius:50%;background:#2563eb;border:2.5px solid #ffffff;box-shadow:0 2px 8px rgba(0,0,0,0.4);"></span>
+        html: `<div style="position:relative;display:flex;flex-direction:column;align-items:center;transform:translate(-50%,-50%);">
+          <span style="padding:2px 7px;border-radius:999px;background:#1d4ed8;color:#ffffff;font-size:10px;font-weight:700;white-space:nowrap;border:1.5px solid #ffffff;box-shadow:0 2px 6px rgba(0,0,0,0.35);margin-bottom:3px;">You</span>
+          <div style="position:relative;width:22px;height:22px;display:flex;align-items:center;justify-content:center;">
+            <span style="position:absolute;inset:-6px;border-radius:999px;background:rgba(37,99,235,0.24);border:1.5px solid rgba(37,99,235,0.5);"></span>
+            <span style="width:14px;height:14px;border-radius:50%;background:#2563eb;border:2.5px solid #ffffff;box-shadow:0 2px 8px rgba(0,0,0,0.4);"></span>
+          </div>
         </div>`,
-        iconSize: [24, 24],
-        iconAnchor: [12, 12],
+        iconSize: [44, 44],
+        iconAnchor: [22, 22],
       });
       L.marker([liveLocation.lat, liveLocation.lng], { icon: gpsIcon, zIndexOffset: 900 })
         .bindPopup(
@@ -612,17 +624,41 @@ export function LiveMap({
           </div>
         )}
 
-        <div className="layer-switch" role="group" aria-label="Map layer">
-          {(['standard', 'transit', 'satellite'] as const).map((layer) => (
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+          {(onLocateMe || liveLocation) && (
             <button
-              key={layer}
               type="button"
-              className={`layer-btn ${layerType === layer ? 'active' : ''}`}
-              onClick={() => setLayerType(layer)}
+              className="hud-pill"
+              title="Center on my live location"
+              onClick={() => {
+                if (liveLocation && mapRef.current) {
+                  mapRef.current.flyTo([liveLocation.lat, liveLocation.lng], 13, { duration: 0.75 });
+                }
+                onLocateMe?.();
+              }}
+              style={{
+                cursor: 'pointer',
+                color: '#1d4ed8',
+                borderColor: 'rgba(37, 99, 235, 0.35)',
+                padding: '6px 11px',
+              }}
             >
-              {layer === 'standard' ? 'Map' : layer === 'transit' ? 'Transit' : 'Satellite'}
+              <LocateFixed size={14} />
+              <span>My Location</span>
             </button>
-          ))}
+          )}
+          <div className="layer-switch" role="group" aria-label="Map layer">
+            {(['standard', 'transit', 'satellite'] as const).map((layer) => (
+              <button
+                key={layer}
+                type="button"
+                className={`layer-btn ${layerType === layer ? 'active' : ''}`}
+                onClick={() => setLayerType(layer)}
+              >
+                {layer === 'standard' ? 'Map' : layer === 'transit' ? 'Transit' : 'Satellite'}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 

@@ -142,6 +142,18 @@ export function App() {
       .catch(() => {});
   }, []);
 
+  // Silently detect live GPS coordinates when authenticated so the blue location pin appears on the map
+  useEffect(() => {
+    if (!currentUser || liveCoords || !navigator.geolocation) return;
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        setLiveCoords({ lat: pos.coords.latitude, lng: pos.coords.longitude });
+      },
+      () => {},
+      { timeout: 6000, maximumAge: 120000 }
+    );
+  }, [currentUser, liveCoords]);
+
   const dailyBudgetUsd = useMemo(() => {
     const usd = totalBudget / CURRENCY_RATES[currency].perUsd;
     return usd / Math.max(days, 1);
@@ -1090,6 +1102,7 @@ export function App() {
                 }
               : null
           }
+          onLocateMe={handleUseLiveLocation}
           selectedCityIds={selectedCityIds}
           activeCity={activeCity}
           places={activeCityPlaces}
