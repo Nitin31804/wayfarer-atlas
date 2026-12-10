@@ -1077,7 +1077,7 @@ body,
   width: 100%;
   transform-style: preserve-3d;
   will-change: transform, opacity;
-  transition: transform 1.15s cubic-bezier(0.19, 1, 0.22, 1), box-shadow 1.15s ease;
+  transition: transform 1.4s cubic-bezier(0.45, 0.05, 0.55, 0.95), box-shadow 1.4s ease;
   border-radius: 8px 22px 22px 8px;
   box-shadow:
     3px 3px 0 #ede5d8,
@@ -1088,7 +1088,7 @@ body,
 }
 
 .passport-book.stage-dropping {
-  animation: passportDropIn 1.15s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+  animation: passportDropIn 1.45s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
 }
 
 .passport-book.stage-opening {
@@ -1115,7 +1115,7 @@ body,
   transform-origin: left center;
   backface-visibility: hidden;
   will-change: transform, opacity;
-  transition: transform 1.35s cubic-bezier(0.19, 1, 0.22, 1), opacity 0.6s ease 0.75s;
+  transition: transform 1.65s cubic-bezier(0.45, 0.05, 0.55, 0.95), opacity 0.7s ease 0.95s;
   pointer-events: none;
 }
 
@@ -1275,7 +1275,7 @@ body,
 }
 
 .passport-form-reveal {
-  transition: opacity 0.85s cubic-bezier(0.19, 1, 0.22, 1), transform 0.95s cubic-bezier(0.19, 1, 0.22, 1);
+  transition: opacity 1.1s ease-in-out, transform 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
 .passport-form-reveal.hidden-on-drop {
@@ -1339,11 +1339,11 @@ body,
 }
 
 .passport-paper-leaf.turn-next {
-  animation: paperLeafTurnNext 1.05s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+  animation: paperLeafTurnNext 1.35s ease-in-out forwards;
 }
 
 .passport-paper-leaf.turn-prev {
-  animation: paperLeafTurnPrev 1.05s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+  animation: paperLeafTurnPrev 1.35s ease-in-out forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {

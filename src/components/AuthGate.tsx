@@ -72,7 +72,7 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
     if (nextMode === mode) return;
     setPageTurn(nextMode === 'login' ? 'next' : 'prev');
     setMode(nextMode);
-    window.setTimeout(() => setPageTurn('none'), 1080);
+    window.setTimeout(() => setPageTurn('none'), 1380);
   }
 
   useEffect(() => {
@@ -99,9 +99,9 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
 
   useEffect(() => {
     if (introStage === 'ready') return;
-    const t1 = window.setTimeout(() => setIntroStage('opening'), 1150);
-    const t2 = window.setTimeout(() => setIntroStage('zooming'), 2450);
-    const t3 = window.setTimeout(() => setIntroStage('ready'), 3600);
+    const t1 = window.setTimeout(() => setIntroStage('opening'), 1450);
+    const t2 = window.setTimeout(() => setIntroStage('zooming'), 3100);
+    const t3 = window.setTimeout(() => setIntroStage('ready'), 4450);
     return () => {
       window.clearTimeout(t1);
       window.clearTimeout(t2);
