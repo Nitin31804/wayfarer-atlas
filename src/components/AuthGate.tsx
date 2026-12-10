@@ -27,27 +27,12 @@ const COUNTRY_SUGGESTIONS = [
   'Germany',
 ];
 
-const BACKDROP_SCENES = [
-  {
-    label: 'Kyoto, Japan',
-    url: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1800&q=80',
-  },
-  {
-    label: 'Amalfi Coast, Italy',
-    url: 'https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1800&q=80',
-  },
-  {
-    label: 'Paris, France',
-    url: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1800&q=80',
-  },
-  {
-    label: 'Agra, India',
-    url: 'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1800&q=80',
-  },
-];
-
 export function AuthGate({ onAuthenticated }: AuthGateProps) {
-  const [sceneIndex, setSceneIndex] = useState(0);
+  const [introStage, setIntroStage] = useState<'dropping' | 'opening' | 'zooming' | 'ready'>(() =>
+    typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+      ? 'ready'
+      : 'dropping'
+  );
   const [mode, setMode] = useState<'login' | 'signup'>('signup');
   const [name, setName] = useState('');
   const [gmail, setGmail] = useState('');
@@ -76,10 +61,15 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
   }, []);
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setSceneIndex((i) => (i + 1) % BACKDROP_SCENES.length);
-    }, 7000);
-    return () => clearInterval(timer);
+    if (introStage === 'ready') return;
+    const t1 = window.setTimeout(() => setIntroStage('opening'), 1050);
+    const t2 = window.setTimeout(() => setIntroStage('zooming'), 2250);
+    const t3 = window.setTimeout(() => setIntroStage('ready'), 3300);
+    return () => {
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+      window.clearTimeout(t3);
+    };
   }, []);
 
   async function handleSubmit(e: React.FormEvent) {
@@ -182,297 +172,285 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        padding: '24px 16px',
+        padding: '20px 14px',
         overflowX: 'hidden',
         overflowY: 'auto',
-        background: '#1c1917',
+        background: '#ffffff',
       }}
     >
-      {/* Full-Bleed Real Travel Photography */}
-      {BACKDROP_SCENES.map((scene, idx) => (
-        <img
-          key={scene.url}
-          src={scene.url}
-          alt={scene.label}
-          style={{
-            position: 'absolute',
-            inset: 0,
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
-            opacity: idx === sceneIndex ? 1 : 0,
-            transition: 'opacity 1.6s ease',
-            pointerEvents: 'none',
-          }}
-        />
-      ))}
-
-      {/* Subtle Dark Scrim for Clean Readability */}
+      {/* Real Indian Passport Drop -> Open First Page -> Zoom-In Stage */}
       <div
-        aria-hidden="true"
-        style={{
-          position: 'absolute',
-          inset: 0,
-          background: 'linear-gradient(180deg, rgba(15, 23, 42, 0.35) 0%, rgba(15, 23, 42, 0.52) 100%)',
-          pointerEvents: 'none',
-        }}
-      />
-
-      {/* Subtle Photo Location Credit */}
-      <div
-        style={{
-          position: 'absolute',
-          bottom: 16,
-          right: 18,
-          zIndex: 5,
-          padding: '5px 11px',
-          borderRadius: 999,
-          background: 'rgba(15, 23, 42, 0.55)',
-          backdropFilter: 'blur(8px)',
-          color: 'rgba(255, 255, 255, 0.9)',
-          fontSize: '0.74rem',
-          fontWeight: 500,
+        className="passport-stage"
+        style={{ maxWidth: 440 }}
+        onClick={() => {
+          if (introStage !== 'ready') setIntroStage('ready');
         }}
       >
-        {BACKDROP_SCENES[sceneIndex].label}
-      </div>
-
-      {/* Minimalist White Card */}
-      <div
-        style={{
-          position: 'relative',
-          zIndex: 10,
-          width: '100%',
-          maxWidth: 420,
-          background: '#ffffff',
-          borderRadius: 20,
-          padding: '28px 24px',
-          boxShadow: '0 24px 60px rgba(0, 0, 0, 0.28)',
-          color: '#1f2421',
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 18 }}>
-          <Compass size={22} color="#d95d39" />
-          <span className="serif" style={{ fontSize: '1.15rem', fontWeight: 700, color: '#1f2421' }}>
-            Wayfarer Atlas
-          </span>
-        </div>
-
-        <h1 className="serif" style={{ margin: '0 0 4px', fontSize: '1.5rem', color: '#1f2421' }}>
-          {mode === 'login' ? 'Welcome back' : 'Create your account'}
-        </h1>
-        <p style={{ margin: '0 0 18px', fontSize: '0.86rem', color: '#5c6460' }}>
-          {mode === 'login'
-            ? 'Sign in to access your saved trips and routes.'
-            : 'Plan 1-day outings, state trips, and multi-city tours.'}
-        </p>
-
-        {/* Clean Segmented Switch */}
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: '1fr 1fr',
-            gap: 4,
-            padding: 4,
-            borderRadius: 12,
-            background: '#f4efe6',
-            marginBottom: 18,
-          }}
-        >
-          <button
-            type="button"
-            className={`tab-btn ${mode === 'signup' ? 'active' : ''}`}
-            style={{ borderRadius: 9, padding: '8px 10px' }}
-            onClick={() => {
-              setMode('signup');
-              setError(null);
-              setSignupNotice(null);
-            }}
-          >
-            Sign Up
-          </button>
-          <button
-            type="button"
-            className={`tab-btn ${mode === 'login' ? 'active' : ''}`}
-            style={{ borderRadius: 9, padding: '8px 10px' }}
-            onClick={() => {
-              setMode('login');
-              setError(null);
-            }}
-          >
-            Log In
-          </button>
-        </div>
-
-        {signupNotice && (
+        <div className={`passport-book stage-${introStage}`}>
+          {/* Real Indian Passport Cover Image */}
           <div
-            role="status"
-            style={{
-              padding: '9px 12px',
-              borderRadius: 10,
-              background: '#ecfdf5',
-              border: '1px solid #a7f3d0',
-              color: '#065f46',
-              fontSize: '0.8rem',
-              fontWeight: 500,
-              marginBottom: 14,
-            }}
-          >
-            {signupNotice}
-          </div>
-        )}
+            aria-hidden="true"
+            className={`passport-cover-flap ${
+              introStage === 'opening'
+                ? 'is-open'
+                : introStage === 'zooming' || introStage === 'ready'
+                  ? 'is-faded'
+                  : ''
+            }`}
+          />
 
-        <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 13 }}>
-          {mode === 'signup' && (
-            <>
-              <div>
-                <label htmlFor="auth-name" style={labelStyle}>
-                  Full name
-                </label>
-                <div style={inputBoxStyle}>
-                  <User size={16} color="#5c6460" />
-                  <input
-                    id="auth-name"
-                    type="text"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder="e.g. Aarav Sharma"
-                    required
-                    style={inputStyle}
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label htmlFor="auth-country" style={labelStyle}>
-                  Country
-                </label>
-                <div style={inputBoxStyle}>
-                  <Globe size={16} color="#5c6460" />
-                  <input
-                    id="auth-country"
-                    list="auth-country-options"
-                    type="text"
-                    value={nativeCountry}
-                    onChange={(e) => setNativeCountry(e.target.value)}
-                    placeholder="e.g. India"
-                    required
-                    style={inputStyle}
-                  />
-                  <datalist id="auth-country-options">
-                    {COUNTRY_SUGGESTIONS.map((c) => (
-                      <option key={c} value={c} />
-                    ))}
-                  </datalist>
-                </div>
-              </div>
-            </>
-          )}
-
-          <div>
-            <label htmlFor="auth-gmail" style={labelStyle}>
-              Email
-            </label>
-            <div style={inputBoxStyle}>
-              <Mail size={16} color="#5c6460" />
-              <input
-                id="auth-gmail"
-                type="email"
-                value={gmail}
-                onChange={(e) => setGmail(e.target.value)}
-                placeholder="you@gmail.com"
-                required
-                autoComplete="email"
-                style={inputStyle}
-              />
-            </div>
-          </div>
-
-          <div>
-            <label htmlFor="auth-password" style={labelStyle}>
-              Password
-            </label>
-            <div style={inputBoxStyle}>
-              <Lock size={16} color="#5c6460" />
-              <input
-                id="auth-password"
-                type={showPassword ? 'text' : 'password'}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Minimum 6 characters"
-                required
-                minLength={6}
-                autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
-                style={inputStyle}
-              />
-              <button
-                type="button"
-                aria-label={showPassword ? 'Hide password' : 'Show password'}
-                onClick={() => setShowPassword((s) => !s)}
-                style={{ border: 'none', background: 'transparent', color: '#5c6460', cursor: 'pointer', padding: 0 }}
-              >
-                {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
-              </button>
-            </div>
-          </div>
-
-          {inviteRequired && (
-            <div>
-              <label htmlFor="auth-access-code" style={labelStyle}>
-                Invite access code
-              </label>
-              <div style={inputBoxStyle}>
-                <Lock size={16} color="#5c6460" />
-                <input
-                  id="auth-access-code"
-                  type="password"
-                  value={accessCode}
-                  onChange={(e) => setAccessCode(e.target.value)}
-                  placeholder="Enter invite code"
-                  required
-                  autoComplete="off"
-                  style={inputStyle}
-                />
-              </div>
-            </div>
-          )}
-
-          {error && (
+          {/* First Inside Page of the Passport */}
+          <div className="passport-page-card" style={{ minHeight: 540 }}>
             <div
-              role="alert"
               style={{
-                padding: '9px 11px',
-                borderRadius: 10,
-                background: '#fef2f2',
-                border: '1px solid #fecaca',
-                color: '#b91c1c',
-                fontSize: '0.8rem',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                padding: '12px 20px',
+                background: 'rgba(13, 36, 68, 0.04)',
+                borderBottom: '1px solid rgba(31, 36, 33, 0.1)',
+                fontSize: '0.7rem',
+                fontWeight: 600,
+                color: '#4b5550',
               }}
             >
-              {error}
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                <Compass size={15} color="#d95d39" /> Wayfarer Atlas
+              </span>
+              <span className="mono" style={{ fontSize: '0.68rem', color: '#5c6460' }}>
+                PASSPORT · PAGE 01
+              </span>
             </div>
-          )}
 
-          <button type="submit" className="primary-btn" disabled={loading} style={{ marginTop: 4 }}>
-            {loading
-              ? 'Please wait...'
-              : mode === 'signup'
-                ? 'Create account'
-                : 'Sign in'}
-          </button>
-
-          {!inviteRequired && (
-            <button
-              type="button"
-              className="chip"
-              disabled={loading}
-              onClick={() => void handleDemoLogin()}
-              style={{ justifyContent: 'center', padding: '10px 14px', fontSize: '0.82rem' }}
+            <div
+              className={`auth-form-panel passport-form-reveal ${
+                introStage === 'zooming' || introStage === 'ready' ? 'visible-page' : 'hidden-on-drop'
+              }`}
+              style={{
+                padding: '24px 22px 26px',
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'center',
+                color: '#1f2421',
+              }}
             >
-              Continue with demo account
-            </button>
-          )}
-        </form>
+              <h1 className="serif" style={{ margin: '0 0 4px', fontSize: '1.45rem', color: '#1f2421' }}>
+                {mode === 'login' ? 'Welcome back' : 'Create your account'}
+              </h1>
+              <p style={{ margin: '0 0 16px', fontSize: '0.84rem', color: '#5c6460' }}>
+                {mode === 'login'
+                  ? 'Sign in to access your saved trips and routes.'
+                  : 'Plan 1-day outings, state trips, and multi-city tours.'}
+              </p>
+
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: '1fr 1fr',
+                  gap: 4,
+                  padding: 4,
+                  borderRadius: 12,
+                  background: '#f4efe6',
+                  marginBottom: 16,
+                }}
+              >
+                <button
+                  type="button"
+                  className={`tab-btn ${mode === 'signup' ? 'active' : ''}`}
+                  style={{ borderRadius: 9, padding: '8px 10px' }}
+                  onClick={() => {
+                    setMode('signup');
+                    setError(null);
+                    setSignupNotice(null);
+                  }}
+                >
+                  Sign Up
+                </button>
+                <button
+                  type="button"
+                  className={`tab-btn ${mode === 'login' ? 'active' : ''}`}
+                  style={{ borderRadius: 9, padding: '8px 10px' }}
+                  onClick={() => {
+                    setMode('login');
+                    setError(null);
+                  }}
+                >
+                  Log In
+                </button>
+              </div>
+
+              {signupNotice && (
+                <div
+                  role="status"
+                  style={{
+                    padding: '9px 12px',
+                    borderRadius: 10,
+                    background: '#ecfdf5',
+                    border: '1px solid #a7f3d0',
+                    color: '#065f46',
+                    fontSize: '0.8rem',
+                    fontWeight: 500,
+                    marginBottom: 12,
+                  }}
+                >
+                  {signupNotice}
+                </div>
+              )}
+
+              <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                {mode === 'signup' && (
+                  <>
+                    <div>
+                      <label htmlFor="auth-name" style={labelStyle}>
+                        Full name
+                      </label>
+                      <div style={inputBoxStyle}>
+                        <User size={16} color="#5c6460" />
+                        <input
+                          id="auth-name"
+                          type="text"
+                          value={name}
+                          onChange={(e) => setName(e.target.value)}
+                          placeholder="e.g. Aarav Sharma"
+                          required
+                          style={inputStyle}
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label htmlFor="auth-country" style={labelStyle}>
+                        Country
+                      </label>
+                      <div style={inputBoxStyle}>
+                        <Globe size={16} color="#5c6460" />
+                        <input
+                          id="auth-country"
+                          list="auth-country-options"
+                          type="text"
+                          value={nativeCountry}
+                          onChange={(e) => setNativeCountry(e.target.value)}
+                          placeholder="e.g. India"
+                          required
+                          style={inputStyle}
+                        />
+                        <datalist id="auth-country-options">
+                          {COUNTRY_SUGGESTIONS.map((c) => (
+                            <option key={c} value={c} />
+                          ))}
+                        </datalist>
+                      </div>
+                    </div>
+                  </>
+                )}
+
+                <div>
+                  <label htmlFor="auth-gmail" style={labelStyle}>
+                    Email
+                  </label>
+                  <div style={inputBoxStyle}>
+                    <Mail size={16} color="#5c6460" />
+                    <input
+                      id="auth-gmail"
+                      type="email"
+                      value={gmail}
+                      onChange={(e) => setGmail(e.target.value)}
+                      placeholder="you@gmail.com"
+                      required
+                      autoComplete="email"
+                      style={inputStyle}
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label htmlFor="auth-password" style={labelStyle}>
+                    Password
+                  </label>
+                  <div style={inputBoxStyle}>
+                    <Lock size={16} color="#5c6460" />
+                    <input
+                      id="auth-password"
+                      type={showPassword ? 'text' : 'password'}
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      placeholder="Minimum 6 characters"
+                      required
+                      minLength={6}
+                      autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
+                      style={inputStyle}
+                    />
+                    <button
+                      type="button"
+                      aria-label={showPassword ? 'Hide password' : 'Show password'}
+                      onClick={() => setShowPassword((s) => !s)}
+                      style={{ border: 'none', background: 'transparent', color: '#5c6460', cursor: 'pointer', padding: 0 }}
+                    >
+                      {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                    </button>
+                  </div>
+                </div>
+
+                {inviteRequired && (
+                  <div>
+                    <label htmlFor="auth-access-code" style={labelStyle}>
+                      Invite access code
+                    </label>
+                    <div style={inputBoxStyle}>
+                      <Lock size={16} color="#5c6460" />
+                      <input
+                        id="auth-access-code"
+                        type="password"
+                        value={accessCode}
+                        onChange={(e) => setAccessCode(e.target.value)}
+                        placeholder="Enter invite code"
+                        required
+                        autoComplete="off"
+                        style={inputStyle}
+                      />
+                    </div>
+                  </div>
+                )}
+
+                {error && (
+                  <div
+                    role="alert"
+                    style={{
+                      padding: '9px 11px',
+                      borderRadius: 10,
+                      background: '#fef2f2',
+                      border: '1px solid #fecaca',
+                      color: '#b91c1c',
+                      fontSize: '0.8rem',
+                    }}
+                  >
+                    {error}
+                  </div>
+                )}
+
+                <button type="submit" className="primary-btn" disabled={loading} style={{ marginTop: 4 }}>
+                  {loading
+                    ? 'Please wait...'
+                    : mode === 'signup'
+                      ? 'Create account'
+                      : 'Sign in'}
+                </button>
+
+                {!inviteRequired && (
+                  <button
+                    type="button"
+                    className="chip"
+                    disabled={loading}
+                    onClick={() => void handleDemoLogin()}
+                    style={{ justifyContent: 'center', padding: '10px 14px', fontSize: '0.82rem' }}
+                  >
+                    Continue with demo account
+                  </button>
+                )}
+              </form>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );
