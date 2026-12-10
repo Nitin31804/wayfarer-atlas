@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { BedDouble, Clock, Compass, DollarSign, LocateFixed, ShoppingBag, Sparkles, TrainFront, UserCheck, Users, Utensils } from 'lucide-react';
 import { CURRENCY_RATES, INTEREST_OPTIONS, TRAVEL_VIBES } from '../data/countries';
 import type { CityData, CountryData, CurrencyCode, InterestCategory, TravelVibe, TripMode, VisitorType } from '../types/travel';
@@ -73,6 +74,15 @@ export function BudgetAndInterests({
   onFindTopPlaces,
 }: BudgetAndInterestsProps) {
   const rate = CURRENCY_RATES[currency];
+  const [budgetDraft, setBudgetDraft] = useState(String(totalBudget));
+  const [isEditingBudget, setIsEditingBudget] = useState(false);
+
+  useEffect(() => {
+    if (!isEditingBudget) {
+      setBudgetDraft(String(totalBudget));
+    }
+  }, [totalBudget, isEditingBudget]);
+
   const budgetUsd = Math.round(totalBudget / rate.perUsd);
   const localAmount = country ? Math.round(budgetUsd * country.usdToLocalRate) : null;
 
@@ -322,15 +332,33 @@ export function BudgetAndInterests({
 
             <input
               aria-label="Total tour budget"
-              type="number"
-              min={50}
-              max={Math.round(10000 * rate.perUsd)}
-              step={50}
-              value={totalBudget}
+              type="text"
+              inputMode="numeric"
+              placeholder="Enter budget"
+              value={isEditingBudget ? budgetDraft : String(totalBudget)}
+              onFocus={() => {
+                setIsEditingBudget(true);
+                setBudgetDraft(String(totalBudget));
+              }}
               onChange={(e) => {
-                const maxVal = Math.round(10000 * rate.perUsd);
-                const raw = Number(e.target.value) || 50;
-                onBudgetChange(Math.max(50, Math.min(maxVal, raw)));
+                const digitsOnly = e.target.value.replace(/[^\d]/g, '');
+                setBudgetDraft(digitsOnly);
+                if (digitsOnly !== '') {
+                  const parsed = Number(digitsOnly);
+                  if (Number.isFinite(parsed) && parsed > 0) {
+                    onBudgetChange(parsed);
+                  }
+                }
+              }}
+              onBlur={() => {
+                setIsEditingBudget(false);
+                const parsed = Number(budgetDraft);
+                if (Number.isFinite(parsed) && parsed >= 10) {
+                  onBudgetChange(parsed);
+                  setBudgetDraft(String(parsed));
+                } else {
+                  setBudgetDraft(String(totalBudget));
+                }
               }}
               className="mono"
               style={{
