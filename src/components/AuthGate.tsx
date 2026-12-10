@@ -129,6 +129,16 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
 
       const data = await res.json();
       if (!res.ok) {
+        if (mode === 'signup' && res.status === 409) {
+          try {
+            localStorage.setItem('wayfarer_has_registered', '1');
+          } catch {
+            // ignore
+          }
+          switchPassportPage('login');
+          setSignupNotice('ACCOUNT ALREADY REGISTERED — SIGN IN ON PAGE 02.');
+          return;
+        }
         setError(data.error || 'Authentication failed.');
         return;
       }
@@ -350,7 +360,7 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
                     fontSize: '0.67rem',
                   }}
                 >
-                  {mode === 'login' ? 'PAGE 02' : 'PAGE 01'}
+                  {mode === 'login' ? '◂ PAGE 02' : 'PAGE 01 ▸'}
                 </button>
               </div>
 
