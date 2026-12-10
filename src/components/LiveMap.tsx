@@ -83,6 +83,7 @@ export function LiveMap({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
   const tileLayerRef = useRef<L.TileLayer | null>(null);
+  const labelsLayerRef = useRef<L.TileLayer | null>(null);
   const markersLayerRef = useRef<L.LayerGroup | null>(null);
   const routeLayerRef = useRef<L.LayerGroup | null>(null);
 
@@ -129,11 +130,26 @@ export function LiveMap({
     if (tileLayerRef.current) {
       tileLayerRef.current.remove();
     }
+    if (labelsLayerRef.current) {
+      labelsLayerRef.current.remove();
+      labelsLayerRef.current = null;
+    }
     tileLayerRef.current = L.tileLayer(TILE_URLS[layerType].url, {
       attribution: TILE_URLS[layerType].attribution,
       maxNativeZoom: 16,
       maxZoom: 18,
     }).addTo(map);
+    if (layerType === 'satellite') {
+      labelsLayerRef.current = L.tileLayer(
+        'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',
+        {
+          attribution: 'Labels &copy; Esri',
+          maxNativeZoom: 16,
+          maxZoom: 18,
+          pane: 'overlayPane',
+        }
+      ).addTo(map);
+    }
   }, [layerType]);
 
   // Fly to country bounds in country/cities mode, or active city's places bounds in city mode
