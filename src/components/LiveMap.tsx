@@ -310,7 +310,7 @@ export function LiveMap({
               font-weight:700;
               font-size:11px;
               white-space:nowrap;
-              border:1.5px solid #1a73e8;
+              border:1.5px solid #8ab4f8;
               box-shadow:0 4px 12px rgba(0,0,0,0.32);
             ">${escapeHtml(st.stateName)}</div>`,
             iconSize: [110, 24],
@@ -407,7 +407,7 @@ export function LiveMap({
       marker.bindPopup(
         `<div style="font-family:Plus Jakarta Sans,sans-serif;min-width:190px">
           <strong>#${idx + 1} ${escapeHtml(place.name)}</strong><br/>
-          <span style="color:#4b5550;font-size:12px">${escapeHtml(place.city)} · ${
+          <span style="color:#9aa0a6;font-size:12px">${escapeHtml(place.city)} · ${
             effectiveCost === 0 ? 'Free' : `$${effectiveCost}`
           }</span>
           ${
@@ -546,10 +546,10 @@ export function LiveMap({
         leg.mode === 'metro'
           ? '#38bdf8'
           : leg.mode === 'bus'
-            ? '#1b5e3f'
+            ? '#81c995'
             : leg.mode === 'auto'
               ? '#f59e0b'
-              : '#3f4843';
+              : '#bdc1c6';
       const dashArray = leg.mode === 'walk' ? '6, 6' : undefined;
 
       if (leg.mode !== 'walk') {
@@ -631,12 +631,12 @@ export function LiveMap({
             <span>{country.flag}</span>
             <span>{mode === 'city' && activeCity ? `${activeCity.name}, ${country.name}` : country.name}</span>
             {localTime && (
-              <span className="mono" style={{ display: 'inline-flex', alignItems: 'center', gap: 4, color: '#1967d2' }}>
+              <span className="mono" style={{ display: 'inline-flex', alignItems: 'center', gap: 4, color: '#8ab4f8' }}>
                 <Clock size={13} /> {localTime}
               </span>
             )}
             {liveTempC !== null && (
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, color: '#4b5550' }}>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, color: '#9aa0a6' }}>
                 <CloudSun size={13} /> {liveTempC}°C
               </span>
             )}
@@ -699,7 +699,7 @@ export function LiveMap({
               <span className="legend-dot" style={{ background: '#38bdf8' }} /> Metro
             </div>
             <div className="legend-item">
-              <span className="legend-dot" style={{ background: '#1b5e3f' }} /> Bus
+              <span className="legend-dot" style={{ background: '#81c995' }} /> Bus
             </div>
           </>
         )}

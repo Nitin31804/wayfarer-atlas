@@ -104,7 +104,7 @@ export function BudgetAndInterests({
       sub: tripMode === 'picnic' ? 'Metro · Auto' : 'Transit · Flights',
       pct: travelPct,
       amt: travelAmt,
-      color: '#1a73e8',
+      color: '#8ab4f8',
       bg: 'rgba(56, 189, 248, 0.12)',
       border: 'rgba(56, 189, 248, 0.32)',
       Icon: TrainFront,
@@ -115,7 +115,7 @@ export function BudgetAndInterests({
       sub: 'Meals · Cafes',
       pct: foodPct,
       amt: foodAmt,
-      color: '#b45309',
+      color: '#fdd663',
       bg: 'rgba(245, 158, 11, 0.12)',
       border: 'rgba(245, 158, 11, 0.32)',
       Icon: Utensils,
@@ -126,7 +126,7 @@ export function BudgetAndInterests({
       sub: tripMode === 'picnic' ? 'Same-Day Return' : 'Rated Stays',
       pct: hotelPct,
       amt: hotelAmt,
-      color: '#4338ca',
+      color: '#c58af9',
       bg: 'rgba(129, 140, 248, 0.12)',
       border: 'rgba(129, 140, 248, 0.32)',
       Icon: BedDouble,
@@ -137,7 +137,7 @@ export function BudgetAndInterests({
       sub: tripMode === 'picnic' ? 'Markets · Fun' : 'Souvenirs · Malls',
       pct: shoppingPct,
       amt: shoppingAmt,
-      color: '#1b5e3f',
+      color: '#81c995',
       bg: 'rgba(52, 211, 153, 0.12)',
       border: 'rgba(52, 211, 153, 0.32)',
       Icon: ShoppingBag,
@@ -181,7 +181,7 @@ export function BudgetAndInterests({
             <>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 10, marginTop: 10 }}>
               <div>
-                <label htmlFor="picnic-origin" style={{ display: 'block', fontSize: '0.68rem', color: '#4b5550', fontWeight: 700, marginBottom: 4 }}>
+                <label htmlFor="picnic-origin" style={{ display: 'block', fontSize: '0.68rem', color: '#9aa0a6', fontWeight: 700, marginBottom: 4 }}>
                   STARTING FROM (YOUR LOCATION)
                 </label>
                 <div style={{ display: 'flex', gap: 5 }}>
@@ -211,7 +211,7 @@ export function BudgetAndInterests({
                     style={{
                       border: '1px solid rgba(56,189,248,0.4)',
                       background: 'rgba(56,189,248,0.14)',
-                      color: '#1967d2',
+                      color: '#8ab4f8',
                       borderRadius: 9,
                       padding: '0 9px',
                       cursor: 'pointer',
@@ -229,7 +229,7 @@ export function BudgetAndInterests({
                 </div>
               </div>
               <div>
-                <label htmlFor="picnic-city" style={{ display: 'block', fontSize: '0.68rem', color: '#4b5550', fontWeight: 700, marginBottom: 4 }}>
+                <label htmlFor="picnic-city" style={{ display: 'block', fontSize: '0.68rem', color: '#9aa0a6', fontWeight: 700, marginBottom: 4 }}>
                   PICNIC CITY
                 </label>
                 <select
@@ -257,7 +257,7 @@ export function BudgetAndInterests({
               {showMoreOptions && (
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginTop: 10 }}>
                   <div>
-                    <label htmlFor="picnic-start-time" style={{ display: 'block', fontSize: '0.68rem', color: '#4b5550', fontWeight: 700, marginBottom: 4 }}>
+                    <label htmlFor="picnic-start-time" style={{ display: 'block', fontSize: '0.68rem', color: '#9aa0a6', fontWeight: 700, marginBottom: 4 }}>
                       <Clock size={11} style={{ verticalAlign: 'middle', marginRight: 3 }} />
                       START TIME
                     </label>
@@ -278,7 +278,7 @@ export function BudgetAndInterests({
                   />
                 </div>
                 <div>
-                  <label htmlFor="picnic-hours" style={{ display: 'block', fontSize: '0.68rem', color: '#4b5550', fontWeight: 700, marginBottom: 4 }}>
+                  <label htmlFor="picnic-hours" style={{ display: 'block', fontSize: '0.68rem', color: '#9aa0a6', fontWeight: 700, marginBottom: 4 }}>
                     AVAILABLE TIME (HRS)
                   </label>
                   <input
@@ -309,7 +309,7 @@ export function BudgetAndInterests({
 
         <div className="section-card" style={{ marginBottom: 0 }}>
           <h2 className="section-title" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-            <DollarSign size={15} color="#1a73e8" /> {tripMode === 'picnic' ? 'Budget & Group Size' : 'Tour Budget & Allocation'}
+            <DollarSign size={15} color="#8ab4f8" /> {tripMode === 'picnic' ? 'Budget & Group Size' : 'Tour Budget & Allocation'}
           </h2>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 10 }}>
@@ -395,7 +395,7 @@ export function BudgetAndInterests({
                     whiteSpace: 'nowrap',
                   }}
                 >
-                  <Users size={13} color="#1a73e8" />
+                  <Users size={13} color="#8ab4f8" />
                   {friendsCount === 0 ? 'Solo (0 friends)' : friendsCount === 1 ? '1 friend' : `${friendsCount} friends`}
                 </span>
               ) : (
@@ -419,7 +419,7 @@ export function BudgetAndInterests({
                       textAlign: 'center',
                     }}
                   />
-                  <span style={{ fontSize: '0.78rem', color: '#4b5550', fontWeight: 600 }}>days</span>
+                  <span style={{ fontSize: '0.78rem', color: '#9aa0a6', fontWeight: 600 }}>days</span>
                 </>
               )}
             </div>
@@ -433,16 +433,16 @@ export function BudgetAndInterests({
             step={Math.max(50, Math.round(25 * rate.perUsd))}
             value={totalBudget}
             onChange={(e) => onBudgetChange(Number(e.target.value))}
-            style={{ width: '100%', accentColor: '#1a73e8' }}
+            style={{ width: '100%', accentColor: '#8ab4f8' }}
           />
 
           {tripMode === 'picnic' && (
             <div style={{ marginTop: 10, marginBottom: 4 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
-                <label htmlFor="friends-slider" style={{ fontSize: '0.72rem', fontWeight: 700, color: '#4b5550', display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-                  <Users size={13} color="#1a73e8" /> NO. OF FRIENDS (0 – 12)
+                <label htmlFor="friends-slider" style={{ fontSize: '0.72rem', fontWeight: 700, color: '#9aa0a6', display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                  <Users size={13} color="#8ab4f8" /> NO. OF FRIENDS (0 – 12)
                 </label>
-                <span className="mono" style={{ fontSize: '0.74rem', fontWeight: 700, color: '#1967d2' }}>
+                <span className="mono" style={{ fontSize: '0.74rem', fontWeight: 700, color: '#8ab4f8' }}>
                   {friendsCount === 0 ? '0 (Solo)' : friendsCount}
                 </span>
               </div>
@@ -511,14 +511,14 @@ export function BudgetAndInterests({
                   }}
                 >
                   <IconComp size={18} color={s.color} strokeWidth={1.75} />
-                  <div style={{ fontSize: '0.73rem', color: '#4b5550', fontWeight: 600 }}>
+                  <div style={{ fontSize: '0.73rem', color: '#9aa0a6', fontWeight: 600 }}>
                     {s.label}
                   </div>
                   <div style={{ display: 'flex', alignItems: 'baseline', gap: 5 }}>
                     <span className="mono" style={{ fontSize: '1.02rem', fontWeight: 800, color: 'var(--text)' }}>
                       {rate.symbol}{s.amt.toLocaleString()}
                     </span>
-                    <span className="mono" style={{ fontSize: '0.72rem', color: '#4b5550', fontWeight: 600 }}>
+                    <span className="mono" style={{ fontSize: '0.72rem', color: '#9aa0a6', fontWeight: 600 }}>
                       / {s.pct}%
                     </span>
                   </div>
@@ -565,14 +565,14 @@ export function BudgetAndInterests({
               </strong>
             </span>
             {country && localAmount !== null && country.localCurrency !== currency && (
-              <span className="mono" style={{ color: '#1a73e8', fontWeight: 700 }}>
+              <span className="mono" style={{ color: '#8ab4f8', fontWeight: 700 }}>
                 ≈ {localAmount.toLocaleString()} {country.localCurrency}
               </span>
             )}
           </div>
 
           <div style={{ marginTop: 12, paddingTop: 10, borderTop: '1px dashed rgba(148,163,184,0.2)' }}>
-            <div style={{ fontSize: '0.73rem', color: '#4b5550', fontWeight: 700, marginBottom: 6, display: 'flex', alignItems: 'center', gap: 5 }}>
+            <div style={{ fontSize: '0.73rem', color: '#9aa0a6', fontWeight: 700, marginBottom: 6, display: 'flex', alignItems: 'center', gap: 5 }}>
               <UserCheck size={13} /> VISITOR TYPE (ENTRY TICKET RATES)
             </div>
             <div className="quick-chips" style={{ marginTop: 0 }}>
@@ -592,7 +592,7 @@ export function BudgetAndInterests({
               </button>
             </div>
               {country?.hasDualPricing && (
-                <p style={{ fontSize: '0.72rem', color: '#1b5e3f', margin: '6px 0 0', fontWeight: 500 }}>
+                <p style={{ fontSize: '0.72rem', color: '#81c995', margin: '6px 0 0', fontWeight: 500 }}>
                   Dual pricing active in {country.name}: showing{' '}
                   <strong>{visitorType === 'native' ? 'Native / Citizen' : 'International Tourist'}</strong> monument & park rates.
                 </p>
@@ -614,7 +614,7 @@ export function BudgetAndInterests({
         <div className="section-card" style={{ marginBottom: 0, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
           <div>
             <h2 className="section-title" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-              <Compass size={15} color="#1a73e8" /> Interests
+              <Compass size={15} color="#8ab4f8" /> Interests
             </h2>
             <div className="quick-chips" style={{ marginTop: 0 }}>
               {INTEREST_OPTIONS.map((opt) => (
@@ -631,7 +631,7 @@ export function BudgetAndInterests({
 
             {showMoreOptions && (
               <>
-                <div style={{ fontSize: '0.68rem', color: '#4b5550', fontWeight: 700, marginTop: 12, marginBottom: 5 }}>
+                <div style={{ fontSize: '0.68rem', color: '#9aa0a6', fontWeight: 700, marginTop: 12, marginBottom: 5 }}>
                   TRAVEL VIBE
                 </div>
                 <div className="quick-chips" style={{ marginTop: 0 }}>

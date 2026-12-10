@@ -239,7 +239,7 @@ export function CitiesSelector({
 
   if (!country) {
     return (
-      <div className="section-card" style={{ textAlign: 'center', color: '#4b5550' }}>
+      <div className="section-card" style={{ textAlign: 'center', color: '#9aa0a6' }}>
         Search a country above to see its states and cities.
       </div>
     );
@@ -261,7 +261,7 @@ export function CitiesSelector({
           <h2 className="serif" style={{ margin: 0, fontSize: '1.25rem', color: 'var(--text)' }}>
             All {stateGroups.length} States in {country.flag} {country.name}
           </h2>
-          <p style={{ fontSize: '0.78rem', color: '#4b5550', margin: '3px 0 0' }}>
+          <p style={{ fontSize: '0.78rem', color: '#9aa0a6', margin: '3px 0 0' }}>
             Step 1: Pick any state first, then choose a city in that state to see its places to visit.
           </p>
         </div>
@@ -270,7 +270,7 @@ export function CitiesSelector({
           <div style={{ position: 'relative', marginBottom: 12 }}>
             <Search
               size={14}
-              color="#4b5550"
+              color="#9aa0a6"
               style={{ position: 'absolute', left: 11, top: '50%', transform: 'translateY(-50%)' }}
             />
             <input
@@ -323,7 +323,7 @@ export function CitiesSelector({
                         padding: '3px 8px',
                         borderRadius: 999,
                         background: 'var(--surface-subtle)',
-                        color: '#1967d2',
+                        color: '#8ab4f8',
                       }}
                     >
                       <MapPinned size={10} style={{ marginRight: 4, verticalAlign: 'middle' }} />
@@ -397,7 +397,7 @@ export function CitiesSelector({
               ? `Best Cities in ${selectedState}, ${country.flag} ${country.name}`
               : `All Best Places in ${country.flag} ${country.name}`}
           </h2>
-          <p style={{ fontSize: '0.78rem', color: '#4b5550', margin: '3px 0 0' }}>
+          <p style={{ fontSize: '0.78rem', color: '#9aa0a6', margin: '3px 0 0' }}>
             {tripMode === 'states'
               ? `Ranked for your ${interests.length > 0 ? interests.join(', ') : 'exploration'} preferences — pick a city to view places.`
               : `15–20d Tour: ${sortedDisplayedCities.length} places across ${country.name} ranked for ${interests.length > 0 ? interests.join(', ') : 'all exploration styles'} — pick 2 to 8.`}
@@ -413,7 +413,7 @@ export function CitiesSelector({
               padding: '5px 11px',
               borderRadius: 999,
               background: selectedCityIds.length >= minCities ? 'rgba(16,185,129,0.2)' : 'rgba(245,158,11,0.2)',
-              color: selectedCityIds.length >= minCities ? '#1b4d38' : '#fcd34d',
+              color: selectedCityIds.length >= minCities ? '#81c995' : '#fcd34d',
               border: `1px solid ${selectedCityIds.length >= minCities ? 'rgba(16,185,129,0.4)' : 'rgba(245,158,11,0.4)'}`,
             }}
           >
@@ -440,7 +440,7 @@ export function CitiesSelector({
         <div style={{ position: 'relative', marginBottom: 12 }}>
           <Search
             size={14}
-            color="#4b5550"
+            color="#9aa0a6"
             style={{ position: 'absolute', left: 11, top: '50%', transform: 'translateY(-50%)' }}
           />
           <input
@@ -504,13 +504,13 @@ export function CitiesSelector({
                         padding: '3px 8px',
                         borderRadius: 999,
                         background: 'var(--surface-subtle)',
-                        color: '#92400e',
+                        color: '#fdd663',
                       }}
                     >
                       ★ {topHotelRating.toFixed(1)} Stays
                     </span>
                     {isSelected ? (
-                      <CheckCircle2 size={22} color="#1a73e8" fill="#ffffff" />
+                      <CheckCircle2 size={22} color="#8ab4f8" fill="#ffffff" />
                     ) : (
                       <Circle size={22} color="rgba(255,255,255,0.8)" />
                     )}
@@ -531,7 +531,7 @@ export function CitiesSelector({
               </div>
 
               <div className="photo-body">
-                <p style={{ fontSize: '0.78rem', color: '#3f4843', margin: '0 0 8px' }}>
+                <p style={{ fontSize: '0.78rem', color: '#bdc1c6', margin: '0 0 8px' }}>
                   {city.tagline}
                 </p>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5, alignItems: 'center' }}>
@@ -544,7 +544,7 @@ export function CitiesSelector({
                         padding: '2px 7px',
                         borderRadius: 999,
                         background: 'rgba(56, 189, 248, 0.16)',
-                        color: '#1967d2',
+                        color: '#8ab4f8',
                         textTransform: 'capitalize',
                       }}
                     >

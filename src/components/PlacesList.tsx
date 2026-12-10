@@ -73,7 +73,7 @@ export function PlacesList({
 
   if (!activeCity || selectedCities.length === 0) {
     return (
-      <div className="section-card" style={{ textAlign: 'center', color: '#4b5550' }}>
+      <div className="section-card" style={{ textAlign: 'center', color: '#9aa0a6' }}>
         Select {tripMode === 'states' ? 'a state & city' : '2+ places'} from the {tripMode === 'states' ? 'States' : 'Cities'} tab first.
       </div>
     );
@@ -170,10 +170,10 @@ export function PlacesList({
                     </div>
                   </div>
                   <div style={{ padding: '10px' }}>
-                    <div style={{ fontSize: '0.72rem', color: '#4b5550', marginBottom: 8 }}>
+                    <div style={{ fontSize: '0.72rem', color: '#9aa0a6', marginBottom: 8 }}>
                       {hotel.area}
                       {distFromFirst !== null && (
-                        <span style={{ color: '#1a73e8', fontWeight: 600 }}>
+                        <span style={{ color: '#8ab4f8', fontWeight: 600 }}>
                           {' '}· {distFromFirst.toFixed(1)} km to #1
                         </span>
                       )}
@@ -193,7 +193,7 @@ export function PlacesList({
                             alignItems: 'center',
                             gap: 3,
                             fontSize: '0.68rem',
-                            color: '#4b5550',
+                            color: '#9aa0a6',
                             textDecoration: 'none',
                             padding: '4px 6px',
                             borderRadius: 6,
@@ -235,7 +235,7 @@ export function PlacesList({
           Top {places.length} Places in {activeCity.name}
         </h2>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <span style={{ fontSize: '0.75rem', color: '#4b5550', fontWeight: 600 }}>
+          <span style={{ fontSize: '0.75rem', color: '#9aa0a6', fontWeight: 600 }}>
             {selectedPlaceIds.length} in route
           </span>
           <button
@@ -258,7 +258,7 @@ export function PlacesList({
             background: 'rgba(26, 115, 232, 0.1)',
             border: '1px solid rgba(26, 115, 232, 0.25)',
             fontSize: '0.76rem',
-            color: '#7c2d12',
+            color: '#fad2cf',
           }}
         >
           Tap the checkbox on the places you want to visit (or click <strong>Select All</strong>) to build your route.
@@ -298,7 +298,7 @@ export function PlacesList({
                         borderRadius: 8,
                         cursor: 'pointer',
                         padding: 4,
-                        color: isSelected ? '#1a73e8' : '#1f2421',
+                        color: isSelected ? '#8ab4f8' : '#1f2421',
                       }}
                     >
                       {isSelected ? <CheckSquare size={17} /> : <Square size={17} />}
@@ -310,19 +310,19 @@ export function PlacesList({
 
               <div className="photo-body">
                 <div>
-                  <div style={{ fontSize: '0.73rem', color: '#4b5550', display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
+                  <div style={{ fontSize: '0.73rem', color: '#9aa0a6', display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
                     <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}>
                       <MapPin size={11} /> {place.city}
                     </span>
                     <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}>
                       <Clock size={11} /> ~{place.visitHours}h
                     </span>
-                    <span className="mono" style={{ color: '#1b5e3f', fontWeight: 700, marginLeft: 'auto' }}>
+                    <span className="mono" style={{ color: '#81c995', fontWeight: 700, marginLeft: 'auto' }}>
                       {fmtCost(getEffectiveEntryCostUsd(place, visitorType))}
                     </span>
                   </div>
 
-                  <p style={{ fontSize: '0.78rem', color: '#3f4843', margin: '0 0 8px' }}>
+                  <p style={{ fontSize: '0.78rem', color: '#bdc1c6', margin: '0 0 8px' }}>
                     {place.description}
                   </p>
 
@@ -330,7 +330,7 @@ export function PlacesList({
                     <div
                       style={{
                         fontSize: '0.72rem',
-                        color: '#1967d2',
+                        color: '#8ab4f8',
                         background: 'rgba(56, 189, 248, 0.1)',
                         border: '1px solid rgba(56, 189, 248, 0.22)',
                         borderRadius: 8,
@@ -356,14 +356,14 @@ export function PlacesList({
                           padding: '2px 8px',
                           borderRadius: 999,
                           background: 'rgba(56, 189, 248, 0.16)',
-                          color: '#1967d2',
+                          color: '#8ab4f8',
                         }}
                       >
                         {vibe}
                       </span>
                     ))}
                     {matchedCats.length > 0 && (
-                      <span style={{ fontSize: '0.66rem', color: '#1b5e3f', fontWeight: 600 }}>
+                      <span style={{ fontSize: '0.66rem', color: '#81c995', fontWeight: 600 }}>
                         ✓ Match
                       </span>
                     )}
@@ -375,7 +375,7 @@ export function PlacesList({
                         padding: '2px 6px',
                         borderRadius: 999,
                         background: place.isLiveOsm ? 'rgba(16, 185, 129, 0.14)' : 'rgba(148, 163, 184, 0.14)',
-                        color: place.isLiveOsm ? '#1b4d38' : '#4b5550',
+                        color: place.isLiveOsm ? '#81c995' : '#9aa0a6',
                         border: `1px solid ${place.isLiveOsm ? 'rgba(16, 185, 129, 0.3)' : 'rgba(148, 163, 184, 0.22)'}`,
                       }}
                     >
@@ -396,7 +396,7 @@ export function PlacesList({
                         borderRadius: 999,
                         background: 'rgba(14, 165, 233, 0.16)',
                         border: '1px solid rgba(56, 189, 248, 0.35)',
-                        color: '#1967d2',
+                        color: '#8ab4f8',
                         fontSize: '0.67rem',
                         fontWeight: 700,
                         cursor: 'pointer',
@@ -425,7 +425,7 @@ export function PlacesList({
                     <Utensils size={12} />
                     Nearby Dining ({place.restaurants.length})
                     {addedMeals.length > 0 && (
-                      <span style={{ marginLeft: 'auto', fontSize: '0.7rem', color: '#1b5e3f' }}>
+                      <span style={{ marginLeft: 'auto', fontSize: '0.7rem', color: '#81c995' }}>
                         {addedMeals.length} added
                       </span>
                     )}
@@ -445,9 +445,9 @@ export function PlacesList({
                           <div style={{ minWidth: 0, flex: 1 }}>
                             <div style={{ fontWeight: 700, fontSize: '0.78rem', color: 'var(--text)' }}>
                               {rest.name}{' '}
-                              <span style={{ color: '#92400e', fontSize: '0.72rem' }}>★ {rest.rating}</span>
+                              <span style={{ color: '#fdd663', fontSize: '0.72rem' }}>★ {rest.rating}</span>
                             </div>
-                            <div style={{ fontSize: '0.7rem', color: '#4b5550' }}>
+                            <div style={{ fontSize: '0.7rem', color: '#9aa0a6' }}>
                               {rest.walkMinutes}m walk · ~{fmtCost(rest.avgMealUsd)}
                             </div>
                           </div>

@@ -341,7 +341,7 @@ export function RouteBuilder({
               className="chip"
               style={{ display: 'inline-flex', alignItems: 'center', gap: 5, cursor: placeStops.length === 0 ? 'not-allowed' : 'pointer' }}
             >
-              <Share2 size={13} color="#1a73e8" /> Share with Friends
+              <Share2 size={13} color="#8ab4f8" /> Share with Friends
             </button>
             <button
               type="button"
@@ -350,7 +350,7 @@ export function RouteBuilder({
               className="chip"
               style={{ display: 'inline-flex', alignItems: 'center', gap: 5, cursor: placeStops.length === 0 ? 'not-allowed' : 'pointer' }}
             >
-              <Copy size={13} color="#4338ca" /> Copy Text
+              <Copy size={13} color="#c58af9" /> Copy Text
             </button>
             {googleMapsUrl && (
               <a
@@ -365,7 +365,7 @@ export function RouteBuilder({
                   textDecoration: 'none',
                   background: 'rgba(16, 185, 129, 0.16)',
                   borderColor: 'rgba(16, 185, 129, 0.45)',
-                  color: '#1b4d38',
+                  color: '#81c995',
                 }}
               >
                 <Navigation size={13} /> Open in Google Maps
@@ -381,9 +381,9 @@ export function RouteBuilder({
           {showSaved && (
             <div style={{ borderTop: '1px solid rgba(148, 163, 184, 0.2)', paddingTop: 8 }}>
               {loadingSaved ? (
-                <div style={{ fontSize: '0.75rem', color: '#4b5550' }}>Loading saved trips...</div>
+                <div style={{ fontSize: '0.75rem', color: '#9aa0a6' }}>Loading saved trips...</div>
               ) : savedTrips.length === 0 ? (
-                <div style={{ fontSize: '0.75rem', color: '#4b5550' }}>No saved trips yet.</div>
+                <div style={{ fontSize: '0.75rem', color: '#9aa0a6' }}>No saved trips yet.</div>
               ) : (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                   {savedTrips.map((t) => (
@@ -468,7 +468,7 @@ export function RouteBuilder({
             borderColor: 'rgba(56, 189, 248, 0.3)',
           }}
         >
-          <div style={{ fontSize: '0.72rem', color: '#1967d2', fontWeight: 700, marginBottom: 3 }}>
+          <div style={{ fontSize: '0.72rem', color: '#8ab4f8', fontWeight: 700, marginBottom: 3 }}>
             1-DAY PICNIC START ({friendsCount === 0 ? 'SOLO TRAVELER' : friendsCount === 1 ? '1 FRIEND' : `${friendsCount} FRIENDS`})
           </div>
           <div style={{ fontSize: '0.77rem', color: 'var(--text)' }}>
@@ -504,7 +504,7 @@ export function RouteBuilder({
                   padding: '5px 8px',
                   borderRadius: 8,
                   background: feasible ? 'rgba(16, 185, 129, 0.16)' : 'rgba(245, 158, 11, 0.18)',
-                  color: feasible ? '#1b4d38' : '#fcd34d',
+                  color: feasible ? '#81c995' : '#fcd34d',
                   fontSize: '0.72rem',
                   fontWeight: 700,
                 }}
@@ -527,24 +527,24 @@ export function RouteBuilder({
             borderColor: 'rgba(139, 92, 246, 0.3)',
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.74rem', color: '#4338ca', fontWeight: 700, marginBottom: 5 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.74rem', color: '#c58af9', fontWeight: 700, marginBottom: 5 }}>
             <Globe size={13} /> INTERNATIONAL TRAVEL ESSENTIALS ({country.flag} {country.name.toUpperCase()})
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 6, fontSize: '0.73rem', color: 'var(--text)' }}>
             {countryInfo.currencies && countryInfo.currencies.length > 0 && (
-              <div><span style={{ color: '#4b5550' }}>Currency:</span> <strong>{countryInfo.currencies.join(', ')}</strong></div>
+              <div><span style={{ color: '#9aa0a6' }}>Currency:</span> <strong>{countryInfo.currencies.join(', ')}</strong></div>
             )}
             {countryInfo.languages && countryInfo.languages.length > 0 && (
-              <div><span style={{ color: '#4b5550' }}>Languages:</span> <strong>{countryInfo.languages.join(', ')}</strong></div>
+              <div><span style={{ color: '#9aa0a6' }}>Languages:</span> <strong>{countryInfo.languages.join(', ')}</strong></div>
             )}
             {countryInfo.callingCode && (
-              <div><span style={{ color: '#4b5550' }}>Dial Code:</span> <strong className="mono">{countryInfo.callingCode}</strong></div>
+              <div><span style={{ color: '#9aa0a6' }}>Dial Code:</span> <strong className="mono">{countryInfo.callingCode}</strong></div>
             )}
             {countryInfo.drivingSide && (
-              <div><span style={{ color: '#4b5550' }}>Driving:</span> <strong style={{ textTransform: 'capitalize' }}>{countryInfo.drivingSide}-hand</strong></div>
+              <div><span style={{ color: '#9aa0a6' }}>Driving:</span> <strong style={{ textTransform: 'capitalize' }}>{countryInfo.drivingSide}-hand</strong></div>
             )}
           </div>
-          <div style={{ fontSize: '0.68rem', color: '#4b5550', marginTop: 6 }}>
+          <div style={{ fontSize: '0.68rem', color: '#9aa0a6', marginTop: 6 }}>
             eSIM / local SIM recommended on arrival. Verify official embassy visa & entry rules before booking.
           </div>
         </div>
@@ -568,10 +568,10 @@ export function RouteBuilder({
               }}
             >
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-                {ic.isFlight ? <Plane size={13} color="#1a73e8" /> : <TrainFront size={13} color="#1a73e8" />}
+                {ic.isFlight ? <Plane size={13} color="#8ab4f8" /> : <TrainFront size={13} color="#8ab4f8" />}
                 {ic.fromCity.name} → {ic.toCity.name}
               </span>
-              <span className="mono" style={{ color: '#1a73e8', fontWeight: 700 }}>
+              <span className="mono" style={{ color: '#8ab4f8', fontWeight: 700 }}>
                 {fmtDuration(ic.mins)} · ~{fmtMoney(ic.costUsd)} ({ic.distKm} km)
               </span>
             </div>
@@ -628,7 +628,7 @@ export function RouteBuilder({
       </div>
 
       {route.stops.length === 0 ? (
-        <div className="section-card" style={{ textAlign: 'center', color: '#4b5550', fontSize: '0.85rem' }}>
+        <div className="section-card" style={{ textAlign: 'center', color: '#9aa0a6', fontSize: '0.85rem' }}>
           Select at least one place in {activeCity?.name || 'your city'} to generate the route.
         </div>
       ) : (
@@ -642,28 +642,28 @@ export function RouteBuilder({
           >
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8, textAlign: 'center' }}>
               <div>
-                <div style={{ fontSize: '0.68rem', color: '#4b5550', fontWeight: 700 }}>TRANSIT TIME</div>
+                <div style={{ fontSize: '0.68rem', color: '#9aa0a6', fontWeight: 700 }}>TRANSIT TIME</div>
                 <div className="mono" style={{ fontWeight: 700, fontSize: '0.96rem', color: 'var(--text)' }}>
                   {fmtDuration(route.totalTransitMinutes)}
                 </div>
               </div>
               <div>
-                <div style={{ fontSize: '0.68rem', color: '#4b5550', fontWeight: 700 }}>TRANSIT COST</div>
+                <div style={{ fontSize: '0.68rem', color: '#9aa0a6', fontWeight: 700 }}>TRANSIT COST</div>
                 <div className="mono" style={{ fontWeight: 700, fontSize: '0.96rem', color: 'var(--text)' }}>
                   {fmtMoney(route.totalTransitCostUsd)}
                 </div>
               </div>
               <div>
-                <div style={{ fontSize: '0.68rem', color: '#4b5550', fontWeight: 700 }}>CITY TOTAL</div>
+                <div style={{ fontSize: '0.68rem', color: '#9aa0a6', fontWeight: 700 }}>CITY TOTAL</div>
                 <div
                   className="mono"
-                  style={{ fontWeight: 700, fontSize: '0.96rem', color: withinBudget ? '#1b5e3f' : '#f87171' }}
+                  style={{ fontWeight: 700, fontSize: '0.96rem', color: withinBudget ? '#81c995' : '#f87171' }}
                 >
                   {fmtMoney(totalCostUsd)}
                 </div>
               </div>
             </div>
-            <div style={{ fontSize: '0.73rem', textAlign: 'center', marginTop: 8, fontWeight: 600, color: withinBudget ? '#1b4d38' : '#b91c1c' }}>
+            <div style={{ fontSize: '0.73rem', textAlign: 'center', marginTop: 8, fontWeight: 600, color: withinBudget ? '#81c995' : '#f28b82' }}>
               {withinBudget
                 ? `Street-routed loop (${route.totalDistanceKm} km) — within ${rate.symbol}${totalBudget.toLocaleString()} budget ✓`
                 : `Exceeds ${rate.symbol}${totalBudget.toLocaleString()} budget — switch to Least Budget`}
@@ -776,7 +776,7 @@ export function RouteBuilder({
                             className="mono"
                             style={{
                               fontSize: '0.68rem',
-                              color: '#1a73e8',
+                              color: '#8ab4f8',
                               background: 'rgba(56, 189, 248, 0.12)',
                               padding: '1px 6px',
                               borderRadius: 999,
@@ -788,7 +788,7 @@ export function RouteBuilder({
                             <Clock size={10} /> {clockLabel}
                           </span>
                         </div>
-                        <div style={{ fontSize: '0.74rem', color: '#4b5550' }}>
+                        <div style={{ fontSize: '0.74rem', color: '#9aa0a6' }}>
                           {stop.kind === 'origin'
                             ? 'Live Location · Picnic Start'
                             : stop.kind === 'metro'
@@ -803,7 +803,7 @@ export function RouteBuilder({
                           {stop.kind !== 'hub' && stop.kind !== 'origin' && stop.kind !== 'metro' && (
                             <>
                               · {stop.durationMinutes} min ·{' '}
-                              <span className="mono" style={{ fontWeight: 700, color: '#1b5e3f' }}>
+                              <span className="mono" style={{ fontWeight: 700, color: '#81c995' }}>
                                 {stop.costUsd === 0 ? 'Free' : fmtMoney(stop.costUsd)}
                               </span>
                             </>
@@ -823,7 +823,7 @@ export function RouteBuilder({
                             borderRadius: 999,
                             background: 'rgba(14, 165, 233, 0.14)',
                             border: '1px solid rgba(56, 189, 248, 0.3)',
-                            color: '#1967d2',
+                            color: '#8ab4f8',
                             fontSize: '0.67rem',
                             fontWeight: 700,
                             cursor: 'pointer',
@@ -844,7 +844,7 @@ export function RouteBuilder({
                           className={`mode-badge ${leg.mode === 'auto' ? 'bus' : leg.mode}`}
                           style={
                             leg.mode === 'auto'
-                              ? { background: 'rgba(245, 158, 11, 0.18)', color: '#92400e' }
+                              ? { background: 'rgba(245, 158, 11, 0.18)', color: '#fdd663' }
                               : undefined
                           }
                         >
@@ -859,7 +859,7 @@ export function RouteBuilder({
                       </div>
                       <div style={{ marginTop: 4, fontWeight: 600, color: 'var(--text)' }}>{leg.lineName}</div>
                       {leg.alternative && (
-                        <div style={{ marginTop: 3, fontSize: '0.72rem', color: '#4b5550' }}>
+                        <div style={{ marginTop: 3, fontSize: '0.72rem', color: '#9aa0a6' }}>
                           Alt ({leg.alternative.mode.toUpperCase()}): {leg.alternative.lineName} ·{' '}
                           {leg.alternative.durationMinutes} min · {fmtMoney(leg.alternative.costUsd)}
                         </div>

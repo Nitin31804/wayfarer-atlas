@@ -519,7 +519,7 @@ export function App() {
       {/* Desktop Top Glass Bar matching Option 2 (Refined Dark Glass) */}
       <div className="desktop-top-nav">
         <div className="brand-title" style={{ margin: 0 }}>
-          <Compass size={20} color="#1a73e8" />
+          <Compass size={20} color="#8ab4f8" />
           <span>Wayfarer Atlas</span>
         </div>
 
@@ -574,7 +574,7 @@ export function App() {
               style={{
                 background: 'var(--surface-subtle)',
                 border: '1px solid rgba(56, 189, 248, 0.3)',
-                color: '#3f4843',
+                color: '#bdc1c6',
                 borderRadius: 999,
                 padding: '6px 12px',
                 fontSize: '0.75rem',
@@ -610,7 +610,7 @@ export function App() {
             style={{
               border: '1px solid rgba(148,163,184,0.2)',
               background: 'transparent',
-              color: '#4b5550',
+              color: '#9aa0a6',
               borderRadius: 999,
               padding: '5px 8px',
               cursor: 'pointer',
@@ -639,13 +639,13 @@ export function App() {
             }
           }}
         >
-          <span style={{ fontSize: '0.72rem', color: '#4b5550', fontWeight: 600 }}>
+          <span style={{ fontSize: '0.72rem', color: '#9aa0a6', fontWeight: 600 }}>
             {sheetState === 'peek' ? 'Map View' : sheetState === 'full' ? 'Planner' : 'Split View'}
           </span>
           <div className="android-handle-bar" />
           <span
             style={{
-              color: '#1a73e8',
+              color: '#8ab4f8',
               display: 'inline-flex',
               alignItems: 'center',
               gap: 4,
@@ -664,7 +664,7 @@ export function App() {
         <header className="sidebar-header">
           <div className="brand-row">
             <h1 className="brand-title" style={{ margin: 0, fontSize: '1.15rem' }}>
-              <Compass size={20} color="#1a73e8" />
+              <Compass size={20} color="#8ab4f8" />
               <span>Wayfarer Atlas</span>
             </h1>
             <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
@@ -692,7 +692,7 @@ export function App() {
                 style={{
                   border: '1px solid rgba(148,163,184,0.2)',
                   background: 'transparent',
-                  color: '#4b5550',
+                  color: '#9aa0a6',
                   borderRadius: 999,
                   padding: '4px 7px',
                   cursor: 'pointer',
@@ -721,7 +721,7 @@ export function App() {
                 background: 'var(--surface-subtle)',
                 border: '1px solid rgba(56, 189, 248, 0.28)',
                 fontSize: '0.75rem',
-                color: '#3f4843',
+                color: '#bdc1c6',
               }}
             >
               <span>
@@ -735,7 +735,7 @@ export function App() {
                 style={{
                   background: 'rgba(56, 189, 248, 0.16)',
                   border: '1px solid rgba(56, 189, 248, 0.4)',
-                  color: '#1967d2',
+                  color: '#8ab4f8',
                   borderRadius: 999,
                   padding: '3px 9px',
                   fontSize: '0.68rem',
@@ -746,7 +746,7 @@ export function App() {
                 {locatingUser ? 'Locating...' : 'Use Live GPS'}
               </button>
               {gpsError && (
-                <div role="alert" style={{ width: '100%', fontSize: '0.72rem', color: '#b91c1c', marginTop: 4 }}>
+                <div role="alert" style={{ width: '100%', fontSize: '0.72rem', color: '#f28b82', marginTop: 4 }}>
                   {gpsError}
                 </div>
               )}

@@ -143,7 +143,7 @@ export function CountrySearch({ activeCountry, onSelectCountry }: CountrySearchP
               <span>
                 {country.flag} <strong>{country.name}</strong>
               </span>
-              <span className="mono" style={{ fontSize: '0.74rem', color: '#4b5550' }}>
+              <span className="mono" style={{ fontSize: '0.74rem', color: '#9aa0a6' }}>
                 {country.hasMetroSystem ? 'Metro + Bus' : 'Local Bus'}
               </span>
             </button>
@@ -152,7 +152,7 @@ export function CountrySearch({ activeCountry, onSelectCountry }: CountrySearchP
       )}
 
       {errorMsg && (
-        <p role="alert" style={{ color: '#b91c1c', fontSize: '0.76rem', margin: '6px 0 0' }}>{errorMsg}</p>
+        <p role="alert" style={{ color: '#f28b82', fontSize: '0.76rem', margin: '6px 0 0' }}>{errorMsg}</p>
       )}
     </div>
   );

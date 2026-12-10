@@ -173,8 +173,8 @@ export function AIChatPanel({
                 borderRadius: 14,
                 fontSize: '0.82rem',
                 lineHeight: 1.45,
-                background: msg.role === 'user' ? 'linear-gradient(135deg, #1a73e8 0%, #1557b0 100%)' : '#ffffff',
-                color: msg.role === 'user' ? '#ffffff' : '#1f2421',
+                background: msg.role === 'user' ? '#004a77' : '#282c34',
+                color: msg.role === 'user' ? '#c2e7ff' : '#e3e3e3',
                 border: msg.role === 'user' ? 'none' : '1px solid var(--border-glass)',
                 boxShadow: '0 4px 12px rgba(31, 36, 33, 0.08)',
               }}
@@ -197,7 +197,7 @@ export function AIChatPanel({
                     color: 'var(--text)',
                   }}
                 >
-                  <div style={{ fontWeight: 700, color: '#1967d2', marginBottom: 6 }}>
+                  <div style={{ fontWeight: 700, color: '#8ab4f8', marginBottom: 6 }}>
                     Cities: {msg.plan.selectedCities.map((c) => c.name).join(' → ')}
                   </div>
                   {msg.plan.summaryLines.map((line, i) => (
@@ -207,7 +207,7 @@ export function AIChatPanel({
                   ))}
                   <div
                     className="mono"
-                    style={{ marginTop: 6, fontWeight: 700, color: '#92400e', fontSize: '0.74rem' }}
+                    style={{ marginTop: 6, fontWeight: 700, color: '#fdd663', fontSize: '0.74rem' }}
                   >
                     Est. total (stays + entries + food + transit): ~
                     {CURRENCY_RATES[msg.plan.currency].symbol}
@@ -231,7 +231,7 @@ export function AIChatPanel({
         ))}
 
         {loading && (
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: '0.8rem', color: '#065f46', fontWeight: 600 }}>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: '0.8rem', color: '#81c995', fontWeight: 600 }}>
             <Loader2 size={14} className="spin" /> Planning your cities, hotels, places & transit...
           </div>
         )}
