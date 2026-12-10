@@ -290,19 +290,19 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
           />
 
           {/* Real Paper Passport Page 01 / Page 02 */}
-          <div className="passport-page-card" style={{ minHeight: 555, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+          <div className="passport-page-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
             {/* Subtle Ashoka Chakra Security Watermark */}
             <svg
               aria-hidden="true"
-              width="230"
-              height="230"
+              width="210"
+              height="210"
               viewBox="0 0 100 100"
               style={{
                 position: 'absolute',
-                top: '50%',
-                left: '52%',
+                top: '52%',
+                left: '50%',
                 transform: 'translate(-50%, -50%)',
-                opacity: 0.045,
+                opacity: 0.035,
                 pointerEvents: 'none',
               }}
             >
@@ -329,14 +329,17 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
-                  padding: '11px 18px 9px 26px',
+                  gap: 8,
+                  padding: '12px 18px 10px 24px',
                   borderBottom: '1.5px solid rgba(13, 36, 68, 0.2)',
-                  fontSize: '0.67rem',
+                  fontSize: '0.68rem',
                   fontWeight: 700,
                   color: '#0d2444',
                 }}
               >
-                <span className="passport-ocr">भारत गणराज्य · REPUBLIC OF INDIA</span>
+                <span className="passport-ocr" style={{ whiteSpace: 'nowrap' }}>
+                  REPUBLIC OF INDIA · भारत गणराज्य
+                </span>
                 <button
                   type="button"
                   title={mode === 'login' ? 'Turn to Page 01' : 'Turn to Page 02'}
@@ -351,34 +354,36 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
                     }
                   }}
                   style={{
-                    border: 'none',
-                    background: 'transparent',
-                    padding: 0,
+                    border: '1px solid rgba(154, 52, 18, 0.35)',
+                    background: 'rgba(154, 52, 18, 0.06)',
+                    borderRadius: 4,
+                    padding: '2px 7px',
                     color: '#9a3412',
                     cursor: 'pointer',
                     fontWeight: 700,
-                    fontSize: '0.67rem',
+                    fontSize: '0.66rem',
+                    whiteSpace: 'nowrap',
                   }}
                 >
                   {mode === 'login' ? '◂ PAGE 02' : 'PAGE 01 ▸'}
                 </button>
               </div>
 
-              {/* Micro metadata strip like real Indian Passport Bio Page */}
+              {/* Micro metadata strip */}
               <div
                 className="passport-ocr"
                 style={{
                   display: 'flex',
                   justifyContent: 'space-between',
-                  padding: '5px 18px 5px 26px',
+                  padding: '6px 18px 6px 24px',
                   borderBottom: '1px dashed rgba(13, 36, 68, 0.16)',
                   fontSize: '0.62rem',
                   color: '#334155',
                 }}
               >
-                <span>TYPE/प्रकार: P</span>
-                <span>CODE/कोड: IND</span>
-                <span>PASSPORT NO: WA2026</span>
+                <span>TYPE: P</span>
+                <span>CODE: IND</span>
+                <span>NO: WA-2026</span>
               </div>
             </div>
 
@@ -390,20 +395,19 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
               style={{
                 position: 'relative',
                 zIndex: 2,
-                padding: '16px 20px 14px 26px',
-                flex: 1,
+                padding: '18px 20px 18px 24px',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'center',
                 color: '#0b192c',
               }}
             >
-              <div style={{ marginBottom: 12 }}>
-                <h1 className="passport-ocr" style={{ margin: 0, fontSize: '1.08rem', color: '#0d2444', fontWeight: 700 }}>
+              <div style={{ marginBottom: 14 }}>
+                <h1 className="passport-ocr" style={{ margin: 0, fontSize: '1.14rem', color: '#0d2444', fontWeight: 700 }}>
                   {mode === 'login' ? 'HOLDER VERIFICATION' : 'HOLDER REGISTRATION'}
                 </h1>
-                <div className="passport-ocr" style={{ fontSize: '0.64rem', color: '#475569', marginTop: 2 }}>
-                  {mode === 'login' ? 'PAGE 02 · ENTRY ENDORSEMENT' : 'PAGE 01 · PERSONAL PARTICULARS'}
+                <div className="passport-ocr" style={{ fontSize: '0.66rem', color: '#475569', marginTop: 3 }}>
+                  {mode === 'login' ? 'ENTRY ENDORSEMENT · SIGN IN' : 'PERSONAL PARTICULARS · SIGN UP'}
                 </div>
               </div>
 
@@ -425,12 +429,12 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
                 </div>
               )}
 
-              <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 11 }}>
+              <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 13 }}>
                 {mode === 'signup' && (
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 12 }}>
                     <div>
                       <label htmlFor="auth-name" style={labelStyle}>
-                        नाम / Full Name
+                        Full Name · नाम
                       </label>
                       <input
                         id="auth-name"
@@ -438,14 +442,14 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
                         className="passport-ruled-input"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        placeholder="AARAV SHARMA"
+                        placeholder="Aarav Sharma"
                         required
                       />
                     </div>
 
                     <div>
                       <label htmlFor="auth-country" style={labelStyle}>
-                        राष्ट्रीयता / Country
+                        Country · राष्ट्रीयता
                       </label>
                       <input
                         id="auth-country"
@@ -454,7 +458,7 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
                         className="passport-ruled-input"
                         value={nativeCountry}
                         onChange={(e) => setNativeCountry(e.target.value)}
-                        placeholder="INDIA"
+                        placeholder="India"
                         required
                       />
                       <datalist id="auth-country-options">
@@ -468,7 +472,7 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
 
                 <div>
                   <label htmlFor="auth-gmail" style={labelStyle}>
-                    ईमेल / Email Address
+                    Email Address · ईमेल
                   </label>
                   <input
                     id="auth-gmail"
@@ -476,7 +480,7 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
                     className="passport-ruled-input"
                     value={gmail}
                     onChange={(e) => setGmail(e.target.value)}
-                    placeholder="YOU@GMAIL.COM"
+                    placeholder="you@gmail.com"
                     required
                     autoComplete="email"
                   />
@@ -484,7 +488,7 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
 
                 <div>
                   <label htmlFor="auth-password" style={labelStyle}>
-                    पासवर्ड / Password
+                    Password · पासवर्ड
                   </label>
                   <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
                     <input
@@ -494,7 +498,7 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
                       style={{ paddingRight: 28 }}
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      placeholder="MIN 6 CHARACTERS"
+                      placeholder="Minimum 6 characters"
                       required
                       minLength={6}
                       autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
@@ -521,7 +525,7 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
                 {inviteRequired && (
                   <div>
                     <label htmlFor="auth-access-code" style={labelStyle}>
-                      प्रवेश कोड / Invite Access Code
+                      Invite Code · प्रवेश कोड
                     </label>
                     <input
                       id="auth-access-code"
@@ -529,7 +533,7 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
                       className="passport-ruled-input"
                       value={accessCode}
                       onChange={(e) => setAccessCode(e.target.value)}
-                      placeholder="ENTER INVITE CODE"
+                      placeholder="Enter invite code"
                       required
                       autoComplete="off"
                     />
@@ -557,8 +561,8 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
                   {loading
                     ? 'PROCESSING...'
                     : mode === 'signup'
-                      ? 'STAMP & REGISTER → PAGE 02'
-                      : 'VERIFY & ENTER ATLAS →'}
+                      ? 'STAMP & REGISTER →'
+                      : 'VERIFY & ENTER →'}
                 </button>
 
                 {!inviteRequired && (
@@ -580,18 +584,18 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
               className="passport-ocr"
               aria-hidden="true"
               style={{
-                padding: '9px 18px 10px 26px',
-                background: 'rgba(13, 36, 68, 0.04)',
+                padding: '9px 18px 10px 24px',
+                background: 'rgba(13, 36, 68, 0.045)',
                 borderTop: '1px solid rgba(13, 36, 68, 0.16)',
-                fontSize: '0.67rem',
+                fontSize: 'clamp(0.56rem, 2.2vw, 0.67rem)',
                 color: '#1e293b',
-                lineHeight: 1.4,
+                lineHeight: 1.45,
                 overflow: 'hidden',
                 whiteSpace: 'nowrap',
               }}
             >
-              <div>P&lt;IND{(name.trim() || 'TRAVELER').toUpperCase().replace(/\s+/g, '<').slice(0, 16)}&lt;&lt;WAYFARER&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
-              <div>WA2026IND0000001&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
+              <div>P&lt;IND{(name.trim() || 'TRAVELER').toUpperCase().replace(/\s+/g, '<').slice(0, 14)}&lt;&lt;WAYFARER&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
+              <div>WA2026IND0000001&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
             </div>
           </div>
         </div>

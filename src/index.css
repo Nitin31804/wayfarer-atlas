@@ -1169,40 +1169,43 @@ body,
 .passport-ruled-input {
   width: 100%;
   border: none;
-  border-bottom: 1.5px solid rgba(13, 36, 68, 0.34);
+  border-bottom: 1.5px solid rgba(13, 36, 68, 0.32);
   border-radius: 0;
   background: transparent;
-  padding: 5px 2px 4px;
+  padding: 7px 2px 6px;
   color: #0b192c;
-  font-family: 'Share Tech Mono', 'JetBrains Mono', monospace;
-  font-size: 0.94rem;
-  letter-spacing: 0.05em;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
   outline: none;
-  transition: border-color 0.16s ease;
+  transition: border-color 0.16s ease, background 0.16s ease;
 }
 
 .passport-ruled-input:focus {
   border-bottom-color: #9a3412;
-  background: rgba(13, 36, 68, 0.025);
+  background: rgba(13, 36, 68, 0.03);
 }
 
 .passport-ruled-input::placeholder {
-  color: rgba(13, 36, 68, 0.35);
-  font-size: 0.82rem;
+  color: rgba(13, 36, 68, 0.36);
+  font-size: 0.86rem;
+  font-weight: 400;
 }
 
 .passport-stamp-btn {
   width: 100%;
-  padding: 11px 16px;
+  padding: 12px 16px;
   border: 2px solid #0d2444;
-  border-radius: 4px;
+  border-radius: 6px;
   background: #0d2444;
-  color: #f8f3e6;
+  color: #faf5e8;
   font-family: 'Share Tech Mono', 'JetBrains Mono', monospace;
-  font-size: 0.86rem;
+  font-size: 0.84rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
+  white-space: nowrap;
   cursor: pointer;
   transition: background 0.16s ease, transform 0.12s ease;
 }
