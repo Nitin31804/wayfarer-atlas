@@ -42,8 +42,16 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [signupNotice, setSignupNotice] = useState<string | null>(null);
+  const [pageTurn, setPageTurn] = useState<'none' | 'next' | 'prev'>('none');
   const [inviteRequired, setInviteRequired] = useState(false);
   const [accessCode, setAccessCode] = useState('');
+
+  function switchPassportPage(nextMode: 'login' | 'signup') {
+    if (nextMode === mode) return;
+    setPageTurn(nextMode === 'login' ? 'next' : 'prev');
+    setMode(nextMode);
+    window.setTimeout(() => setPageTurn('none'), 880);
+  }
 
   useEffect(() => {
     let active = true;
@@ -97,7 +105,7 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
       }
 
       if (mode === 'signup') {
-        setMode('login');
+        switchPassportPage('login');
         setPassword('');
         setSignupNotice(`Account created for ${data.user?.name || gmail}. Please sign in.`);
         return;
@@ -204,17 +212,13 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
           />
 
           {/* First / Second Inside Page of the Passport */}
-          <div
-            key={mode}
-            className={`passport-page-card ${
-              introStage === 'ready'
-                ? mode === 'login'
-                  ? 'passport-page-flip-next'
-                  : 'passport-page-flip-prev'
-                : ''
-            }`}
-            style={{ minHeight: 540 }}
-          >
+          <div className="passport-page-card" style={{ minHeight: 540 }}>
+            {pageTurn !== 'none' && (
+              <div
+                aria-hidden="true"
+                className={`passport-paper-leaf ${pageTurn === 'next' ? 'turn-next' : 'turn-prev'}`}
+              />
+            )}
             {/* Subtle Ashoka Chakra Security Watermark */}
             <svg
               aria-hidden="true"
@@ -304,7 +308,7 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
                   className={`tab-btn ${mode === 'signup' ? 'active' : ''}`}
                   style={{ borderRadius: 9, padding: '8px 10px' }}
                   onClick={() => {
-                    setMode('signup');
+                    switchPassportPage('signup');
                     setError(null);
                     setSignupNotice(null);
                   }}
@@ -316,7 +320,7 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
                   className={`tab-btn ${mode === 'login' ? 'active' : ''}`}
                   style={{ borderRadius: 9, padding: '8px 10px' }}
                   onClick={() => {
-                    setMode('login');
+                    switchPassportPage('login');
                     setError(null);
                   }}
                 >

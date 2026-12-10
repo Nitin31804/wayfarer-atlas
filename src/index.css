@@ -1216,38 +1216,62 @@ body,
   transform: scale(1);
 }
 
-@keyframes pageFlipForward {
+/* Smooth 3D Paper Leaf Turn (Page 01 <-> Page 02) */
+@keyframes paperLeafTurnNext {
   0% {
-    opacity: 0.92;
-    transform: perspective(1400px) rotateY(22deg) scale(0.97);
-    transform-origin: left center;
+    opacity: 1;
+    transform: perspective(1600px) rotateY(0deg) skewY(0deg);
+    box-shadow: -4px 0 18px rgba(13, 36, 68, 0.12);
+  }
+  45% {
+    opacity: 0.98;
+    transform: perspective(1600px) rotateY(-88deg) skewY(-2deg);
+    box-shadow: 18px 8px 34px rgba(13, 36, 68, 0.24);
   }
   100% {
-    opacity: 1;
-    transform: perspective(1400px) rotateY(0deg) scale(1);
-    transform-origin: left center;
+    opacity: 0;
+    transform: perspective(1600px) rotateY(-172deg) skewY(0deg);
+    box-shadow: 4px 0 12px rgba(13, 36, 68, 0.05);
   }
 }
 
-@keyframes pageFlipBackward {
+@keyframes paperLeafTurnPrev {
   0% {
-    opacity: 0.92;
-    transform: perspective(1400px) rotateY(-22deg) scale(0.97);
-    transform-origin: left center;
+    opacity: 0.96;
+    transform: perspective(1600px) rotateY(-150deg) skewY(1deg);
+    box-shadow: 14px 6px 28px rgba(13, 36, 68, 0.2);
+  }
+  65% {
+    opacity: 0.85;
+    transform: perspective(1600px) rotateY(-45deg) skewY(-1deg);
+    box-shadow: 10px 4px 20px rgba(13, 36, 68, 0.14);
   }
   100% {
-    opacity: 1;
-    transform: perspective(1400px) rotateY(0deg) scale(1);
-    transform-origin: left center;
+    opacity: 0;
+    transform: perspective(1600px) rotateY(0deg) skewY(0deg);
+    box-shadow: none;
   }
 }
 
-.passport-page-flip-next {
-  animation: pageFlipForward 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.passport-paper-leaf {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  border-radius: 8px 22px 22px 8px;
+  background: linear-gradient(90deg, #ede5d2 0%, #fbf8ef 14%, #f4eedf 100%);
+  border: 1px solid rgba(13, 36, 68, 0.14);
+  transform-origin: left center;
+  backface-visibility: hidden;
+  pointer-events: none;
+  will-change: transform, opacity;
 }
 
-.passport-page-flip-prev {
-  animation: pageFlipBackward 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.passport-paper-leaf.turn-next {
+  animation: paperLeafTurnNext 0.85s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+}
+
+.passport-paper-leaf.turn-prev {
+  animation: paperLeafTurnPrev 0.85s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
