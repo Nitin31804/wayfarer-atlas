@@ -137,10 +137,10 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
     display: 'flex',
     alignItems: 'center',
     gap: 10,
-    padding: '10px 12px',
-    borderRadius: 10,
-    border: '1px solid #d6d3cd',
-    background: '#ffffff',
+    padding: '9px 12px',
+    borderRadius: 6,
+    border: '1px solid rgba(13, 36, 68, 0.22)',
+    background: 'rgba(255, 255, 255, 0.85)',
   };
 
   const inputStyle: React.CSSProperties = {
@@ -149,17 +149,21 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
     border: 'none',
     outline: 'none',
     background: 'transparent',
-    color: '#1f2421',
+    color: '#0f172a',
     fontSize: '0.92rem',
-    fontFamily: 'inherit',
+    fontFamily: "'Share Tech Mono', 'JetBrains Mono', monospace",
+    letterSpacing: '0.03em',
   };
 
   const labelStyle: React.CSSProperties = {
     display: 'block',
-    fontSize: '0.78rem',
-    fontWeight: 600,
-    color: '#3f4843',
-    marginBottom: 5,
+    fontSize: '0.7rem',
+    fontWeight: 700,
+    letterSpacing: '0.08em',
+    textTransform: 'uppercase',
+    color: '#1e293b',
+    marginBottom: 4,
+    fontFamily: "'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif",
   };
 
   return (
@@ -211,24 +215,48 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
             }`}
             style={{ minHeight: 540 }}
           >
+            {/* Subtle Ashoka Chakra Security Watermark */}
+            <svg
+              aria-hidden="true"
+              width="220"
+              height="220"
+              viewBox="0 0 100 100"
+              style={{
+                position: 'absolute',
+                top: '50%',
+                left: '52%',
+                transform: 'translate(-50%, -50%)',
+                opacity: 0.045,
+                pointerEvents: 'none',
+              }}
+            >
+              <circle cx="50" cy="50" r="42" stroke="#0d2444" strokeWidth="2.5" fill="none" />
+              <circle cx="50" cy="50" r="8" stroke="#0d2444" strokeWidth="2" fill="none" />
+              <path
+                d="M50 8V92M8 50H92M20.3 20.3L79.7 79.7M79.7 20.3L20.3 79.7M34 11.2L66 88.8M66 11.2L34 88.8M11.2 34L88.8 66M88.8 34L11.2 66"
+                stroke="#0d2444"
+                strokeWidth="1.2"
+              />
+            </svg>
+
             <div
               style={{
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-                padding: '12px 20px',
-                background: 'rgba(13, 36, 68, 0.04)',
-                borderBottom: '1px solid rgba(31, 36, 33, 0.1)',
-                fontSize: '0.7rem',
-                fontWeight: 600,
-                color: '#4b5550',
+                padding: '11px 18px 11px 24px',
+                background: 'rgba(13, 36, 68, 0.06)',
+                borderBottom: '1px solid rgba(13, 36, 68, 0.16)',
+                fontSize: '0.68rem',
+                fontWeight: 700,
+                color: '#0d2444',
               }}
             >
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                <Compass size={15} color="#d95d39" /> Wayfarer Atlas
+              <span className="passport-ocr" style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                <Compass size={14} color="#0d2444" /> भारत गणराज्य · REPUBLIC OF INDIA
               </span>
-              <span className="mono" style={{ fontSize: '0.68rem', color: '#5c6460' }}>
-                {mode === 'login' ? 'PASSPORT · PAGE 02' : 'PASSPORT · PAGE 01'}
+              <span className="passport-ocr" style={{ fontSize: '0.68rem', color: '#9a3412' }}>
+                {mode === 'login' ? 'पृष्ठ / PAGE 02' : 'पृष्ठ / PAGE 01'}
               </span>
             </div>
 
@@ -237,20 +265,27 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
                 introStage === 'zooming' || introStage === 'ready' ? 'visible-page' : 'hidden-on-drop'
               }`}
               style={{
-                padding: '24px 22px 26px',
+                position: 'relative',
+                zIndex: 2,
+                padding: '20px 22px 20px 26px',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'center',
-                color: '#1f2421',
+                color: '#0f172a',
               }}
             >
-              <h1 className="serif" style={{ margin: '0 0 4px', fontSize: '1.45rem', color: '#1f2421' }}>
-                {mode === 'login' ? 'Welcome back' : 'Create your account'}
-              </h1>
-              <p style={{ margin: '0 0 16px', fontSize: '0.84rem', color: '#5c6460' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 4 }}>
+                <h1 className="passport-ocr" style={{ margin: 0, fontSize: '1.22rem', color: '#0d2444', fontWeight: 700 }}>
+                  {mode === 'login' ? 'TRAVELER CHECK-IN' : 'ISSUE PASSPORT PASS'}
+                </h1>
+                <span className="passport-ocr" style={{ fontSize: '0.66rem', color: '#475569' }}>
+                  NO. IND-2026
+                </span>
+              </div>
+              <p style={{ margin: '0 0 14px', fontSize: '0.78rem', color: '#475569' }}>
                 {mode === 'login'
-                  ? 'Sign in to access your saved trips and routes.'
-                  : 'Plan 1-day outings, state trips, and multi-city tours.'}
+                  ? 'Verify credentials to open your Wayfarer Atlas.'
+                  : 'Complete holder details to register your Wayfarer account.'}
               </p>
 
               <div
@@ -312,7 +347,7 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
                   <>
                     <div>
                       <label htmlFor="auth-name" style={labelStyle}>
-                        Full name
+                        नाम / Full Name
                       </label>
                       <div style={inputBoxStyle}>
                         <User size={16} color="#5c6460" />
@@ -330,7 +365,7 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
 
                     <div>
                       <label htmlFor="auth-country" style={labelStyle}>
-                        Country
+                        राष्ट्रीयता / Country
                       </label>
                       <div style={inputBoxStyle}>
                         <Globe size={16} color="#5c6460" />
@@ -356,7 +391,7 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
 
                 <div>
                   <label htmlFor="auth-gmail" style={labelStyle}>
-                    Email
+                    ईमेल / Email
                   </label>
                   <div style={inputBoxStyle}>
                     <Mail size={16} color="#5c6460" />
@@ -375,7 +410,7 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
 
                 <div>
                   <label htmlFor="auth-password" style={labelStyle}>
-                    Password
+                    पासवर्ड / Password
                   </label>
                   <div style={inputBoxStyle}>
                     <Lock size={16} color="#5c6460" />
@@ -404,7 +439,7 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
                 {inviteRequired && (
                   <div>
                     <label htmlFor="auth-access-code" style={labelStyle}>
-                      Invite access code
+                      प्रवेश कोड / Invite Code
                     </label>
                     <div style={inputBoxStyle}>
                       <Lock size={16} color="#5c6460" />
@@ -458,6 +493,25 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
                   </button>
                 )}
               </form>
+            </div>
+
+            {/* Authentic OCR Machine-Readable Zone (MRZ) */}
+            <div
+              className="passport-ocr"
+              aria-hidden="true"
+              style={{
+                padding: '10px 18px 11px 24px',
+                background: 'rgba(13, 36, 68, 0.05)',
+                borderTop: '1px solid rgba(13, 36, 68, 0.14)',
+                fontSize: '0.68rem',
+                color: '#334155',
+                lineHeight: 1.4,
+                overflow: 'hidden',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              <div>P&lt;IND{(name.trim() || 'TRAVELER').toUpperCase().replace(/\s+/g, '<').slice(0, 16)}&lt;&lt;WAYFARER&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
+              <div>IND2026ATLAS001&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
             </div>
           </div>
         </div>

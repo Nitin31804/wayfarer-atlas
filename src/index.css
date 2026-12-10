@@ -1141,20 +1141,43 @@ body,
   position: relative;
   border-radius: 8px 22px 22px 8px;
   background:
-    radial-gradient(circle at 82% 24%, rgba(13, 36, 68, 0.04) 0%, transparent 45%),
+    radial-gradient(circle at 50% 48%, rgba(13, 36, 68, 0.035) 0%, transparent 56%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(13, 36, 68, 0.018) 0px,
+      rgba(13, 36, 68, 0.018) 1px,
+      transparent 1px,
+      transparent 18px
+    ),
     repeating-linear-gradient(
       0deg,
-      rgba(13, 36, 68, 0.025) 0px,
-      rgba(13, 36, 68, 0.025) 1px,
+      rgba(13, 36, 68, 0.022) 0px,
+      rgba(13, 36, 68, 0.022) 1px,
       transparent 1px,
-      transparent 26px
+      transparent 18px
     ),
-    #fcfaf5;
-  border: 1.5px solid rgba(31, 36, 33, 0.16);
+    linear-gradient(180deg, #fbf8ef 0%, #f4eedf 100%);
+  border: 1.5px solid rgba(13, 36, 68, 0.22);
   box-shadow:
-    inset 18px 0 26px -14px rgba(13, 36, 68, 0.22),
-    inset 3px 0 0 rgba(13, 36, 68, 0.08);
+    inset 18px 0 26px -14px rgba(13, 36, 68, 0.24),
+    inset 3px 0 0 rgba(13, 36, 68, 0.1);
   overflow: hidden;
+}
+
+.passport-ocr {
+  font-family: 'Share Tech Mono', 'JetBrains Mono', monospace;
+  letter-spacing: 0.08em;
+}
+
+.passport-bilingual-label {
+  font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1e293b;
+  margin-bottom: 5px;
+  display: block;
 }
 
 .passport-visa-stamp {
