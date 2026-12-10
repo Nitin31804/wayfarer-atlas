@@ -291,6 +291,30 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
 
           {/* Real Paper Passport Page 01 / Page 02 */}
           <div className="passport-page-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+            {/* Subtle Ashoka Chakra Security Watermark */}
+            <svg
+              aria-hidden="true"
+              width="210"
+              height="210"
+              viewBox="0 0 100 100"
+              style={{
+                position: 'absolute',
+                top: '52%',
+                left: '50%',
+                transform: 'translate(-50%, -50%)',
+                opacity: 0.04,
+                pointerEvents: 'none',
+              }}
+            >
+              <circle cx="50" cy="50" r="42" stroke="#0d2444" strokeWidth="2.5" fill="none" />
+              <circle cx="50" cy="50" r="8" stroke="#0d2444" strokeWidth="2" fill="none" />
+              <path
+                d="M50 8V92M8 50H92M20.3 20.3L79.7 79.7M79.7 20.3L20.3 79.7M34 11.2L66 88.8M66 11.2L34 88.8M11.2 34L88.8 66M88.8 34L11.2 66"
+                stroke="#0d2444"
+                strokeWidth="1.2"
+              />
+            </svg>
+
             {pageTurn !== 'none' && (
               <div
                 aria-hidden="true"
