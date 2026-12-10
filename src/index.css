@@ -1114,7 +1114,7 @@ body,
     0 28px 60px rgba(15, 23, 42, 0.35);
   transform-origin: left center;
   backface-visibility: hidden;
-  transition: transform 1.15s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.7s ease;
+  transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease 0.75s;
   pointer-events: none;
 }
 
@@ -1129,11 +1129,11 @@ body,
 }
 
 .passport-cover-flap.is-open {
-  transform: rotateY(-165deg);
+  transform: rotateY(-172deg);
 }
 
 .passport-cover-flap.is-faded {
-  transform: rotateY(-168deg);
+  transform: rotateY(-178deg);
   opacity: 0;
 }
 
