@@ -328,7 +328,7 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
               >
                 <span className="passport-ocr">भारत गणराज्य · REPUBLIC OF INDIA</span>
                 <span className="passport-ocr" style={{ color: '#9a3412' }}>
-                  {mode === 'login' ? 'P-02' : 'P-01'}
+                  {mode === 'login' ? 'PAGE 02' : 'PAGE 01'}
                 </span>
               </div>
 
@@ -388,7 +388,7 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
                     }
                   }}
                 >
-                  {mode === 'signup' ? 'Page 02 (Log In) →' : '← Page 01 (Sign Up)'}
+                  {mode === 'signup' ? 'Go to Log In →' : '← Go to Sign Up'}
                 </button>
               </div>
 
