@@ -148,7 +148,7 @@ export function BudgetAndInterests({
       <div className="setup-grid">
         {/* 3-Option Trip Mode Selector */}
         <div className="section-card" style={{ marginBottom: 0 }}>
-          <h2 className="section-title">0. Choose Your Journey</h2>
+          <h2 className="section-title">Trip Type</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 6 }}>
             {(
               [
@@ -306,7 +306,7 @@ export function BudgetAndInterests({
 
         <div className="section-card" style={{ marginBottom: 0 }}>
           <h2 className="section-title" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-            <DollarSign size={14} /> 1. {tripMode === 'picnic' ? 'Per-Person Budget & Friends' : 'Tour Budget & Allocation'}
+            <DollarSign size={15} color="#d95d39" /> {tripMode === 'picnic' ? 'Budget & Group Size' : 'Tour Budget & Allocation'}
           </h2>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 10 }}>
@@ -598,7 +598,7 @@ export function BudgetAndInterests({
         <div className="section-card" style={{ marginBottom: 0, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
           <div>
             <h2 className="section-title" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-              <Compass size={14} /> 2. What do you want to explore?
+              <Compass size={15} color="#d95d39" /> Interests & Travel Vibe
             </h2>
             <div className="quick-chips" style={{ marginTop: 0 }}>
               {INTEREST_OPTIONS.map((opt) => (
