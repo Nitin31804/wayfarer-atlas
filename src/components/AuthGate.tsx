@@ -168,18 +168,23 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
                   : ''
             }`}
           >
+            <div className="passport-cover-spine" />
             <div style={{ textAlign: 'center' }}>
+              <div style={{ fontSize: '0.78rem', fontWeight: 700, letterSpacing: '0.12em', opacity: 0.92 }}>
+                भारत गणराज्य · REPUBLIC OF INDIA
+              </div>
               <div
                 className="mono"
                 style={{
-                  fontSize: '0.88rem',
-                  letterSpacing: '0.28em',
+                  fontSize: '0.94rem',
+                  letterSpacing: '0.3em',
                   fontWeight: 700,
+                  marginTop: 6,
                 }}
               >
                 PASSPORT
               </div>
-              <div style={{ fontSize: '0.72rem', letterSpacing: '0.14em', opacity: 0.88, marginTop: 4 }}>
+              <div style={{ fontSize: '0.68rem', letterSpacing: '0.16em', opacity: 0.82, marginTop: 3 }}>
                 WAYFARER ATLAS
               </div>
             </div>
@@ -273,6 +278,11 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
 
           {/* First Inside Page of the Passport */}
           <div className="passport-page-card">
+            <div className="passport-visa-stamp mono">
+              <span>WAYFARER</span>
+              <span style={{ fontSize: '0.62rem', margin: '2px 0' }}>IND · 2026</span>
+              <span>APPROVED</span>
+            </div>
             <div
               style={{
                 display: 'flex',
