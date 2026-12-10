@@ -345,9 +345,6 @@ app.post('/api/auth/login', (req, res) => {
   const password = String(req.body?.password || '');
   const accessCode = String(req.body?.accessCode || '');
 
-  if (BETA_ACCESS_CODE && gmail === 'demo@gmail.com') {
-    return res.status(403).json({ error: 'Demo login is disabled while Private Access Code is active.' });
-  }
   if (!verifyBetaCode(accessCode)) {
     return res.status(403).json({ error: 'Invalid or missing Private Access Code.' });
   }
