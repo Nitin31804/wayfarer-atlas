@@ -327,9 +327,31 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
                 }}
               >
                 <span className="passport-ocr">भारत गणराज्य · REPUBLIC OF INDIA</span>
-                <span className="passport-ocr" style={{ color: '#9a3412' }}>
+                <button
+                  type="button"
+                  title={mode === 'login' ? 'Turn to Page 01' : 'Turn to Page 02'}
+                  className="passport-ocr"
+                  onClick={() => {
+                    setError(null);
+                    if (mode === 'signup') {
+                      switchPassportPage('login');
+                    } else {
+                      setSignupNotice(null);
+                      switchPassportPage('signup');
+                    }
+                  }}
+                  style={{
+                    border: 'none',
+                    background: 'transparent',
+                    padding: 0,
+                    color: '#9a3412',
+                    cursor: 'pointer',
+                    fontWeight: 700,
+                    fontSize: '0.67rem',
+                  }}
+                >
                   {mode === 'login' ? 'PAGE 02' : 'PAGE 01'}
-                </span>
+                </button>
               </div>
 
               {/* Micro metadata strip like real Indian Passport Bio Page */}
@@ -366,30 +388,13 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
                 color: '#0b192c',
               }}
             >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-                <div>
-                  <h1 className="passport-ocr" style={{ margin: 0, fontSize: '1.08rem', color: '#0d2444', fontWeight: 700 }}>
-                    {mode === 'login' ? 'HOLDER VERIFICATION' : 'HOLDER REGISTRATION'}
-                  </h1>
-                  <div className="passport-ocr" style={{ fontSize: '0.64rem', color: '#475569', marginTop: 2 }}>
-                    {mode === 'login' ? 'PAGE 02 · ENTRY ENDORSEMENT' : 'PAGE 01 · PERSONAL PARTICULARS'}
-                  </div>
+              <div style={{ marginBottom: 12 }}>
+                <h1 className="passport-ocr" style={{ margin: 0, fontSize: '1.08rem', color: '#0d2444', fontWeight: 700 }}>
+                  {mode === 'login' ? 'HOLDER VERIFICATION' : 'HOLDER REGISTRATION'}
+                </h1>
+                <div className="passport-ocr" style={{ fontSize: '0.64rem', color: '#475569', marginTop: 2 }}>
+                  {mode === 'login' ? 'PAGE 02 · ENTRY ENDORSEMENT' : 'PAGE 01 · PERSONAL PARTICULARS'}
                 </div>
-                <button
-                  type="button"
-                  className="passport-page-turn-link"
-                  onClick={() => {
-                    setError(null);
-                    if (mode === 'signup') {
-                      switchPassportPage('login');
-                    } else {
-                      setSignupNotice(null);
-                      switchPassportPage('signup');
-                    }
-                  }}
-                >
-                  {mode === 'signup' ? 'Go to Log In →' : '← Go to Sign Up'}
-                </button>
               </div>
 
               {signupNotice && (
