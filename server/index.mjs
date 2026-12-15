@@ -7,7 +7,9 @@ import express from 'express';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
-const DATA_DIR = path.join(ROOT_DIR, 'data');
+const DATA_DIR = process.env.WAYFARER_DATA_DIR
+  ? path.resolve(process.env.WAYFARER_DATA_DIR)
+  : path.join(ROOT_DIR, 'data');
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
 const DB_PATH = path.join(DATA_DIR, 'wayfarer.db');
 
@@ -73,12 +75,26 @@ db.exec(`
     down_votes INTEGER NOT NULL DEFAULT 0,
     PRIMARY KEY (trip_id, stop_id)
   );
+  CREATE TABLE IF NOT EXISTS trip_voter_log (
+    trip_id TEXT NOT NULL,
+    stop_id TEXT NOT NULL,
+    voter_id TEXT NOT NULL,
+    direction TEXT NOT NULL,
+    PRIMARY KEY (trip_id, stop_id, voter_id)
+  );
   CREATE TABLE IF NOT EXISTS poi_cache (
     cache_key TEXT PRIMARY KEY,
     payload_json TEXT NOT NULL,
-    updated_at INTEGER NOT NULL
+    updated_at INTEGER NOT NULL,
+    expires_at INTEGER
   );
 `);
+
+try {
+  db.exec('ALTER TABLE poi_cache ADD COLUMN expires_at INTEGER');
+} catch {
+  // column already exists on new databases
+}
 
 // Ensure a ready-to-use demo traveler account exists
 const demoExists = db.prepare('SELECT id FROM users WHERE gmail = ?').get('demo@gmail.com');
@@ -191,34 +207,46 @@ function checkRateLimit(req, res) {
   return true;
 }
 
-// Persistent SQLite + In-Memory TTL Cache (survives restarts & prevents 429s at 10k+ users)
+// Persistent SQLite + In-Memory TTL Cache (honors per-entry ttlMs)
 const proxyCache = new Map();
 function getCached(key) {
   const mem = proxyCache.get(key);
   if (mem && mem.expiresAt >= Date.now()) return mem.value;
   if (mem) proxyCache.delete(key);
 
-  const row = db.prepare('SELECT payload_json, updated_at FROM poi_cache WHERE cache_key = ?').get(key);
-  if (row && Date.now() - row.updated_at < 7 * 24 * 60 * 60 * 1000) {
+  const row = db
+    .prepare('SELECT payload_json, updated_at, expires_at FROM poi_cache WHERE cache_key = ?')
+    .get(key);
+  if (!row) return null;
+
+  const expiresAt = row.expires_at ?? row.updated_at + 7 * 24 * 60 * 60 * 1000;
+  if (Date.now() > expiresAt) {
     try {
-      const parsed = JSON.parse(row.payload_json);
-      proxyCache.set(key, { value: parsed, expiresAt: Date.now() + 3600_000 });
-      return parsed;
+      db.prepare('DELETE FROM poi_cache WHERE cache_key = ?').run(key);
     } catch {
-      return null;
+      // ignore cleanup error
     }
+    return null;
   }
-  return null;
+
+  try {
+    const parsed = JSON.parse(row.payload_json);
+    proxyCache.set(key, { value: parsed, expiresAt: Math.min(expiresAt, Date.now() + 3600_000) });
+    return parsed;
+  } catch {
+    return null;
+  }
 }
 function setCached(key, value, ttlMs) {
+  const safeTtl = Math.max(1000, Number(ttlMs) || 3600_000);
+  const now = Date.now();
+  const expiresAt = now + safeTtl;
   if (proxyCache.size > 5000) proxyCache.clear();
-  proxyCache.set(key, { value, expiresAt: Date.now() + ttlMs });
+  proxyCache.set(key, { value, expiresAt });
   try {
-    db.prepare('INSERT OR REPLACE INTO poi_cache (cache_key, payload_json, updated_at) VALUES (?, ?, ?)').run(
-      key,
-      JSON.stringify(value),
-      Date.now()
-    );
+    db.prepare(
+      'INSERT OR REPLACE INTO poi_cache (cache_key, payload_json, updated_at, expires_at) VALUES (?, ?, ?, ?)'
+    ).run(key, JSON.stringify(value), now, expiresAt);
   } catch {
     // ignore sqlite cache write error
   }
@@ -429,6 +457,7 @@ app.delete('/api/trips/:id', requireAuth, (req, res) => {
     return res.status(404).json({ error: 'Trip not found.' });
   }
   db.prepare('DELETE FROM trip_votes WHERE trip_id = ?').run(req.params.id);
+  db.prepare('DELETE FROM trip_voter_log WHERE trip_id = ?').run(req.params.id);
   res.json({ ok: true });
 });
 
@@ -465,6 +494,22 @@ app.get('/api/trips/share/:id', (req, res) => {
   });
 });
 
+function signVoterId(voterId) {
+  const sig = crypto.createHmac('sha256', SESSION_SECRET).update(`voter:${voterId}`).digest('base64url');
+  return `${voterId}.${sig}`;
+}
+
+function verifyVoterToken(token) {
+  if (!token || !token.includes('.')) return null;
+  const [voterId, sig] = token.split('.');
+  if (!voterId || !sig) return null;
+  const expected = crypto.createHmac('sha256', SESSION_SECRET).update(`voter:${voterId}`).digest('base64url');
+  const sigBuf = Buffer.from(sig);
+  const expBuf = Buffer.from(expected);
+  if (sigBuf.length !== expBuf.length || !crypto.timingSafeEqual(sigBuf, expBuf)) return null;
+  return voterId;
+}
+
 app.post('/api/trips/share/:id/vote', (req, res) => {
   if (!checkRateLimit(req, res)) return;
   const tripId = String(req.params.id || '');
@@ -477,18 +522,65 @@ app.post('/api/trips/share/:id/vote', (req, res) => {
   if (!exists) {
     return res.status(404).json({ error: 'Shared trip not found.' });
   }
-  db.prepare(
-    `INSERT INTO trip_votes (trip_id, stop_id, up_votes, down_votes)
-     VALUES (?, ?, ?, ?)
-     ON CONFLICT(trip_id, stop_id) DO UPDATE SET
-       up_votes = up_votes + excluded.up_votes,
-       down_votes = down_votes + excluded.down_votes`
-  ).run(tripId, stopId, direction === 'up' ? 1 : 0, direction === 'down' ? 1 : 0);
+
+  const cookies = parseCookies(req);
+  const session = verifySessionToken(cookies.wayfarer_session);
+  const verifiedAnon = verifyVoterToken(cookies.wayfarer_voter);
+  let voterId = session?.id ? `user:${session.id}` : verifiedAnon ? `anon:${verifiedAnon}` : null;
+  if (!voterId) {
+    const anonId = crypto.randomUUID();
+    voterId = `anon:${anonId}`;
+    const secure = process.env.NODE_ENV === 'production' ? '; Secure' : '';
+    res.setHeader(
+      'Set-Cookie',
+      `wayfarer_voter=${encodeURIComponent(signVoterId(anonId))}; Path=/; HttpOnly; SameSite=Lax; Max-Age=2592000${secure}`
+    );
+  }
+
+  const existingVote = db
+    .prepare('SELECT direction FROM trip_voter_log WHERE trip_id = ? AND stop_id = ? AND voter_id = ?')
+    .get(tripId, stopId, voterId);
+
+  if (existingVote?.direction === direction) {
+    const current = db
+      .prepare('SELECT up_votes, down_votes FROM trip_votes WHERE trip_id = ? AND stop_id = ?')
+      .get(tripId, stopId);
+    return res.json({
+      stopId,
+      up: current?.up_votes || 0,
+      down: current?.down_votes || 0,
+      userVote: direction,
+      duplicate: true,
+    });
+  }
+
+  if (!existingVote) {
+    db.prepare(
+      'INSERT INTO trip_voter_log (trip_id, stop_id, voter_id, direction) VALUES (?, ?, ?, ?)'
+    ).run(tripId, stopId, voterId, direction);
+    db.prepare(
+      `INSERT INTO trip_votes (trip_id, stop_id, up_votes, down_votes)
+       VALUES (?, ?, ?, ?)
+       ON CONFLICT(trip_id, stop_id) DO UPDATE SET
+         up_votes = up_votes + excluded.up_votes,
+         down_votes = down_votes + excluded.down_votes`
+    ).run(tripId, stopId, direction === 'up' ? 1 : 0, direction === 'down' ? 1 : 0);
+  } else {
+    db.prepare(
+      'UPDATE trip_voter_log SET direction = ? WHERE trip_id = ? AND stop_id = ? AND voter_id = ?'
+    ).run(direction, tripId, stopId, voterId);
+    db.prepare(
+      `UPDATE trip_votes
+       SET up_votes = MAX(0, up_votes + ?),
+           down_votes = MAX(0, down_votes + ?)
+       WHERE trip_id = ? AND stop_id = ?`
+    ).run(direction === 'up' ? 1 : -1, direction === 'down' ? 1 : -1, tripId, stopId);
+  }
 
   const updated = db
     .prepare('SELECT up_votes, down_votes FROM trip_votes WHERE trip_id = ? AND stop_id = ?')
     .get(tripId, stopId);
-  res.json({ stopId, up: updated?.up_votes || 0, down: updated?.down_votes || 0 });
+  res.json({ stopId, up: updated?.up_votes || 0, down: updated?.down_votes || 0, userVote: direction });
 });
 
 // On-demand safe CSV export for users (formula-injection protected)
@@ -1265,6 +1357,14 @@ app.get('/api/proxy/photo', async (req, res) => {
   return res.json(payload);
 });
 
+function extractJsonObject(raw) {
+  const cleaned = String(raw || '')
+    .trim()
+    .replace(/^```(?:json)?\s*/i, '')
+    .replace(/\s*```$/i, '');
+  return JSON.parse(cleaned || '{}');
+}
+
 // LLM Intent Extractor (Gemini / Groq / Local Ollama) with graceful fallback
 app.post('/api/ai/plan', async (req, res) => {
   if (!checkRateLimit(req, res)) return;
@@ -1293,7 +1393,7 @@ app.post('/api/ai/plan', async (req, res) => {
       if (r.ok) {
         const data = await r.json();
         const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
-        return res.json({ llm: true, provider: 'gemini', intent: JSON.parse(text) });
+        return res.json({ llm: true, provider: 'gemini', intent: extractJsonObject(text) });
       }
     } catch {
       // fall through
@@ -1320,7 +1420,7 @@ app.post('/api/ai/plan', async (req, res) => {
       if (r.ok) {
         const data = await r.json();
         const text = data?.choices?.[0]?.message?.content || '{}';
-        return res.json({ llm: true, provider: 'groq', intent: JSON.parse(text) });
+        return res.json({ llm: true, provider: 'groq', intent: extractJsonObject(text) });
       }
     } catch {
       // fall through
@@ -1345,7 +1445,7 @@ app.post('/api/ai/plan', async (req, res) => {
     });
     if (!r.ok) return res.json({ llm: false });
     const data = await r.json();
-    const parsed = JSON.parse(data?.message?.content || '{}');
+    const parsed = extractJsonObject(data?.message?.content || '{}');
     return res.json({ llm: true, provider: 'ollama', intent: parsed });
   } catch {
     return res.json({ llm: false });
@@ -1511,6 +1611,10 @@ if (fs.existsSync(DIST_DIR)) {
 }
 
 const PORT = Number(process.env.PORT || 4000);
-app.listen(PORT, () => {
-  console.log(`Wayfarer Production Server (SQLite WAL + Cached Proxy) running on http://localhost:${PORT}`);
-});
+if (process.env.WAYFARER_NO_LISTEN !== '1') {
+  app.listen(PORT, () => {
+    console.log(`Wayfarer Production Server (SQLite WAL + Cached Proxy) running on http://localhost:${PORT}`);
+  });
+}
+
+export { app, db, escapeCsvCell, extractJsonObject, getCached, setCached };
