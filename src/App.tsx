@@ -209,7 +209,7 @@ export function App() {
 
   // Enrich non-flagship cities with real OpenStreetMap landmarks, hotels, restaurants & station hub
   useEffect(() => {
-    if (!activeCity || !activeCountry) return;
+    if (!currentUser || !activeCity || !activeCountry) return;
     let cancelled = false;
     void enrichCityWithLiveOSM(activeCity).then((enriched) => {
       if (cancelled || enriched === activeCity) return;
@@ -224,7 +224,7 @@ export function App() {
     return () => {
       cancelled = true;
     };
-  }, [activeCity, activeCountry]);
+  }, [currentUser, activeCity, activeCountry]);
 
   const activeCityPlaces = useMemo(() => {
     if (!activeCity) return [];

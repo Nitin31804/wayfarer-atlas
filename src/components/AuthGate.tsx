@@ -104,9 +104,9 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
 
   useEffect(() => {
     if (!shouldAnimateIntroRef.current) return;
-    const t1 = window.setTimeout(() => setIntroStage('opening'), 1450);
-    const t2 = window.setTimeout(() => setIntroStage('zooming'), 3100);
-    const t3 = window.setTimeout(() => setIntroStage('ready'), 4450);
+    const t1 = window.setTimeout(() => setIntroStage('opening'), 950);
+    const t2 = window.setTimeout(() => setIntroStage('zooming'), 1950);
+    const t3 = window.setTimeout(() => setIntroStage('ready'), 2750);
     return () => {
       window.clearTimeout(t1);
       window.clearTimeout(t2);
@@ -141,7 +141,7 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
             // ignore
           }
           switchPassportPage('login');
-          setSignupNotice('ACCOUNT ALREADY REGISTERED — SIGN IN ON PAGE 02.');
+          setSignupNotice('ACCOUNT ALREADY REGISTERED — PLEASE SIGN IN.');
           return;
         }
         setError(data.error || 'Authentication failed.');
@@ -157,7 +157,7 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
         if (data.requiresLogin || inviteRequired) {
           switchPassportPage('login');
           setPassword('');
-          setSignupNotice(`REGISTERED: ${data.user?.name || gmail}. ENTER YOUR INVITE CODE ON PAGE 02 TO SIGN IN.`);
+          setSignupNotice(`REGISTERED: ${data.user?.name || gmail}. ENTER YOUR INVITE CODE TO SIGN IN.`);
           return;
         }
         onAuthenticated(data.user);
@@ -223,6 +223,7 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
         padding: '18px 14px',
         overflowX: 'hidden',
         overflowY: 'auto',
+        scrollbarWidth: 'none',
         background: '#0f172a',
       }}
     >
@@ -372,7 +373,7 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
                 </span>
                 <button
                   type="button"
-                  title={mode === 'login' ? 'Turn to Page 01' : 'Turn to Page 02'}
+                  title={mode === 'login' ? 'Switch to Sign Up' : 'Switch to Sign In'}
                   className="passport-ocr"
                   onClick={() => {
                     setError(null);
@@ -395,7 +396,7 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
                     whiteSpace: 'nowrap',
                   }}
                 >
-                  {mode === 'login' ? '◂ PAGE 02' : 'PAGE 01 ▸'}
+                  {mode === 'login' ? 'SIGN UP ▸' : '◂ SIGN IN'}
                 </button>
               </div>
 
@@ -420,7 +421,7 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
             {/* Printed Ink Form Fields */}
             <div
               className={`auth-form-panel passport-form-reveal ${
-                introStage === 'zooming' || introStage === 'ready' ? 'visible-page' : 'hidden-on-drop'
+                introStage === 'dropping' ? 'hidden-on-drop' : 'visible-page'
               }`}
               style={{
                 position: 'relative',

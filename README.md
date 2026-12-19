@@ -9,9 +9,10 @@
   <img src="https://img.shields.io/badge/Node.js-22-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js 22" />
   <img src="https://img.shields.io/badge/SQLite-WAL-003B57?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite WAL" />
   <img src="https://img.shields.io/badge/Docker-Multi--Stage-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow?style=flat-square" alt="License: MIT" /></a>
 </p>
 
-> **Live Demo:** [wayfarer-atlas-97kc.onrender.com](https://wayfarer-atlas-97kc.onrender.com) *(hosted on Render free tier — first request may take a moment to wake up; private beta access code enabled)*
+> **Live Demo:** [wayfarer-atlas-97kc.onrender.com](https://wayfarer-atlas-97kc.onrender.com) *(hosted on Render free tier — first request may take a moment to wake up; open signup enabled, optional `BETA_ACCESS_CODE` enforces login invite gate)*
 
 A full-stack travel planning PWA supporting 1-day local picnics, state/region explorers, and multi-city 15–20 day country tours—backed by Node 22 SQLite (WAL mode), interactive Leaflet maps, structured-JSON LLM intent extraction, OSRM/Overpass discovery proxies, and shareable trip voting.
 
@@ -66,3 +67,7 @@ Configured for Render via `render.yaml` (`npm install --include=dev && npm run b
 - **Single-process runtime:** `npm start` runs `node server/index.mjs` directly so in-memory rate limits, SQLite WAL writes, and cache stay consistent.
 - **Demo account safety:** In `NODE_ENV=production`, `demo@gmail.com` is only auto-seeded when `BETA_ACCESS_CODE` is set or `ALLOW_DEMO_USER=true`.
 - **Persistence caveat:** On Render's free plan (`plan: free` without a mounted disk), local SQLite (`data/wayfarer.db`) is ephemeral and wiped on every restart/redeploy. Set `WAYFARER_DATA_DIR` to a mounted Render Disk (or migrate to Postgres/Turso) for durable production storage.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
