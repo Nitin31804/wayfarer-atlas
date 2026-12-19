@@ -1,6 +1,7 @@
 # Wayfarer Atlas — Global Travel & Transit Planner
 
 <p>
+  <a href="https://wayfarer-atlas-97kc.onrender.com"><img src="https://img.shields.io/badge/Live%20Demo-Render-46E3B7?style=flat-square&logo=render&logoColor=black" alt="Live Demo" /></a>
   <a href="https://github.com/Nitin31804/wayfarer-atlas/actions/workflows/ci.yml"><img src="https://github.com/Nitin31804/wayfarer-atlas/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <img src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React 19" />
   <img src="https://img.shields.io/badge/TypeScript-7-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
@@ -9,6 +10,8 @@
   <img src="https://img.shields.io/badge/SQLite-WAL-003B57?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite WAL" />
   <img src="https://img.shields.io/badge/Docker-Multi--Stage-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker" />
 </p>
+
+> **Live Demo:** [wayfarer-atlas-97kc.onrender.com](https://wayfarer-atlas-97kc.onrender.com) *(hosted on Render free tier — first request may take a moment to wake up; private beta access code enabled)*
 
 A full-stack travel planning PWA supporting 1-day local picnics, state/region explorers, and multi-city 15–20 day country tours—backed by Node 22 SQLite (WAL mode), interactive Leaflet maps, structured-JSON LLM intent extraction, OSRM/Overpass discovery proxies, and shareable trip voting.
 
