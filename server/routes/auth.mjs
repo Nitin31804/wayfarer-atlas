@@ -48,11 +48,6 @@ router.post('/signup', async (req, res) => {
   const gmail = String(req.body?.gmail || '').trim().toLowerCase().slice(0, 120);
   const nativeCountry = String(req.body?.nativeCountry || '').trim().slice(0, 80);
   const password = String(req.body?.password || '');
-  const accessCode = String(req.body?.accessCode || '');
-
-  if (!verifyBetaCode(accessCode)) {
-    return res.status(403).json({ error: 'Invalid or missing Private Access Code.' });
-  }
 
   if (!name || !gmail || !nativeCountry || !password) {
     return res.status(400).json({ error: 'Name, Gmail, Native Country, and Password are all required.' });
@@ -82,9 +77,14 @@ router.post('/signup', async (req, res) => {
     'INSERT INTO users (id, name, gmail, native_country, password_hash, created_at) VALUES (?, ?, ?, ?, ?, ?)'
   ).run(newUser.id, newUser.name, newUser.gmail, newUser.nativeCountry, passwordHash, newUser.createdAt);
 
+  // When BETA_ACCESS_CODE is active, require invite-code verification at login instead of issuing a session on signup.
+  if (BETA_ACCESS_CODE) {
+    return res.status(201).json({ user: newUser, requiresLogin: true });
+  }
+
   const token = signSessionToken(newUser);
   res.setHeader('Set-Cookie', buildSessionCookie(token, 604800, req));
-  return res.status(201).json({ user: newUser });
+  return res.status(201).json({ user: newUser, requiresLogin: false });
 });
 
 router.post('/login', async (req, res) => {

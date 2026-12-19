@@ -64,23 +64,11 @@ test('health and auth config endpoints respond cleanly', async () => {
   assert.ok(healthRes.headers.get('permissions-policy')?.includes('geolocation=(self)'));
 });
 
-test('auth enforces beta code, password policy, signup, duplicate 409, and login', async () => {
+test('auth allows signup without beta code, enforces beta code at login, and blocks duplicate 409', async () => {
   const unauthMe = await fetch(`${baseUrl}/api/auth/me`);
   assert.equal(unauthMe.status, 401);
 
-  const badBeta = await fetch(`${baseUrl}/api/auth/signup`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      name: 'Alice',
-      gmail: 'alice@gmail.com',
-      nativeCountry: 'India',
-      password: 'password123',
-      accessCode: 'WRONG-CODE',
-    }),
-  });
-  assert.equal(badBeta.status, 403);
-
+  // Signup works without accessCode, and must NOT issue a session cookie while BETA_ACCESS_CODE is active
   const signupRes = await fetch(`${baseUrl}/api/auth/signup`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -89,12 +77,12 @@ test('auth enforces beta code, password policy, signup, duplicate 409, and login
       gmail: 'alice@gmail.com',
       nativeCountry: 'India',
       password: 'password123',
-      accessCode: 'TEST-BETA-CODE',
     }),
   });
   assert.equal(signupRes.status, 201);
-  const cookie = extractCookieHeader(signupRes);
-  assert.match(cookie, /wayfarer_session=/);
+  assert.equal(extractCookieHeader(signupRes), '');
+  const signupBody = await signupRes.json();
+  assert.equal(signupBody.requiresLogin, true);
 
   const dupRes = await fetch(`${baseUrl}/api/auth/signup`, {
     method: 'POST',
@@ -104,10 +92,34 @@ test('auth enforces beta code, password policy, signup, duplicate 409, and login
       gmail: 'alice@gmail.com',
       nativeCountry: 'India',
       password: 'password123',
-      accessCode: 'TEST-BETA-CODE',
     }),
   });
   assert.equal(dupRes.status, 409);
+
+  // Login still strictly enforces BETA_ACCESS_CODE
+  const badBetaLogin = await fetch(`${baseUrl}/api/auth/login`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      gmail: 'alice@gmail.com',
+      password: 'password123',
+      accessCode: 'WRONG-CODE',
+    }),
+  });
+  assert.equal(badBetaLogin.status, 403);
+
+  const loginRes = await fetch(`${baseUrl}/api/auth/login`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      gmail: 'alice@gmail.com',
+      password: 'password123',
+      accessCode: 'TEST-BETA-CODE',
+    }),
+  });
+  assert.equal(loginRes.status, 200);
+  const cookie = extractCookieHeader(loginRes);
+  assert.match(cookie, /wayfarer_session=/);
 
   const meRes = await fetch(`${baseUrl}/api/auth/me`, { headers: { Cookie: cookie } });
   assert.equal(meRes.status, 200);

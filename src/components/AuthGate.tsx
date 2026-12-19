@@ -123,7 +123,7 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
       const endpoint = mode === 'signup' ? '/api/auth/signup' : '/api/auth/login';
       const payload =
         mode === 'signup'
-          ? { name, gmail, nativeCountry, password, ...(inviteRequired ? { accessCode } : {}) }
+          ? { name, gmail, nativeCountry, password }
           : { gmail, password, ...(inviteRequired ? { accessCode } : {}) };
 
       const res = await fetch(endpoint, {
@@ -153,6 +153,12 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
           localStorage.setItem('wayfarer_has_registered', '1');
         } catch {
           // ignore
+        }
+        if (data.requiresLogin || inviteRequired) {
+          switchPassportPage('login');
+          setPassword('');
+          setSignupNotice(`REGISTERED: ${data.user?.name || gmail}. ENTER YOUR INVITE CODE ON PAGE 02 TO SIGN IN.`);
+          return;
         }
         onAuthenticated(data.user);
         return;
@@ -546,7 +552,7 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
                   </div>
                 </div>
 
-                {inviteRequired && (
+                {inviteRequired && mode === 'login' && (
                   <div>
                     <label htmlFor="auth-access-code" style={labelStyle}>
                       Invite Code
