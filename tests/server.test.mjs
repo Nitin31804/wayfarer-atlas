@@ -11,9 +11,19 @@ process.env.BETA_ACCESS_CODE = 'TEST-BETA-CODE';
 process.env.SESSION_SECRET = 'test-session-secret-0123456789abcdef';
 process.env.NODE_ENV = 'test';
 
-const { app, db, escapeCsvCell, extractJsonObject, getCached, setCached } = await import(
-  '../server/index.mjs'
-);
+const {
+  app,
+  clearMemoryCache,
+  db,
+  escapeCsvCell,
+  extractJsonObject,
+  getCached,
+  parseCookies,
+  sanitizeOverpassString,
+  setCached,
+  validateTripPayload,
+  verifySessionToken,
+} = await import('../server/index.mjs');
 
 let server;
 let baseUrl;
@@ -49,7 +59,9 @@ test('health and auth config endpoints respond cleanly', async () => {
 
   const cfgRes = await fetch(`${baseUrl}/api/auth/config`);
   assert.equal(cfgRes.status, 200);
-  assert.deepEqual(await cfgRes.json(), { inviteRequired: true });
+  assert.deepEqual(await cfgRes.json(), { inviteRequired: true, demoEnabled: true });
+  assert.ok(healthRes.headers.get('content-security-policy')?.includes("script-src 'self'"));
+  assert.ok(healthRes.headers.get('permissions-policy')?.includes('geolocation=(self)'));
 });
 
 test('auth enforces beta code, password policy, signup, duplicate 409, and login', async () => {
@@ -227,23 +239,118 @@ test('poi_cache honors per-entry ttlMs expiration on SQLite reads', async () => 
   setCached('short-lived-key', { ok: true }, 1000);
   assert.deepEqual(getCached('short-lived-key'), { ok: true });
 
-  // Simulate persisted expired entry in SQLite
+  // Simulate persisted expired entry in SQLite and clear memory cache to force DB read
   db.prepare('UPDATE poi_cache SET expires_at = ? WHERE cache_key = ?').run(
     Date.now() - 5000,
     'short-lived-key'
   );
-  // Force SQLite read path by using a fresh cache check via DB eviction
-  const row = db.prepare('SELECT cache_key FROM poi_cache WHERE cache_key = ?').get('short-lived-key');
-  assert.equal(row.cache_key, 'short-lived-key');
+  clearMemoryCache();
+  assert.equal(getCached('short-lived-key'), null);
+  assert.equal(
+    db.prepare('SELECT cache_key FROM poi_cache WHERE cache_key = ?').get('short-lived-key'),
+    undefined
+  );
 
   setCached('expired-direct', { url: null }, 1000);
   db.prepare('UPDATE poi_cache SET expires_at = ? WHERE cache_key = ?').run(
     Date.now() - 1000,
     'expired-direct'
   );
-  // Clear memory layer indirectly by reading an unrelated row; directly test expired SQLite row
+  clearMemoryCache();
+  assert.equal(getCached('expired-direct'), null);
+
   db.prepare(
     'INSERT OR REPLACE INTO poi_cache (cache_key, payload_json, updated_at, expires_at) VALUES (?, ?, ?, ?)'
   ).run('sqlite-only-expired', JSON.stringify({ url: null }), Date.now() - 100_000, Date.now() - 1000);
   assert.equal(getCached('sqlite-only-expired'), null);
+});
+
+test('auth and missing-resource guards return 401/404 cleanly', async () => {
+  const unauthTrips = await fetch(`${baseUrl}/api/trips`);
+  assert.equal(unauthTrips.status, 401);
+
+  const missingShare = await fetch(`${baseUrl}/api/trips/share/nonexistent-trip-id`);
+  assert.equal(missingShare.status, 404);
+
+  const missingVote = await fetch(`${baseUrl}/api/trips/share/nonexistent-trip-id/vote`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ stopId: 'stop-1', direction: 'up' }),
+  });
+  assert.equal(missingVote.status, 404);
+});
+
+test('security hardening: malformed cookies, token shape, Overpass escaping, trip payload, and HTTPS cookies', async () => {
+  // Malformed cookie percent-encoding must not throw 500
+  assert.deepEqual(parseCookies({ headers: { cookie: 'bad=%E0%A4%A; ok=hello' } }), { ok: 'hello' });
+  const badCookieRes = await fetch(`${baseUrl}/api/auth/me`, {
+    headers: { Cookie: 'wayfarer_session=%E0%A4%A' },
+  });
+  assert.equal(badCookieRes.status, 401);
+
+  // Strict session token format (exactly two non-empty parts)
+  assert.equal(verifySessionToken('abc'), null);
+  assert.equal(verifySessionToken('abc.'), null);
+  assert.equal(verifySessionToken('.abc'), null);
+  assert.equal(verifySessionToken('a.b.c'), null);
+
+  // Overpass QL sanitization preserves legitimate names and strips injection chars
+  assert.equal(sanitizeOverpassString('Japan"][admin_level="2"];node;("'), 'Japanadminlevel2node(');
+  assert.equal(sanitizeOverpassString("Côte d'Ivoire"), "Côte d'Ivoire");
+  assert.equal(sanitizeOverpassString('Timor-Leste\\test'), 'Timor-Lestetest');
+
+  // Trip payload validation rejects arrays/primitives and drops unknown keys
+  assert.equal(validateTripPayload(['not', 'an', 'object']), null);
+  assert.equal(validateTripPayload('string'), null);
+  assert.deepEqual(
+    validateTripPayload({ days: 5, currency: 'JPY', evilKey: 'drop-me', stops: [{ id: '1', name: 'Tokyo', kind: 'place' }] }),
+    { days: 5, currency: 'JPY', stops: [{ id: '1', name: 'Tokyo', kind: 'place' }] }
+  );
+
+  // Cookie omits Secure on plain HTTP and sets Secure behind HTTPS proxy
+  const httpLogin = await fetch(`${baseUrl}/api/auth/login`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ gmail: 'demo@gmail.com', password: 'demo123', accessCode: 'TEST-BETA-CODE' }),
+  });
+  const httpSetCookie = httpLogin.headers.getSetCookie?.()?.[0] || '';
+  assert.doesNotMatch(httpSetCookie, /;\s*Secure/i);
+  const demoCookie = extractCookieHeader(httpLogin);
+
+  const httpsLogin = await fetch(`${baseUrl}/api/auth/login`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-Forwarded-Proto': 'https' },
+    body: JSON.stringify({ gmail: 'demo@gmail.com', password: 'demo123', accessCode: 'TEST-BETA-CODE' }),
+  });
+  const httpsSetCookie = httpsLogin.headers.getSetCookie?.()?.[0] || '';
+  assert.match(httpsSetCookie, /;\s*Secure/i);
+
+  // POST /api/trips rejects array payload
+  const arrayTrip = await fetch(`${baseUrl}/api/trips`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Cookie: demoCookie },
+    body: JSON.stringify({ title: 'Bad Trip', countryName: 'Japan', payload: ['oops'] }),
+  });
+  assert.equal(arrayTrip.status, 400);
+
+  // Transactional delete cleans up trip_votes and trip_voter_log
+  const createRes = await fetch(`${baseUrl}/api/trips`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Cookie: demoCookie },
+    body: JSON.stringify({ title: 'Cascade Check', countryName: 'Italy', payload: { days: 2, stops: [] } }),
+  });
+  const { trip } = await createRes.json();
+  await fetch(`${baseUrl}/api/trips/share/${trip.id}/vote`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ stopId: 's1', direction: 'up' }),
+  });
+  assert.ok(db.prepare('SELECT COUNT(*) AS n FROM trip_votes WHERE trip_id = ?').get(trip.id).n === 1);
+  assert.ok(db.prepare('SELECT COUNT(*) AS n FROM trip_voter_log WHERE trip_id = ?').get(trip.id).n === 1);
+  await fetch(`${baseUrl}/api/trips/${trip.id}`, {
+    method: 'DELETE',
+    headers: { Cookie: demoCookie },
+  });
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM trip_votes WHERE trip_id = ?').get(trip.id).n, 0);
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM trip_voter_log WHERE trip_id = ?').get(trip.id).n, 0);
 });

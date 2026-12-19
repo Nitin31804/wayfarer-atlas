@@ -101,31 +101,41 @@ export function RouteBuilder({
   const [showSaved, setShowSaved] = useState(false);
   const [savedTrips, setSavedTrips] = useState<SavedTripRecord[]>([]);
   const [loadingSaved, setLoadingSaved] = useState(false);
-  const [countryInfo, setCountryInfo] = useState<{
-    found?: boolean;
-    currencies?: string[];
-    languages?: string[];
-    callingCode?: string;
-    drivingSide?: string;
-    timezone?: string;
+  const [countryInfoState, setCountryInfoState] = useState<{
+    countryName: string;
+    data: {
+      found?: boolean;
+      currencies?: string[];
+      languages?: string[];
+      callingCode?: string;
+      drivingSide?: string;
+      timezone?: string;
+    };
   } | null>(null);
 
   useEffect(() => {
     if (tripMode !== 'country' || !country?.name) {
-      setCountryInfo(null);
       return;
     }
+    const targetName = country.name;
     let active = true;
-    fetch(`/api/proxy/country-info?country=${encodeURIComponent(country.name)}`)
+    fetch(`/api/proxy/country-info?country=${encodeURIComponent(targetName)}`)
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
-        if (active && data?.found) setCountryInfo(data);
+        if (active && data?.found) {
+          setCountryInfoState({ countryName: targetName, data });
+        }
       })
       .catch(() => {});
     return () => {
       active = false;
     };
   }, [tripMode, country?.name]);
+
+  const countryInfo =
+    tripMode === 'country' && country?.name && countryInfoState?.countryName === country.name
+      ? countryInfoState.data
+      : null;
 
   const placeStops = route.stops.filter((s) => s.kind === 'place');
   const cityDays = Math.max(1, Math.round(days / Math.max(1, selectedCities.length)));

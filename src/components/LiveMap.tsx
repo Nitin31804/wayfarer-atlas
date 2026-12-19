@@ -155,6 +155,9 @@ export function LiveMap({
     }
   }, [layerType]);
 
+  const liveLat = liveLocation?.lat;
+  const liveLng = liveLocation?.lng;
+
   // Fly to country bounds in country/cities mode, or active city's places bounds in city mode
   useEffect(() => {
     const map = mapRef.current;
@@ -166,11 +169,12 @@ export function LiveMap({
         bounds.extend([selectedHotel.lat, selectedHotel.lng]);
       }
       if (
-        liveLocation &&
-        Math.abs(liveLocation.lat - activeCity.lat) < 1.5 &&
-        Math.abs(liveLocation.lng - activeCity.lng) < 1.5
+        liveLat !== undefined &&
+        liveLng !== undefined &&
+        Math.abs(liveLat - activeCity.lat) < 1.5 &&
+        Math.abs(liveLng - activeCity.lng) < 1.5
       ) {
-        bounds.extend([liveLocation.lat, liveLocation.lng]);
+        bounds.extend([liveLat, liveLng]);
       }
       map.flyToBounds(bounds, { padding: [55, 55], duration: 0.9, maxZoom: 14 });
     } else if (mode === 'country' && (focusOnSelection || selectedCityIds.length > 0) && cities.length > 0) {
@@ -189,7 +193,7 @@ export function LiveMap({
     } else {
       map.flyToBounds(country.bounds, { padding: [45, 45], duration: 1.0 });
     }
-  }, [country, mode, activeCity, places, selectedHotel, cities, selectedCityIds, focusOnSelection]);
+  }, [country, mode, activeCity, places, selectedHotel, cities, selectedCityIds, focusOnSelection, liveLat, liveLng]);
 
   // Fly to a specific place when clicked/highlighted in PlacesList
   useEffect(() => {
@@ -416,10 +420,22 @@ export function LiveMap({
               : ''
           }
           <div style="margin-top:8px">
-            <button type="button" onclick="window.dispatchEvent(new CustomEvent('wayfarer:street-view',{detail:{name:'${escapeHtml(place.name).replace(/'/g, "\\'")}',lat:${place.lat},lng:${place.lng}}}))" style="display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;background:#0284c7;color:white;font-size:11px;font-weight:700;border:none;cursor:pointer">👁️ Street View</button>
+            <button type="button" class="wayfarer-street-view-btn" style="display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;background:#0284c7;color:white;font-size:11px;font-weight:700;border:none;cursor:pointer">👁️ Street View</button>
           </div>
         </div>`
       );
+      marker.on('popupopen', (evt) => {
+        const btn = evt.popup.getElement()?.querySelector<HTMLButtonElement>('.wayfarer-street-view-btn');
+        if (btn) {
+          btn.onclick = () => {
+            window.dispatchEvent(
+              new CustomEvent('wayfarer:street-view', {
+                detail: { name: place.name, lat: place.lat, lng: place.lng },
+              })
+            );
+          };
+        }
+      });
       marker.on('click', () => onSelectPlaceMarker(place.id));
       marker.addTo(group);
     });
@@ -438,7 +454,7 @@ export function LiveMap({
       });
       L.marker([selectedHotel.lat, selectedHotel.lng], { icon: hotelIcon })
         .bindPopup(
-          `<strong>${selectedHotel.name}</strong> (${selectedHotel.rating} ★)<br/>${selectedHotel.area} · $${selectedHotel.pricePerNightUsd}/night`
+          `<strong>${escapeHtml(selectedHotel.name)}</strong> (${selectedHotel.rating} ★)<br/>${escapeHtml(selectedHotel.area)} · $${selectedHotel.pricePerNightUsd}/night`
         )
         .addTo(group);
     }
@@ -458,7 +474,7 @@ export function LiveMap({
           iconAnchor: [11, 11],
         });
         L.marker([meal.lat, meal.lng], { icon })
-          .bindPopup(`<strong>${meal.name}</strong><br/>${meal.cuisine || 'Meal Stop'} (~$${meal.costUsd})`)
+          .bindPopup(`<strong>${escapeHtml(meal.name)}</strong><br/>${escapeHtml(meal.cuisine || 'Meal Stop')} (~$${meal.costUsd})`)
           .addTo(group);
       });
 
@@ -480,8 +496,8 @@ export function LiveMap({
         L.marker([pt.lat, pt.lng], { icon })
           .bindPopup(
             isOrigin
-              ? `<strong>${pt.name}</strong><br/>Live Location (Picnic Start)`
-              : `<strong>${pt.name}</strong><br/>Nearest Metro Station`
+              ? `<strong>${escapeHtml(pt.name)}</strong><br/>Live Location (Picnic Start)`
+              : `<strong>${escapeHtml(pt.name)}</strong><br/>Nearest Metro Station`
           )
           .addTo(group);
       });
@@ -504,8 +520,8 @@ export function LiveMap({
         L.marker([hub.lat, hub.lng], { icon })
           .bindPopup(
             isPicnicReturn
-              ? `<strong>${hub.name}</strong><br/>Same-Day Return Home`
-              : `<strong>${hub.name}</strong><br/>Final Train Station / Airport Hub`
+              ? `<strong>${escapeHtml(hub.name)}</strong><br/>Same-Day Return Home`
+              : `<strong>${escapeHtml(hub.name)}</strong><br/>Final Train Station / Airport Hub`
           )
           .addTo(group);
       });
@@ -567,7 +583,7 @@ export function LiveMap({
         opacity: 0.95,
         dashArray,
       })
-        .bindTooltip(`${leg.mode.toUpperCase()}: ${leg.lineName} (${leg.durationMinutes}m · $${leg.costUsd})`)
+        .bindTooltip(`${escapeHtml(leg.mode.toUpperCase())}: ${escapeHtml(leg.lineName)} (${leg.durationMinutes}m · $${leg.costUsd})`)
         .addTo(group);
 
       const midPoint = coords[Math.floor(coords.length / 2)];

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { BedDouble, Clock, Compass, DollarSign, LocateFixed, ShoppingBag, Sparkles, TrainFront, UserCheck, Users, Utensils } from 'lucide-react';
 import { CURRENCY_RATES, INTEREST_OPTIONS, TRAVEL_VIBES } from '../data/countries';
 import type { CityData, CountryData, CurrencyCode, InterestCategory, TravelVibe, TripMode, VisitorType } from '../types/travel';
@@ -77,12 +77,6 @@ export function BudgetAndInterests({
   const [showMoreOptions, setShowMoreOptions] = useState(false);
   const [budgetDraft, setBudgetDraft] = useState(String(totalBudget));
   const [isEditingBudget, setIsEditingBudget] = useState(false);
-
-  useEffect(() => {
-    if (!isEditingBudget) {
-      setBudgetDraft(String(totalBudget));
-    }
-  }, [totalBudget, isEditingBudget]);
 
   const budgetUsd = Math.round(totalBudget / rate.perUsd);
   const localAmount = country ? Math.round(budgetUsd * country.usdToLocalRate) : null;

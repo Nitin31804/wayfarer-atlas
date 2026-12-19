@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Eye, EyeOff } from 'lucide-react';
 import type { UserProfile } from '../types/travel';
 
@@ -49,6 +49,7 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
       ? 'ready'
       : 'dropping'
   );
+  const shouldAnimateIntroRef = useRef(introStage !== 'ready');
   const [mode, setMode] = useState<'login' | 'signup'>(() => {
     try {
       return localStorage.getItem('wayfarer_has_registered') === '1' ? 'login' : 'signup';
@@ -66,6 +67,7 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
   const [signupNotice, setSignupNotice] = useState<string | null>(null);
   const [pageTurn, setPageTurn] = useState<'none' | 'next' | 'prev'>('none');
   const [inviteRequired, setInviteRequired] = useState(false);
+  const [demoEnabled, setDemoEnabled] = useState(true);
   const [accessCode, setAccessCode] = useState('');
 
   function switchPassportPage(nextMode: 'login' | 'signup') {
@@ -90,6 +92,9 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
         if (active && data && typeof data.inviteRequired === 'boolean') {
           setInviteRequired(data.inviteRequired);
         }
+        if (active && data && typeof data.demoEnabled === 'boolean') {
+          setDemoEnabled(data.demoEnabled);
+        }
       })
       .catch(() => {});
     return () => {
@@ -98,7 +103,7 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
   }, []);
 
   useEffect(() => {
-    if (introStage === 'ready') return;
+    if (!shouldAnimateIntroRef.current) return;
     const t1 = window.setTimeout(() => setIntroStage('opening'), 1450);
     const t2 = window.setTimeout(() => setIntroStage('zooming'), 3100);
     const t3 = window.setTimeout(() => setIntroStage('ready'), 4450);
@@ -149,9 +154,7 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
         } catch {
           // ignore
         }
-        switchPassportPage('login');
-        setPassword('');
-        setSignupNotice(`REGISTERED: ${data.user?.name || gmail}. SIGN IN ON PAGE 02.`);
+        onAuthenticated(data.user);
         return;
       }
 
@@ -268,7 +271,7 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
         {BACKDROP_SCENES[sceneIndex].label}
       </div>
 
-      {/* Real Indian Passport Drop -> Open First Page -> Zoom-In Stage */}
+      {/* Global Travel Passport Drop -> Open First Page -> Zoom-In Stage */}
       <div
         className="passport-stage"
         style={{ maxWidth: 430, zIndex: 10 }}
@@ -277,7 +280,7 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
         }}
       >
         <div className={`passport-book stage-${introStage}`}>
-          {/* Real Indian Passport Cover Image */}
+          {/* Neutral Gold-Foil Global Passport Cover */}
           <div
             aria-hidden="true"
             className={`passport-cover-flap ${
@@ -287,11 +290,34 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
                   ? 'is-faded'
                   : ''
             }`}
-          />
+          >
+            <div className="passport-cover-spine" />
+            <div className="passport-cover-emboss">
+              <div className="passport-cover-eyebrow">GLOBAL TRAVEL</div>
+              <svg
+                width="92"
+                height="92"
+                viewBox="0 0 100 100"
+                fill="none"
+                stroke="#e6c26e"
+                strokeWidth="2.4"
+                aria-hidden="true"
+              >
+                <circle cx="50" cy="50" r="38" />
+                <ellipse cx="50" cy="50" rx="18" ry="38" />
+                <line x1="12" y1="50" x2="88" y2="50" />
+                <path d="M18 32 Q50 40 82 32" />
+                <path d="M18 68 Q50 60 82 68" />
+                <path d="M50 8 L53 16 L50 14 L47 16 Z" fill="#e6c26e" stroke="none" />
+              </svg>
+              <div className="passport-cover-title">PASSPORT</div>
+              <div className="passport-cover-brand">WAYFARER ATLAS</div>
+            </div>
+          </div>
 
-          {/* Real Paper Passport Page 01 / Page 02 */}
+          {/* Paper Passport Page 01 / Page 02 */}
           <div className="passport-page-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-            {/* Subtle Ashoka Chakra Security Watermark */}
+            {/* Subtle Globe Meridian Security Watermark */}
             <svg
               aria-hidden="true"
               width="210"
@@ -302,17 +328,15 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
                 top: '52%',
                 left: '50%',
                 transform: 'translate(-50%, -50%)',
-                opacity: 0.04,
+                opacity: 0.045,
                 pointerEvents: 'none',
               }}
             >
-              <circle cx="50" cy="50" r="42" stroke="#0d2444" strokeWidth="2.5" fill="none" />
-              <circle cx="50" cy="50" r="8" stroke="#0d2444" strokeWidth="2" fill="none" />
-              <path
-                d="M50 8V92M8 50H92M20.3 20.3L79.7 79.7M79.7 20.3L20.3 79.7M34 11.2L66 88.8M66 11.2L34 88.8M11.2 34L88.8 66M88.8 34L11.2 66"
-                stroke="#0d2444"
-                strokeWidth="1.2"
-              />
+              <circle cx="50" cy="50" r="42" stroke="#0d2444" strokeWidth="2.2" fill="none" />
+              <ellipse cx="50" cy="50" rx="20" ry="42" stroke="#0d2444" strokeWidth="1.5" fill="none" />
+              <line x1="8" y1="50" x2="92" y2="50" stroke="#0d2444" strokeWidth="1.5" />
+              <path d="M14 30 Q50 40 86 30" stroke="#0d2444" strokeWidth="1.3" fill="none" />
+              <path d="M14 70 Q50 60 86 70" stroke="#0d2444" strokeWidth="1.3" fill="none" />
             </svg>
 
             {pageTurn !== 'none' && (
@@ -338,7 +362,7 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
                 }}
               >
                 <span className="passport-ocr" style={{ whiteSpace: 'nowrap' }}>
-                  REPUBLIC OF INDIA
+                  WAYFARER ATLAS · GLOBAL
                 </span>
                 <button
                   type="button"
@@ -382,7 +406,7 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
                 }}
               >
                 <span>TYPE: P</span>
-                <span>CODE: IND</span>
+                <span>SCOPE: WORLD</span>
                 <span>NO: WA-2026</span>
               </div>
             </div>
@@ -434,7 +458,7 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
                   <>
                     <div>
                       <label htmlFor="auth-name" style={labelStyle}>
-                        Full Name · नाम
+                        Full Name
                       </label>
                       <input
                         id="auth-name"
@@ -449,7 +473,7 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
 
                     <div>
                       <label htmlFor="auth-country" style={labelStyle}>
-                        Country · राष्ट्रीयता
+                        Home Country
                       </label>
                       <input
                         id="auth-country"
@@ -472,7 +496,7 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
 
                 <div>
                   <label htmlFor="auth-gmail" style={labelStyle}>
-                    Email Address · ईमेल
+                    Email Address
                   </label>
                   <input
                     id="auth-gmail"
@@ -488,7 +512,7 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
 
                 <div>
                   <label htmlFor="auth-password" style={labelStyle}>
-                    Password · पासवर्ड
+                    Password
                   </label>
                   <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
                     <input
@@ -525,7 +549,7 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
                 {inviteRequired && (
                   <div>
                     <label htmlFor="auth-access-code" style={labelStyle}>
-                      Invite Code · प्रवेश कोड
+                      Invite Code
                     </label>
                     <input
                       id="auth-access-code"
@@ -565,7 +589,7 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
                       : 'VERIFY & ENTER →'}
                 </button>
 
-                {!inviteRequired && (
+                {!inviteRequired && demoEnabled && (
                   <button
                     type="button"
                     className="passport-page-turn-link"
@@ -594,8 +618,8 @@ export function AuthGate({ onAuthenticated }: AuthGateProps) {
                 whiteSpace: 'nowrap',
               }}
             >
-              <div>P&lt;IND{(name.trim() || 'TRAVELER').toUpperCase().replace(/\s+/g, '<').slice(0, 14)}&lt;&lt;WAYFARER&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
-              <div>WA2026IND0000001&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
+              <div>P&lt;{(nativeCountry.trim().slice(0, 3) || 'GLB').toUpperCase().padEnd(3, '<')}{(name.trim() || 'TRAVELER').toUpperCase().replace(/\s+/g, '<').slice(0, 14)}&lt;&lt;WAYFARER&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
+              <div>WA2026GLB0000001&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
             </div>
           </div>
         </div>

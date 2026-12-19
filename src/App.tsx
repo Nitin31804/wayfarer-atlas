@@ -1,15 +1,23 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { Building2, ChevronDown, ChevronUp, Compass, ListOrdered, LogOut, MapPinned, Route, Sparkles } from 'lucide-react';
 import { AIChatPanel } from './components/AIChatPanel';
 import { AuthGate } from './components/AuthGate';
 import { BudgetAndInterests } from './components/BudgetAndInterests';
 import { CitiesSelector } from './components/CitiesSelector';
 import { CountrySearch } from './components/CountrySearch';
-import { LiveMap } from './components/LiveMap';
 import { PlacesList } from './components/PlacesList';
 import { RouteBuilder, type SavedTripRecord } from './components/RouteBuilder';
-import { SharedTripView } from './components/SharedTripView';
-import { StreetViewModal, type StreetViewTarget } from './components/StreetViewModal';
+import type { StreetViewTarget } from './components/StreetViewModal';
+
+const LiveMap = lazy(() =>
+  import('./components/LiveMap').then((mod) => ({ default: mod.LiveMap }))
+);
+const SharedTripView = lazy(() =>
+  import('./components/SharedTripView').then((mod) => ({ default: mod.SharedTripView }))
+);
+const StreetViewModal = lazy(() =>
+  import('./components/StreetViewModal').then((mod) => ({ default: mod.StreetViewModal }))
+);
 import { CURATED_COUNTRIES, CURRENCY_RATES, generateDynamicCountry } from './data/countries';
 import { discoverPicnicAroundLocation, enrichCityWithLiveOSM } from './utils/liveDiscovery';
 import type {
@@ -475,17 +483,26 @@ export function App() {
     });
   }
 
+  const liveLocation = useMemo(() => {
+    const coords = liveCoords || originCoords;
+    return coords
+      ? { lat: coords.lat, lng: coords.lng, label: originPlace || 'Live Location' }
+      : null;
+  }, [liveCoords, originCoords, originPlace]);
+
   const mapMode = activeTab === 'places' || activeTab === 'route' ? 'city' : 'country';
 
   if (sharedTripId) {
     return (
-      <SharedTripView
-        tripId={sharedTripId}
-        onExit={() => {
-          setSharedTripId(null);
-          window.history.replaceState({}, '', window.location.pathname);
-        }}
-      />
+      <Suspense fallback={<div style={{ padding: 24, color: 'var(--text)' }}>Loading shared trip...</div>}>
+        <SharedTripView
+          tripId={sharedTripId}
+          onExit={() => {
+            setSharedTripId(null);
+            window.history.replaceState({}, '', window.location.pathname);
+          }}
+        />
+      </Suspense>
     );
   }
 
@@ -1068,6 +1085,7 @@ export function App() {
       </aside>
 
       <main>
+        <Suspense fallback={<div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%', color: 'var(--text-muted)' }}>Loading map...</div>}>
         <LiveMap
           country={activeCountry}
           mode={mapMode}
@@ -1093,15 +1111,7 @@ export function App() {
                 : activeCountry?.cities || rankedCities
           }
           focusOnSelection={Boolean(focusedStateCities && focusedStateCities.length > 0)}
-          liveLocation={
-            liveCoords || originCoords
-              ? {
-                  lat: (liveCoords || originCoords)!.lat,
-                  lng: (liveCoords || originCoords)!.lng,
-                  label: originPlace || 'Live Location',
-                }
-              : null
-          }
+          liveLocation={liveLocation}
           onLocateMe={handleUseLiveLocation}
           selectedCityIds={selectedCityIds}
           activeCity={activeCity}
@@ -1138,6 +1148,7 @@ export function App() {
             setSheetState('half');
           }}
         />
+        </Suspense>
       </main>
 
       {/* Android Material 3 Bottom Navigation Bar */}
@@ -1168,10 +1179,14 @@ export function App() {
         ))}
       </nav>
 
-      <StreetViewModal
-        target={streetViewTarget}
-        onClose={() => setStreetViewTarget(null)}
-      />
+      {streetViewTarget && (
+        <Suspense fallback={null}>
+          <StreetViewModal
+            target={streetViewTarget}
+            onClose={() => setStreetViewTarget(null)}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

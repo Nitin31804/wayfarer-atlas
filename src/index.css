@@ -1112,10 +1112,14 @@ body,
   inset: 0;
   z-index: 20;
   border-radius: 6px 20px 20px 6px;
-  background-color: #081830;
-  background-image: url('/indian-passport-cover.jpg');
-  background-size: cover;
-  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #0b1c36;
+  background-image:
+    radial-gradient(circle at 50% 35%, rgba(230, 194, 110, 0.14), transparent 60%),
+    linear-gradient(155deg, #102a4e 0%, #09172d 55%, #071222 100%);
+  border: 1.5px solid rgba(230, 194, 110, 0.35);
   box-shadow:
     inset 16px 0 22px -8px rgba(0, 0, 0, 0.55),
     0 28px 60px rgba(15, 23, 42, 0.35);
@@ -1124,6 +1128,39 @@ body,
   will-change: transform, opacity;
   transition: transform 1.65s cubic-bezier(0.45, 0.05, 0.55, 0.95), opacity 0.7s ease 0.95s;
   pointer-events: none;
+}
+
+.passport-cover-emboss {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  color: #e6c26e;
+  letter-spacing: 0.22em;
+  font-family: 'Fraunces', 'Plus Jakarta Sans', serif;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+.passport-cover-eyebrow {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.passport-cover-title {
+  font-size: 1.65rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+}
+
+.passport-cover-brand {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding-top: 10px;
+  border-top: 1px solid rgba(230, 194, 110, 0.4);
+  opacity: 0.88;
 }
 
 .passport-cover-spine {
